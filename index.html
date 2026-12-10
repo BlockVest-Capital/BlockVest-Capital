@@ -499,6 +499,19 @@ function demoMessage() {
   alert("Welcome to BlockVest Capital Demo. Investment plan details and simulated account features will be available in a future version.");
 }
 </script>
+<!-- Supabase connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+  const SUPABASE_URL = "https://gjwqohbtahnbqtugmxem.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
+
+  const blockVestSupabase = window.supabase.createClient(
+  const SUPABASE_URL = "https://gjwqohbtahnbqtugmxem.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
+  );
+
+  console.log("BlockVest Capital Supabase connected!");
+</script>
 </body>
 </html>
