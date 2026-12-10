@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +23,7 @@ nav a:hover{color:var(--goldlight)}
 .btn{display:inline-block;background:var(--gold);color:var(--navy);border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
 .btn:hover{background:var(--goldlight)}
 .btn-outline{background:transparent;border:1px solid var(--gold);color:white}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:6px}
 button:disabled{opacity:.6;cursor:not-allowed}
 .hero{background:linear-gradient(90deg,rgba(4,17,34,.97),rgba(4,17,34,.68)),url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center;color:white;padding:100px 7%;min-height:460px;display:flex;align-items:center}
 .hero-content{max-width:650px}
@@ -73,8 +73,8 @@ footer p{margin:9px 0}
 .balance-value{font-size:30px;font-weight:bold;margin:8px 0;color:var(--goldlight)}
 .field{margin:13px 0}
 .field label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}
-.field input,.field select{width:100%;padding:13px;border:1px solid #ccd4df;border-radius:7px;font-size:15px;background:white;color:#152238}
-.form-message{font-size:13px;margin-top:12px;overflow-wrap:anywhere}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #ccd4df;border-radius:7px;font-size:14px;background:white;color:#152238;font-family:inherit}
+.form-message{font-size:13px;margin-top:10px;overflow-wrap:anywhere}
 .success{color:#167445}
 .error{color:#bd3030}
 .auth-wrap{max-width:520px;margin:35px auto;padding:25px}
@@ -104,20 +104,34 @@ footer p{margin:9px 0}
 .countdown{font-weight:bold;color:var(--navy);font-variant-numeric:tabular-nums}
 .simulation-label{color:#8a6416;font-size:11px;font-weight:bold;letter-spacing:1px}
 
-/* LIVE CHAT */
-.chat-panel{border:2px solid var(--gold);margin-top:25px}
-.chat-messages{height:300px;overflow-y:auto;background:#f7f9fc;border:1px solid #dce2eb;border-radius:9px;padding:12px;margin:12px 0}
-.chat-message{padding:10px 13px;border-radius:9px;margin:9px 0;max-width:85%;overflow-wrap:anywhere}
+/* HIDDEN-UNTIL-CLICK FLOATING LIVE SUPPORT WIDGET */
+.support-launcher{position:fixed;bottom:22px;right:22px;z-index:999;background:var(--navy);color:var(--goldlight);border:2px solid var(--gold);border-radius:50px;padding:13px 20px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(7,24,45,.32);display:flex;align-items:center;gap:9px;transition:transform .2s ease,background .2s ease}
+.support-launcher:hover{background:var(--navy2);transform:translateY(-2px)}
+.support-widget{position:fixed;bottom:82px;right:22px;width:390px;max-width:calc(100vw - 28px);background:white;border:2px solid var(--gold);border-radius:14px;box-shadow:0 16px 40px rgba(7,24,45,.28);z-index:1000;overflow:hidden;display:flex;flex-direction:column}
+.support-widget-header{background:var(--navy);color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.support-widget-header strong{color:var(--goldlight);font-size:15px;display:block}
+.support-widget-header small{color:#cbd5e1;font-size:11px}
+.support-close{background:transparent;border:1px solid rgba(255,255,255,.3);color:white;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px}
+.support-widget-body{padding:15px;max-height:72vh;overflow-y:auto}
+
+/* LIVE CHAT & ATTACHMENTS */
+.chat-messages{height:280px;overflow-y:auto;background:#f7f9fc;border:1px solid #dce2eb;border-radius:9px;padding:12px;margin:10px 0}
+.chat-message{padding:10px 13px;border-radius:9px;margin:9px 0;max-width:86%;overflow-wrap:anywhere;font-size:13.5px}
 .chat-message.customer{background:#e6edf8;margin-left:auto}
 .chat-message.admin{background:#fff0cf;margin-right:auto}
 .chat-message small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.chat-compose{display:flex;gap:8px}
-.chat-compose input{flex:1;min-width:0;padding:12px;border:1px solid #ccd4df;border-radius:7px}
-.chat-compose button{white-space:nowrap}
+.chat-compose{display:flex;gap:7px;align-items:center}
+.chat-compose input[type="text"]{flex:1;min-width:0;padding:11px;border:1px solid #ccd4df;border-radius:7px;font-size:13.5px}
+.attach-btn{background:#eef2f7;color:var(--navy);border:1px solid #ccd4df;padding:10px 11px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:bold;white-space:nowrap}
+.attach-btn:hover{background:#e2e8f0}
+.attachment-preview{background:#f0f4f9;border:1px solid #d0dae6;border-radius:6px;padding:6px 10px;font-size:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.attachment-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(7,24,45,.07);border:1px solid rgba(7,24,45,.18);border-radius:6px;padding:6px 10px;margin-top:7px;font-size:12px;font-weight:bold;color:var(--navy);cursor:pointer}
+.attachment-pill:hover{background:rgba(7,24,45,.14)}
 .chat-thread{display:block;width:100%;text-align:left;padding:12px;border:1px solid #dce2eb;border-radius:8px;background:white;margin:7px 0;cursor:pointer;color:#152238}
-.chat-thread.active{border:2px solid var(--gold)}
-.chat-thread p{margin:5px 0}
-.chat-unread{color:#167445;font-weight:bold;font-size:12px}
+.chat-thread.active{border:2px solid var(--gold);background:#fffdf7}
+.chat-thread p{margin:4px 0}
+.location-badge{display:inline-block;background:#eef3fa;color:#1e3a5f;border:1px solid #cbd7e6;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:bold;margin-top:4px}
+.typing-indicator{font-size:12px;font-style:italic;color:#167445;font-weight:bold;padding:4px 2px;min-height:22px}
 
 @media(max-width:900px){
 .plans{grid-template-columns:repeat(2,1fr)}
@@ -136,8 +150,7 @@ section{padding:50px 5%}
 .admin-stats{grid-template-columns:1fr 1fr}
 .admin-stats .balance-card{padding:15px}
 .admin-stats .balance-value{font-size:24px}
-.chat-compose{flex-direction:column}
-.chat-compose button{width:100%}
+.support-widget{right:14px;bottom:76px;width:calc(100vw - 28px)}
 }
 </style>
 </head>
@@ -292,7 +305,7 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 <!-- ADMIN SUPPORT INBOX -->
 <div style="margin-top:30px">
 <h3>Customer Live Chat Inbox</h3>
-<p class="muted">View and reply to customer support conversations.</p>
+<p class="muted">View customer locations, live typing status, private attachments, and reply to conversations.</p>
 <button class="btn" type="button" onclick="loadAdminChatThreads()">Refresh Conversations</button>
 
 <div id="adminChatThreads" style="margin-top:15px">
@@ -300,11 +313,28 @@ Loading conversations...
 </div>
 
 <div class="panel" style="margin-top:15px">
-<h3 id="adminChatTitle">Select a customer conversation</h3>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+<div>
+<h3 id="adminChatTitle" style="margin-bottom:4px">Select a customer conversation</h3>
+<div id="adminChatCustomerMeta" class="muted"></div>
+</div>
+</div>
+
 <div class="chat-messages" id="adminChatMessages">No conversation selected.</div>
+
+<!-- ADMIN-ONLY CUSTOMER TYPING INDICATOR -->
+<div id="adminTypingIndicator" class="typing-indicator"></div>
+
+<div id="adminAttachmentPreview" class="attachment-preview hidden">
+<span id="adminAttachmentName"></span>
+<button type="button" class="btn-sm reject-btn" style="border:0;cursor:pointer" onclick="clearSelectedAttachment('admin')">Remove</button>
+</div>
+
 <form id="adminChatForm">
 <div class="chat-compose">
-<input id="adminChatInput" maxlength="2000" placeholder="Reply to customer..." required disabled>
+<input type="file" id="adminChatFile" class="hidden" onchange="handleAttachmentSelected('admin',this)">
+<button type="button" class="attach-btn" id="adminAttachBtn" onclick="document.getElementById('adminChatFile').click()" disabled title="Attach private file"></button>
+<input type="text" id="adminChatInput" maxlength="2000" placeholder="Reply to customer..." disabled>
 <button class="btn" id="adminChatSend" type="submit" disabled>Send Reply</button>
 </div>
 </form>
@@ -419,22 +449,71 @@ Loading conversations...
 </div>
 </div>
 
-<!-- CUSTOMER SUPPORT CHAT -->
-<div class="panel chat-panel" id="customerChatPanel">
-<h3>Live Customer Support</h3>
-<p class="muted">Send a message to the BlockVest support administrator.</p>
+</section>
+
+<!-- HIDDEN-UNTIL-CLICK LIVE SUPPORT LAUNCHER & WIDGET (CUSTOMER ONLY) -->
+<button type="button" id="supportLauncher" class="support-launcher hidden" onclick="toggleSupportWidget(true)">
+<span></span>
+<span>Live Support</span>
+</button>
+
+<div id="supportWidget" class="support-widget hidden" role="dialog" aria-label="BlockVest Live Customer Support">
+<div class="support-widget-header">
+<div>
+<strong>BlockVest Live Support</strong>
+<small>Private Client Assistance Desk</small>
+</div>
+<button type="button" class="support-close" onclick="toggleSupportWidget(false)">✕</button>
+</div>
+
+<div class="support-widget-body">
+<!-- STEP 1: ONE-TIME CUSTOMER CONTACT FORM -->
+<div id="supportContactStep" class="hidden">
+<p class="muted" style="margin-bottom:10px">Complete this brief one-time contact form to start your support session.</p>
+<form id="supportContactForm">
+<div class="field">
+<label for="supportContactName">Full Name</label>
+<input id="supportContactName" type="text" required placeholder="Your full name">
+</div>
+<div class="field">
+<label for="supportContactEmail">Email Address</label>
+<input id="supportContactEmail" type="email" required placeholder="Your email address">
+</div>
+<div class="field">
+<label for="supportContactPhone">Phone / Preferred Contact (Optional)</label>
+<input id="supportContactPhone" type="text" placeholder="+1 (555) 000-0000">
+</div>
+<div class="field">
+<label for="supportContactSubject">How can we assist you?</label>
+<textarea id="supportContactSubject" rows="3" required placeholder="Describe your question or request..."></textarea>
+</div>
+<button class="btn" id="supportContactSubmit" type="submit" style="width:100%">Start Live Chat</button>
+<p id="supportContactStatus" class="form-message" role="status"></p>
+</form>
+</div>
+
+<!-- STEP 2: LIVE CHAT THREAD -->
+<div id="supportChatStep" class="hidden">
 <div class="chat-messages" id="customerChatMessages">Loading conversation...</div>
+
+<div id="customerAttachmentPreview" class="attachment-preview hidden">
+<span id="customerAttachmentName"></span>
+<button type="button" class="btn-sm reject-btn" style="border:0;cursor:pointer" onclick="clearSelectedAttachment('customer')">Remove</button>
+</div>
+
 <form id="customerChatForm">
 <div class="chat-compose">
-<input id="customerChatInput" maxlength="2000" placeholder="Type your message..." required>
-<button class="btn" id="customerChatSend" type="submit">Send</button>
+<input type="file" id="customerChatFile" class="hidden" onchange="handleAttachmentSelected('customer',this)">
+<button type="button" class="attach-btn" onclick="document.getElementById('customerChatFile').click()" title="Attach private file"></button>
+<input type="text" id="customerChatInput" maxlength="2000" placeholder="Type your message...">
+<button class="btn btn-sm" id="customerChatSend" type="submit">Send</button>
 </div>
 </form>
 <p id="customerChatStatus" class="form-message" role="status"></p>
-<div class="demo-warning">Demonstration support chat. Do not share passwords, payment details or private keys.</div>
+<div class="demo-warning" style="margin:10px 0 0">Demonstration support chat. Do not share passwords or private keys.</div>
 </div>
-
-</section>
+</div>
+</div>
 
 <footer>
 <div class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></div>
@@ -464,13 +543,9 @@ SUPABASE_KEY
 
 const ADMIN_EMAIL="blockvestcapital51@gmail.com";
 const DEMO_WALLET_LABEL="DEMO-BTC-WALLET-NOT-FOR-PAYMENT";
+const SUPPORT_BUCKET="support-attachments";
+const ATTACHMENT_MARKER="[[BV_FILE::";
 
-/*
-DEMONSTRATION MODEL ONLY.
-The multiplier is an invented demonstration scenario.
-It is not a real investment rate, forecast, guarantee,
-account credit or payable amount.
-*/
 const DEMO_MATURITY_MULTIPLIER=4999/2000;
 
 let currentUser=null;
@@ -482,11 +557,20 @@ let customerWithdrawalCache=[];
 let projectionTimer=null;
 let dashboardLoading=false;
 
-/* CHAT STATE */
+/* CHAT, LOCATION, TYPING & ATTACHMENT STATE */
 let chatChannel=null;
+let presenceChannel=null;
 let selectedChatUserId=null;
 let selectedChatName="";
 let chatSending=false;
+let supportContactCompleted=false;
+let customerLocationLabel="Location unavailable";
+let customerLocationsByUserId=new Map();
+let typingBroadcastTimeout=null;
+let adminTypingClearTimers=new Map();
+let activeCustomerTypingSet=new Set();
+let pendingCustomerFile=null;
+let pendingAdminFile=null;
 
 const money=amount=>"$"+Number(amount).toLocaleString(
 "en-US",
@@ -503,6 +587,169 @@ el.className="form-message "+(type||"");
 function isAdminEmail(){
 return currentUser?.email?.toLowerCase()===ADMIN_EMAIL;
 }
+
+/* CUSTOMER LOCATION RESOLUTION */
+
+async function detectAndPersistCustomerLocation(){
+if(!currentUser)return;
+
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+let resolved=tz?`Timezone: ${tz}`:"Location detected";
+
+try{
+const controller=new AbortController();
+const timeoutId=setTimeout(()=>controller.abort(),4000);
+const res=await fetch("https://ipapi.co/json/",{signal:controller.signal});
+clearTimeout(timeoutId);
+
+if(res.ok){
+const geo=await res.json();
+const parts=[geo.city,geo.region,geo.country_name].filter(Boolean);
+if(parts.length>0){
+resolved=parts.join(", ")+(geo.timezone?` (${geo.timezone})`:"");
+}
+}
+}catch(_err){
+// Fallback silently to timezone if third-party IP lookup is blocked
+}
+
+customerLocationLabel=resolved;
+
+try{
+await blockVestSupabase.auth.updateUser({
+data:{
+last_known_location:resolved,
+location_updated_at:new Date().toISOString()
+}
+});
+}catch(_e){}
+
+try{
+await blockVestSupabase
+.from("profiles")
+.update({location:resolved})
+.eq("id",currentUser.id);
+}catch(_e){
+// Safe no-op if optional location column is not present on profiles
+}
+}
+
+/* HIDDEN-UNTIL-CLICK LIVE SUPPORT WIDGET */
+
+function toggleSupportWidget(open){
+const widget=document.getElementById("supportWidget");
+if(!widget)return;
+
+if(open){
+widget.classList.remove("hidden");
+if(supportContactCompleted){
+document.getElementById("supportContactStep").classList.add("hidden");
+document.getElementById("supportChatStep").classList.remove("hidden");
+loadCustomerChat();
+}else{
+document.getElementById("supportChatStep").classList.add("hidden");
+document.getElementById("supportContactStep").classList.remove("hidden");
+const nameInput=document.getElementById("supportContactName");
+const emailInput=document.getElementById("supportContactEmail");
+if(!nameInput.value){
+nameInput.value=currentUser?.user_metadata?.full_name||document.getElementById("profileName").textContent.replace("Name not set","")||"";
+}
+if(!emailInput.value){
+emailInput.value=currentUser?.email||"";
+}
+}
+}else{
+widget.classList.add("hidden");
+}
+}
+
+async function evaluateOneTimeContactState(){
+if(!currentUser||isAdminEmail())return;
+
+const metaCompleted=currentUser.user_metadata?.support_contact_submitted===true;
+if(metaCompleted){
+supportContactCompleted=true;
+return;
+}
+
+const {data,error}=await blockVestSupabase
+.from("demo_support_messages")
+.select("id")
+.eq("user_id",currentUser.id)
+.limit(1);
+
+if(!error&&data&&data.length>0){
+supportContactCompleted=true;
+}else{
+supportContactCompleted=false;
+}
+}
+
+document.getElementById("supportContactForm").addEventListener("submit",async function(event){
+event.preventDefault();
+if(!currentUser||isAdminEmail())return;
+
+const name=document.getElementById("supportContactName").value.trim();
+const email=document.getElementById("supportContactEmail").value.trim();
+const phone=document.getElementById("supportContactPhone").value.trim();
+const subject=document.getElementById("supportContactSubject").value.trim();
+const btn=document.getElementById("supportContactSubmit");
+
+if(name.length<2||!email||!subject){
+message("supportContactStatus","Please complete all required fields.","error");
+return;
+}
+
+btn.disabled=true;
+message("supportContactStatus","Submitting your details...");
+
+try{
+await blockVestSupabase.auth.updateUser({
+data:{
+full_name:name,
+support_contact_submitted:true,
+support_phone:phone||null,
+last_known_location:customerLocationLabel
+}
+});
+
+await blockVestSupabase
+.from("profiles")
+.update({full_name:name,email:email})
+.eq("id",currentUser.id);
+
+const introLines=[
+`[Contact Form] Name: ${name} | Email: ${email}`+(phone?` | Phone: ${phone}`:""),
+`Location: ${customerLocationLabel}`,
+`Inquiry: ${subject}`
+].join("\n");
+
+const {error:msgError}=await blockVestSupabase
+.from("demo_support_messages")
+.insert({
+user_id:currentUser.id,
+sender_role:"customer",
+message:introLines
+});
+
+if(msgError)throw msgError;
+
+supportContactCompleted=true;
+document.getElementById("profileName").textContent=name;
+document.getElementById("welcomeText").textContent="Welcome, "+name;
+document.getElementById("nameSetup").classList.add("hidden");
+
+document.getElementById("supportContactStep").classList.add("hidden");
+document.getElementById("supportChatStep").classList.remove("hidden");
+await loadCustomerChat();
+}catch(err){
+message("supportContactStatus","Could not start chat: "+err.message,"error");
+}finally{
+btn.disabled=false;
+}
+});
+
+/* NAVIGATION */
 
 function openAuth(){
 document.getElementById("homePage").classList.add("hidden");
@@ -652,10 +899,12 @@ await loadTransactions();
 await loadDepositRequests();
 
 if(isAdminEmail()){
-document.getElementById("customerChatPanel").classList.add("hidden");
+document.getElementById("supportLauncher").classList.add("hidden");
+document.getElementById("supportWidget").classList.add("hidden");
 }else{
-document.getElementById("customerChatPanel").classList.remove("hidden");
-await loadCustomerChat();
+await detectAndPersistCustomerLocation();
+await evaluateOneTimeContactState();
+document.getElementById("supportLauncher").classList.remove("hidden");
 startChatRealtime();
 }
 
@@ -1578,6 +1827,105 @@ await loadDepositRequests();
 await loadInvestments();
 }
 
+/* PRIVATE FILE ATTACHMENTS & SIGNED DOWNLOAD LINKS */
+
+function handleAttachmentSelected(role,inputEl){
+const file=inputEl.files&&inputEl.files[0];
+if(!file)return;
+
+if(file.size>10*1024*1024){
+const statusId=role==="admin"?"adminChatStatus":"customerChatStatus";
+message(statusId,"File exceeds 10 MB limit.","error");
+inputEl.value="";
+return;
+}
+
+if(role==="admin"){
+pendingAdminFile=file;
+document.getElementById("adminAttachmentName").textContent=` ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+document.getElementById("adminAttachmentPreview").classList.remove("hidden");
+}else{
+pendingCustomerFile=file;
+document.getElementById("customerAttachmentName").textContent=` ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+document.getElementById("customerAttachmentPreview").classList.remove("hidden");
+}
+}
+
+function clearSelectedAttachment(role){
+if(role==="admin"){
+pendingAdminFile=null;
+document.getElementById("adminChatFile").value="";
+document.getElementById("adminAttachmentPreview").classList.add("hidden");
+}else{
+pendingCustomerFile=null;
+document.getElementById("customerChatFile").value="";
+document.getElementById("customerAttachmentPreview").classList.add("hidden");
+}
+}
+
+async function uploadPrivateAttachment(file,threadUserId){
+const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+const storagePath=`${threadUserId}/${Date.now()}_${safeName}`;
+
+const {error}=await blockVestSupabase.storage
+.from(SUPPORT_BUCKET)
+.upload(storagePath,file,{upsert:false});
+
+if(error)throw new Error("Attachment upload failed: "+error.message);
+
+return `${ATTACHMENT_MARKER}${storagePath}::${file.name}]]`;
+}
+
+async function downloadPrivateAttachment(storagePath,fileName,buttonEl){
+const originalLabel=buttonEl.textContent;
+buttonEl.disabled=true;
+buttonEl.textContent="Generating secure link...";
+
+try{
+const {data,error}=await blockVestSupabase.storage
+.from(SUPPORT_BUCKET)
+.createSignedUrl(storagePath,120,{download:fileName});
+
+if(error||!data?.signedUrl)throw error||new Error("Unable to generate signed download link.");
+
+const link=document.createElement("a");
+link.href=data.signedUrl;
+link.download=fileName;
+link.target="_blank";
+link.rel="noopener noreferrer";
+document.body.appendChild(link);
+link.click();
+link.remove();
+}catch(err){
+alert("Private download error: "+err.message);
+}finally{
+buttonEl.disabled=false;
+buttonEl.textContent=originalLabel;
+}
+}
+
+function parseMessageAndAttachment(rawText){
+const idx=rawText.indexOf(ATTACHMENT_MARKER);
+if(idx===-1)return {text:rawText,attachment:null};
+
+const textPart=rawText.slice(0,idx).trim();
+const tokenPart=rawText.slice(idx+ATTACHMENT_MARKER.length);
+const endIdx=tokenPart.indexOf("]]");
+if(endIdx===-1)return {text:rawText,attachment:null};
+
+const payload=tokenPart.slice(0,endIdx);
+const sep=payload.indexOf("::");
+if(sep===-1)return {text:rawText,attachment:null};
+
+return {
+text:textPart,
+attachment:{
+path:payload.slice(0,sep),
+name:payload.slice(sep+2)
+}
+};
+}
+
 /* CHAT MESSAGE DISPLAY */
 
 function renderChatMessages(containerId,messages){
@@ -1599,20 +1947,34 @@ bubble.className="chat-message "+
 const sender=document.createElement("strong");
 sender.textContent=item.sender_role==="admin"?"BlockVest Support":"Customer";
 
+const parsed=parseMessageAndAttachment(item.message||"");
+
 const content=document.createElement("div");
-content.textContent=item.message;
+content.style.whiteSpace="pre-wrap";
+content.textContent=parsed.text;
+
+bubble.append(sender,content);
+
+if(parsed.attachment){
+const dlBtn=document.createElement("button");
+dlBtn.type="button";
+dlBtn.className="attachment-pill";
+dlBtn.textContent="⬇ Download: "+parsed.attachment.name;
+dlBtn.onclick=()=>downloadPrivateAttachment(parsed.attachment.path,parsed.attachment.name,dlBtn);
+bubble.append(dlBtn);
+}
 
 const date=document.createElement("small");
 date.textContent=new Date(item.created_at).toLocaleString();
 
-bubble.append(sender,content,date);
+bubble.append(date);
 container.append(bubble);
 });
 
 container.scrollTop=container.scrollHeight;
 }
 
-/* CUSTOMER CHAT */
+/* CUSTOMER CHAT & ADMIN-ONLY TYPING BROADCAST */
 
 async function loadCustomerChat(){
 if(!currentUser||isAdminEmail())return;
@@ -1631,6 +1993,35 @@ return;
 renderChatMessages("customerChatMessages",data||[]);
 }
 
+document.getElementById("customerChatInput").addEventListener("input",function(){
+if(!currentUser||isAdminEmail()||!presenceChannel)return;
+
+const isTyping=this.value.trim().length>0;
+
+presenceChannel.send({
+type:"broadcast",
+event:"customer_typing",
+payload:{
+user_id:currentUser.id,
+typing:isTyping,
+location:customerLocationLabel
+}
+});
+
+clearTimeout(typingBroadcastTimeout);
+if(isTyping){
+typingBroadcastTimeout=setTimeout(()=>{
+if(presenceChannel&&currentUser){
+presenceChannel.send({
+type:"broadcast",
+event:"customer_typing",
+payload:{user_id:currentUser.id,typing:false}
+});
+}
+},2500);
+}
+});
+
 async function sendCustomerChatMessage(event){
 event.preventDefault();
 if(!currentUser||isAdminEmail()||chatSending)return;
@@ -1638,24 +2029,40 @@ if(!currentUser||isAdminEmail()||chatSending)return;
 const input=document.getElementById("customerChatInput");
 const textValue=input.value.trim();
 
-if(!textValue)return;
+if(!textValue&&!pendingCustomerFile)return;
 
 chatSending=true;
 document.getElementById("customerChatSend").disabled=true;
 
 try{
+let finalMessage=textValue;
+if(pendingCustomerFile){
+const token=await uploadPrivateAttachment(pendingCustomerFile,currentUser.id);
+finalMessage=(textValue?textValue+"\n":"")+token;
+}
+
 const {error}=await blockVestSupabase
 .from("demo_support_messages")
 .insert({
 user_id:currentUser.id,
 sender_role:"customer",
-message:textValue
+message:finalMessage
 });
 
 if(error)throw error;
 
 input.value="";
+clearSelectedAttachment("customer");
 message("customerChatStatus","Message sent.","success");
+
+if(presenceChannel){
+presenceChannel.send({
+type:"broadcast",
+event:"customer_typing",
+payload:{user_id:currentUser.id,typing:false}
+});
+}
+
 await loadCustomerChat();
 
 }catch(error){
@@ -1666,7 +2073,27 @@ document.getElementById("customerChatSend").disabled=false;
 }
 }
 
-/* ADMIN CHAT INBOX */
+/* ADMIN CHAT INBOX & LOCATION DISPLAY */
+
+function extractLocationFromMessages(messagesForUser){
+for(let i=messagesForUser.length-1;i>=0;i--){
+const msg=messagesForUser[i].message||"";
+const match=msg.match(/Location:\s*([^\n]+)/);
+if(match&&match[1])return match[1].trim();
+}
+return null;
+}
+
+function updateAdminTypingUI(){
+const indicator=document.getElementById("adminTypingIndicator");
+if(!indicator)return;
+
+if(selectedChatUserId&&activeCustomerTypingSet.has(selectedChatUserId)){
+indicator.textContent=`● ${selectedChatName||"Customer"} is typing...`;
+}else{
+indicator.textContent="";
+}
+}
 
 async function loadAdminChatThreads(){
 if(!currentUser||!isAdminEmail())return;
@@ -1691,11 +2118,16 @@ return;
 }
 
 const latestByUser=new Map();
+const messagesByUser=new Map();
 
 messages.forEach(item=>{
 if(!latestByUser.has(item.user_id)){
 latestByUser.set(item.user_id,item);
 }
+if(!messagesByUser.has(item.user_id)){
+messagesByUser.set(item.user_id,[]);
+}
+messagesByUser.get(item.user_id).push(item);
 });
 
 const userIds=[...latestByUser.keys()];
@@ -1716,6 +2148,9 @@ container.replaceChildren();
 latestByUser.forEach((latest,userId)=>{
 const profile=profileMap.get(userId);
 const name=profile?.full_name||profile?.email||"Customer";
+const userMsgs=messagesByUser.get(userId)||[];
+const loc=customerLocationsByUserId.get(userId)||extractLocationFromMessages(userMsgs)||"Location pending";
+customerLocationsByUserId.set(userId,loc);
 
 const button=document.createElement("button");
 button.type="button";
@@ -1723,20 +2158,41 @@ button.className="chat-thread"+
 (selectedChatUserId===userId?" active":"");
 
 const heading=document.createElement("strong");
-heading.textContent=name;
+heading.textContent=name+(profile?.email&&profile?.full_name?` (${profile.email})`:"");
+
+const locBadge=document.createElement("div");
+locBadge.className="location-badge";
+locBadge.textContent=" "+loc;
+
+const parsedLatest=parseMessageAndAttachment(latest.message||"");
+const previewText=parsedLatest.text||(parsedLatest.attachment?` ${parsedLatest.attachment.name}`:"");
 
 const preview=document.createElement("p");
 preview.className="muted";
-preview.textContent=(latest.sender_role==="admin"?"You: ":"Customer: ")+latest.message;
+preview.textContent=(latest.sender_role==="admin"?"You: ":"Customer: ")+previewText;
+
+if(activeCustomerTypingSet.has(userId)){
+const typingTag=document.createElement("div");
+typingTag.className="typing-indicator";
+typingTag.textContent="● Typing now...";
+button.append(heading,locBadge,typingTag,preview);
+}else{
+button.append(heading,locBadge,preview);
+}
 
 const date=document.createElement("small");
 date.textContent=new Date(latest.created_at).toLocaleString();
 
-button.append(heading,preview,date);
+button.append(date);
 button.onclick=()=>selectAdminChat(userId,name);
 
 container.append(button);
 });
+
+if(selectedChatUserId){
+const activeLoc=customerLocationsByUserId.get(selectedChatUserId)||"Location pending";
+document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
+}
 }
 
 async function selectAdminChat(userId,name){
@@ -1744,9 +2200,14 @@ selectedChatUserId=userId;
 selectedChatName=name;
 
 document.getElementById("adminChatTitle").textContent="Conversation with "+name;
+const activeLoc=customerLocationsByUserId.get(userId)||"Location pending";
+document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
+
 document.getElementById("adminChatInput").disabled=false;
 document.getElementById("adminChatSend").disabled=false;
+document.getElementById("adminAttachBtn").disabled=false;
 
+updateAdminTypingUI();
 await loadAdminChatMessages();
 await loadAdminChatThreads();
 }
@@ -1776,23 +2237,30 @@ if(!selectedChatUserId||!currentUser||!isAdminEmail()||chatSending)return;
 const input=document.getElementById("adminChatInput");
 const textValue=input.value.trim();
 
-if(!textValue)return;
+if(!textValue&&!pendingAdminFile)return;
 
 chatSending=true;
 document.getElementById("adminChatSend").disabled=true;
 
 try{
+let finalMessage=textValue;
+if(pendingAdminFile){
+const token=await uploadPrivateAttachment(pendingAdminFile,selectedChatUserId);
+finalMessage=(textValue?textValue+"\n":"")+token;
+}
+
 const {error}=await blockVestSupabase
 .from("demo_support_messages")
 .insert({
 user_id:selectedChatUserId,
 sender_role:"admin",
-message:textValue
+message:finalMessage
 });
 
 if(error)throw error;
 
 input.value="";
+clearSelectedAttachment("admin");
 message("adminChatStatus","Reply sent.","success");
 
 await loadAdminChatMessages();
@@ -1806,7 +2274,7 @@ document.getElementById("adminChatSend").disabled=false;
 }
 }
 
-/* SUPABASE REALTIME */
+/* SUPABASE REALTIME (MESSAGES + ADMIN-ONLY TYPING & LOCATION) */
 
 function startChatRealtime(){
 if(!currentUser)return;
@@ -1814,6 +2282,10 @@ if(!currentUser)return;
 if(chatChannel){
 blockVestSupabase.removeChannel(chatChannel);
 chatChannel=null;
+}
+if(presenceChannel){
+blockVestSupabase.removeChannel(presenceChannel);
+presenceChannel=null;
 }
 
 const admin=isAdminEmail();
@@ -1845,6 +2317,35 @@ if(status==="CHANNEL_ERROR"){
 console.error("Chat Realtime subscription error.");
 }
 });
+
+presenceChannel=blockVestSupabase
+.channel("blockvest-support-presence")
+.on("broadcast",{event:"customer_typing"},({payload})=>{
+// Admin-only typing & live location listener
+if(!isAdminEmail()||!payload?.user_id)return;
+
+if(payload.location){
+customerLocationsByUserId.set(payload.user_id,payload.location);
+}
+
+clearTimeout(adminTypingClearTimers.get(payload.user_id));
+
+if(payload.typing){
+activeCustomerTypingSet.add(payload.user_id);
+const timer=setTimeout(()=>{
+activeCustomerTypingSet.delete(payload.user_id);
+updateAdminTypingUI();
+loadAdminChatThreads();
+},3200);
+adminTypingClearTimers.set(payload.user_id,timer);
+}else{
+activeCustomerTypingSet.delete(payload.user_id);
+}
+
+updateAdminTypingUI();
+loadAdminChatThreads();
+})
+.subscribe();
 }
 
 document.getElementById("customerChatForm")
@@ -1860,6 +2361,10 @@ if(chatChannel){
 await blockVestSupabase.removeChannel(chatChannel);
 chatChannel=null;
 }
+if(presenceChannel){
+await blockVestSupabase.removeChannel(presenceChannel);
+presenceChannel=null;
+}
 
 const {error}=await blockVestSupabase.auth.signOut();
 
@@ -1874,6 +2379,10 @@ customerInvestmentCache=[];
 customerWithdrawalCache=[];
 selectedChatUserId=null;
 selectedChatName="";
+supportContactCompleted=false;
+activeCustomerTypingSet.clear();
+clearSelectedAttachment("customer");
+clearSelectedAttachment("admin");
 
 if(projectionTimer){
 clearInterval(projectionTimer);
@@ -1881,7 +2390,8 @@ projectionTimer=null;
 }
 
 document.getElementById("adminArea").classList.add("hidden");
-document.getElementById("customerChatPanel").classList.remove("hidden");
+document.getElementById("supportLauncher").classList.add("hidden");
+document.getElementById("supportWidget").classList.add("hidden");
 document.getElementById("accountArea").classList.add("hidden");
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("navAccount").classList.add("hidden");
