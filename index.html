@@ -735,11 +735,12 @@ list.textContent="Unable to load investment records: "+error.message;
 return;
 }
 
+/* CORRECTED: use the actual withdrawal table column names. */
 const {data:withdrawals,error:withdrawalError}=await blockVestSupabase
 .from("demo_withdrawal_requests")
-.select("id,investment_id,amount_usd,status,created_at,reviewed_at")
+.select("id,investment_id,amount_usd,status,requested_at,decision_at,admin_note")
 .eq("user_id",currentUser.id)
-.order("created_at",{ascending:false});
+.order("requested_at",{ascending:false});
 
 if(withdrawalError){
 withdrawalList.textContent="Unable to load withdrawal requests: "+withdrawalError.message;
@@ -906,11 +907,19 @@ title.textContent="Demo Withdrawal Request";
 li.append(title,document.createElement("br"));
 li.append("Hypothetical requested amount: "+money(item.amount_usd),document.createElement("br"));
 li.append("Status: "+item.status.toUpperCase(),document.createElement("br"));
-li.append("Submitted: "+new Date(item.created_at).toLocaleString());
 
-if(item.reviewed_at){
+/* CORRECTED: requested_at replaces created_at. */
+li.append("Submitted: "+new Date(item.requested_at).toLocaleString());
+
+/* CORRECTED: decision_at replaces reviewed_at. */
+if(item.decision_at){
 li.append(document.createElement("br"));
-li.append("Reviewed: "+new Date(item.reviewed_at).toLocaleString());
+li.append("Decision date: "+new Date(item.decision_at).toLocaleString());
+}
+
+if(item.admin_note){
+li.append(document.createElement("br"));
+li.append("Administrator note: "+item.admin_note);
 }
 
 list.append(li);
@@ -1289,10 +1298,11 @@ if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL)return;
 const list=document.getElementById("adminWithdrawalList");
 list.textContent="Loading withdrawal requests...";
 
+/* CORRECTED: query the actual table columns. */
 const {data:requests,error}=await blockVestSupabase
 .from("demo_withdrawal_requests")
-.select("id,user_id,investment_id,amount_usd,status,created_at,reviewed_at")
-.order("created_at",{ascending:false});
+.select("id,user_id,investment_id,amount_usd,status,requested_at,decision_at,admin_note")
+.order("requested_at",{ascending:false});
 
 if(error){
 list.textContent="Unable to load withdrawal requests: "+error.message;
@@ -1345,15 +1355,22 @@ status.textContent="Status: "+item.status.toUpperCase();
 
 const submitted=document.createElement("p");
 submitted.className="muted";
-submitted.textContent="Submitted: "+new Date(item.created_at).toLocaleString();
+submitted.textContent="Submitted: "+new Date(item.requested_at).toLocaleString();
 
 card.append(heading,customer,email,amount,investment,status,submitted);
 
-if(item.reviewed_at){
+/* CORRECTED: decision_at replaces reviewed_at. */
+if(item.decision_at){
 const reviewed=document.createElement("p");
 reviewed.className="muted";
-reviewed.textContent="Reviewed: "+new Date(item.reviewed_at).toLocaleString();
+reviewed.textContent="Decision date: "+new Date(item.decision_at).toLocaleString();
 card.append(reviewed);
+}
+
+if(item.admin_note){
+const note=document.createElement("p");
+note.textContent="Administrator note: "+item.admin_note;
+card.append(note);
 }
 
 if(item.status==="pending"){
