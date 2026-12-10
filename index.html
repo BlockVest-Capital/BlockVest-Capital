@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,71 +6,265 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="BlockVest Capital - Bitcoin investment platform demonstration.">
 <title>BlockVest Capital | Bitcoin Investment</title>
+
 <style>
-:root{--navy:#07182d;--navy2:#102b49;--gold:#d6a943;--goldlight:#f2ce78;--white:#fff;--muted:#68758a;--bg:#f5f7fa}
+:root{
+--navy:#07182d;
+--navy2:#102b49;
+--gold:#d6a943;
+--goldlight:#f2ce78;
+--white:#fff;
+--muted:#68758a;
+--bg:#f5f7fa;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#152238;line-height:1.6}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:#152238;
+line-height:1.6
+}
 a{text-decoration:none;color:inherit}
-header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:20px;font-weight:bold;line-height:1.1}
+header{
+background:var(--navy);
+color:white;
+padding:16px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+position:sticky;
+top:0;
+z-index:10;
+flex-wrap:wrap
+}
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-family:Georgia,serif;
+font-size:20px;
+font-weight:bold;
+line-height:1.1
+}
 .logo{color:var(--goldlight);font-size:38px}
-.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:4px;margin-top:5px}
-nav{display:flex;align-items:center;gap:17px;font-size:13px;flex-wrap:wrap}
+.brand small{
+display:block;
+color:var(--gold);
+font-size:11px;
+letter-spacing:4px;
+margin-top:5px
+}
+nav{
+display:flex;
+align-items:center;
+gap:17px;
+font-size:13px;
+flex-wrap:wrap
+}
 nav a:hover{color:var(--goldlight)}
-.btn{display:inline-block;background:var(--gold);color:var(--navy);border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn{
+display:inline-block;
+background:var(--gold);
+color:var(--navy);
+border:0;
+padding:12px 20px;
+border-radius:7px;
+font-weight:bold;
+cursor:pointer
+}
 .btn:hover{background:var(--goldlight)}
-.btn-outline{background:transparent;border:1px solid var(--gold);color:white}
+.btn-outline{
+background:transparent;
+border:1px solid var(--gold);
+color:white
+}
 button:disabled{opacity:.6;cursor:not-allowed}
-.hero{background:linear-gradient(90deg,rgba(4,17,34,.97),rgba(4,17,34,.68)),url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center;color:white;padding:100px 7%;min-height:460px;display:flex;align-items:center}
+.hero{
+background:linear-gradient(90deg,rgba(4,17,34,.97),rgba(4,17,34,.68)),
+url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1800&q=85");
+background-size:cover;
+background-position:center;
+color:white;
+padding:100px 7%;
+min-height:460px;
+display:flex;
+align-items:center
+}
 .hero-content{max-width:650px}
-.eyebrow{color:var(--goldlight);letter-spacing:3px;font-size:12px;font-weight:bold}
-.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,65px);line-height:1.12;margin:20px 0}
+.eyebrow{
+color:var(--goldlight);
+letter-spacing:3px;
+font-size:12px;
+font-weight:bold
+}
+.hero h1{
+font-family:Georgia,serif;
+font-size:clamp(38px,6vw,65px);
+line-height:1.12;
+margin:20px 0
+}
 .hero h1 span{color:var(--goldlight)}
-.hero p{color:#d4dce7;max-width:520px;margin-bottom:28px;font-size:17px}
+.hero p{
+color:#d4dce7;
+max-width:520px;
+margin-bottom:28px;
+font-size:17px
+}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
 section{padding:65px 6%}
 .section-heading{text-align:center;margin-bottom:35px}
-.section-heading h2{font-family:Georgia,serif;font-size:32px;color:var(--navy)}
+.section-heading h2{
+font-family:Georgia,serif;
+font-size:32px;
+color:var(--navy)
+}
 .section-heading p{color:var(--muted);margin-top:8px}
-.demo-notice{background:#fff7e5;border:1px solid #ead29b;color:#70551c;text-align:center;padding:12px 15px;font-size:13px}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1200px;margin:auto}
-.plan,.panel,.step{background:white;border:1px solid #dce2eb;border-radius:12px;padding:24px 19px;box-shadow:0 5px 20px rgba(10,30,55,.05)}
+.demo-notice{
+background:#fff7e5;
+border:1px solid #ead29b;
+color:#70551c;
+text-align:center;
+padding:12px 15px;
+font-size:13px
+}
+.plans{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+max-width:1200px;
+margin:auto
+}
+.plan,.panel,.step{
+background:white;
+border:1px solid #dce2eb;
+border-radius:12px;
+padding:24px 19px;
+box-shadow:0 5px 20px rgba(10,30,55,.05)
+}
 .plan{text-align:center;position:relative}
 .plan.featured{border:2px solid var(--gold);transform:translateY(-7px)}
-.plan-icon{width:48px;height:48px;border-radius:50%;background:#fff2d1;color:#a87919;display:grid;place-items:center;font-size:25px;margin:0 auto 15px}
+.plan-icon{
+width:48px;
+height:48px;
+border-radius:50%;
+background:#fff2d1;
+color:#a87919;
+display:grid;
+place-items:center;
+font-size:25px;
+margin:0 auto 15px
+}
 .plan h3{color:var(--navy);font-size:20px}
-.price{font-size:23px;font-weight:bold;margin:12px 0;color:#17253b}
+.price{
+font-size:23px;
+font-weight:bold;
+margin:12px 0;
+color:#17253b
+}
 .plan p{color:var(--muted);font-size:13px}
 .plan button{width:100%;margin-top:20px}
-.plan-label{position:absolute;top:0;left:0;right:0;background:var(--gold);color:var(--navy);font-size:11px;padding:4px;font-weight:bold;border-radius:9px 9px 0 0}
+.plan-label{
+position:absolute;
+top:0;
+left:0;
+right:0;
+background:var(--gold);
+color:var(--navy);
+font-size:11px;
+padding:4px;
+font-weight:bold;
+border-radius:9px 9px 0 0
+}
 .plan.featured .plan-icon{margin-top:20px}
 .features{background:var(--navy);color:white}
-.feature-grid,.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1100px;margin:auto;text-align:center}
+.feature-grid,.how-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+max-width:1100px;
+margin:auto;
+text-align:center
+}
 .feature{padding:20px}
-.feature .symbol{color:var(--goldlight);font-size:35px;margin-bottom:12px}
+.feature .symbol{
+color:var(--goldlight);
+font-size:35px;
+margin-bottom:12px
+}
 .feature p,.step p{color:var(--muted);font-size:14px}
 .features .feature p{color:#b9c6d6}
 .step-number{color:#a87919;font-size:25px;font-weight:bold}
 .step h3{color:var(--navy);margin:10px 0}
-.cta{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;text-align:center;padding:60px 20px}
-.cta h2{font-family:Georgia,serif;font-size:32px;margin-bottom:12px}
+.cta{
+background:linear-gradient(120deg,var(--navy),var(--navy2));
+color:white;
+text-align:center;
+padding:60px 20px
+}
+.cta h2{
+font-family:Georgia,serif;
+font-size:32px;
+margin-bottom:12px
+}
 .cta p{color:#cbd5e1;margin-bottom:24px}
-footer{background:#041020;color:#b9c6d6;padding:35px 6%;text-align:center;font-size:13px}
+footer{
+background:#041020;
+color:#b9c6d6;
+padding:35px 6%;
+text-align:center;
+font-size:13px
+}
 footer .brand{justify-content:center;margin-bottom:15px;color:white}
 footer p{margin:9px 0}
 .hidden{display:none!important}
 #accountArea{padding:55px 5%;max-width:1100px;margin:auto}
-.account-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.account-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:25px
+}
 .account-heading h2{color:var(--navy);font-family:Georgia,serif}
 .account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .panel h3{color:var(--navy);margin-bottom:15px}
-.balance-card{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;border-radius:12px;padding:25px;margin-bottom:20px}
+.balance-card{
+background:linear-gradient(120deg,var(--navy),var(--navy2));
+color:white;
+border-radius:12px;
+padding:25px;
+margin-bottom:20px
+}
 .balance-card small{color:#d5dfeb}
-.balance-value{font-size:30px;font-weight:bold;margin:8px 0;color:var(--goldlight)}
+.balance-value{
+font-size:30px;
+font-weight:bold;
+margin:8px 0;
+color:var(--goldlight)
+}
 .field{margin:13px 0}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}
-.field input,.field select{width:100%;padding:13px;border:1px solid #ccd4df;border-radius:7px;font-size:15px;background:white;color:#152238}
-.form-message{font-size:13px;margin-top:12px;overflow-wrap:anywhere}
+.field label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin-bottom:5px
+}
+.field input,.field select{
+width:100%;
+padding:13px;
+border:1px solid #ccd4df;
+border-radius:7px;
+font-size:15px;
+background:white;
+color:#152238
+}
+.form-message{
+font-size:13px;
+margin-top:12px;
+overflow-wrap:anywhere
+}
 .success{color:#167445}
 .error{color:#bd3030}
 .auth-wrap{max-width:520px;margin:35px auto;padding:25px}
@@ -77,55 +272,140 @@ footer p{margin:9px 0}
 .auth-tabs button{flex:1}
 .auth-tabs .active{background:var(--navy);color:white}
 .data-list{list-style:none}
-.data-list li{border-bottom:1px solid #e6eaf0;padding:12px 0;font-size:14px;overflow-wrap:anywhere}
+.data-list li{
+border-bottom:1px solid #e6eaf0;
+padding:12px 0;
+font-size:14px;
+overflow-wrap:anywhere
+}
 .muted{color:var(--muted);font-size:13px}
-.demo-warning{background:#fff7e5;color:#70551c;border:1px solid #ead29b;padding:12px;border-radius:8px;font-size:12px;margin:15px 0}
-.wallet-label{background:#f0f3f7;border:1px dashed #9aa8ba;padding:15px;border-radius:8px;font-family:monospace;font-weight:bold;overflow-wrap:anywhere;margin:12px 0}
+.demo-warning{
+background:#fff7e5;
+color:#70551c;
+border:1px solid #ead29b;
+padding:12px;
+border-radius:8px;
+font-size:12px;
+margin:15px 0
+}
+.wallet-label{
+background:#f0f3f7;
+border:1px dashed #9aa8ba;
+padding:15px;
+border-radius:8px;
+font-family:monospace;
+font-weight:bold;
+overflow-wrap:anywhere;
+margin:12px 0
+}
 .deposit-panel{border:2px solid var(--gold)}
 .admin-panel{border:2px solid var(--gold);margin-bottom:30px}
-.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.admin-stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin:20px 0
+}
 .admin-stats .balance-card{margin:0}
-.admin-request{background:#fff;border:1px solid #dce2eb;border-radius:9px;padding:15px;margin:12px 0}
-.admin-request p{margin:4px 0}
+.admin-request,.withdrawal-card{
+background:#fff;
+border:1px solid #dce2eb;
+border-radius:9px;
+padding:15px;
+margin:12px 0
+}
+.admin-request p,.withdrawal-card p{margin:4px 0}
 .admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .reject-btn{background:#f2d6d6;color:#8b2020}
 .status-pending{color:#9a6a00}
 .status-approved{color:#167445}
 .status-rejected{color:#bd3030}
+.projection-card{
+background:#f7f9fc;
+border:1px solid #dce2eb;
+border-radius:9px;
+padding:15px;
+margin-top:12px
+}
+.projection-value{
+color:#167445;
+font-size:23px;
+font-weight:bold;
+margin:7px 0
+}
+.progress-track{
+height:9px;
+background:#e2e8f0;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0
+}
+.progress-fill{
+height:100%;
+background:var(--gold);
+border-radius:20px;
+transition:width .5s ease
+}
+.countdown{
+font-weight:bold;
+color:var(--navy);
+font-variant-numeric:tabular-nums
+}
+.simulation-label{
+color:#8a6416;
+font-size:11px;
+font-weight:bold;
+letter-spacing:1px
+}
 @media(max-width:900px){
- .plans{grid-template-columns:repeat(2,1fr)}
- .admin-stats{grid-template-columns:repeat(2,1fr)}
+.plans{grid-template-columns:repeat(2,1fr)}
+.admin-stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){
- header{padding:13px 5%}
- nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}
- .brand{font-size:17px}
- .hero{padding:70px 6%;min-height:420px}
- section{padding:50px 5%}
- .plans,.account-grid,.feature-grid,.how-grid{grid-template-columns:1fr}
- .plan.featured{transform:none}
- .section-heading h2{font-size:27px}
- .account-heading{align-items:flex-start}
- .admin-stats{grid-template-columns:1fr 1fr}
- .admin-stats .balance-card{padding:15px}
- .admin-stats .balance-value{font-size:24px}
+header{padding:13px 5%}
+nav{
+width:100%;
+justify-content:space-between;
+gap:8px;
+font-size:12px
+}
+.brand{font-size:17px}
+.hero{padding:70px 6%;min-height:420px}
+section{padding:50px 5%}
+.plans,.account-grid,.feature-grid,.how-grid{grid-template-columns:1fr}
+.plan.featured{transform:none}
+.section-heading h2{font-size:27px}
+.account-heading{align-items:flex-start}
+.admin-stats{grid-template-columns:1fr 1fr}
+.admin-stats .balance-card{padding:15px}
+.admin-stats .balance-value{font-size:24px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="#" class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></a>
+<a href="#" class="brand">
+<span class="logo">₿</span>
+<span>BLOCKVEST<small>CAPITAL</small></span>
+</a>
 <nav>
-<a href="#">Home</a><a href="#plans">Plans</a><a href="#how">How It Works</a><a href="#about">About</a>
+<a href="#">Home</a>
+<a href="#plans">Plans</a>
+<a href="#how">How It Works</a>
+<a href="#about">About</a>
 <a href="#accountArea" id="navAccount" class="hidden">My Account</a>
 <button class="btn" id="navAuth" onclick="openAuth()">Sign In / Register</button>
 </nav>
 </header>
 
-<div class="demo-notice">DEMONSTRATION PLATFORM — All balances, investments and performance figures are simulated.</div>
+<div class="demo-notice">
+DEMONSTRATION PLATFORM — All balances, investments, projections and performance figures are simulated. No real funds or Bitcoin are accepted or paid.
+</div>
 
 <main id="homePage">
+
 <section class="hero">
 <div class="hero-content">
 <div class="eyebrow">DIGITAL ASSET INVESTMENT EXPERIENCE</div>
@@ -142,51 +422,140 @@ footer p{margin:9px 0}
 <div class="section-heading">
 <div class="eyebrow">EXPLORE YOUR OPTIONS</div>
 <h2>Our Investment Plans</h2>
-<p>Choose a demonstration tier to explore the platform.</p>
+<p>All demonstration plans include the same features.</p>
 </div>
+
 <div class="plans">
-<div class="plan"><div class="plan-icon">★</div><h3>Starter Plan</h3><div class="price">$100 – $499</div><p>Entry-level demonstration tier.</p><p>Illustrative duration: 7 days</p><button class="btn" onclick="selectPlan('Starter')">Explore Plan →</button></div>
-<div class="plan"><div class="plan-icon">◆</div><h3>Silver Plan</h3><div class="price">$500 – $1,999</div><p>Intermediate demonstration tier.</p><p>Illustrative duration: 7 days</p><button class="btn" onclick="selectPlan('Silver')">Explore Plan →</button></div>
-<div class="plan featured"><div class="plan-label">FEATURED TIER</div><div class="plan-icon">★</div><h3>Gold Plan</h3><div class="price">$2,000 – $4,999</div><p>Advanced demonstration tier.</p><p>Illustrative duration: 7 days</p><button class="btn" onclick="selectPlan('Gold')">Explore Plan →</button></div>
-<div class="plan"><div class="plan-icon">♛</div><h3>Platinum Plan</h3><div class="price">$5,000+</div><p>Premium demonstration tier.</p><p>Illustrative duration: 7 days</p><button class="btn" onclick="selectPlan('Platinum')">Explore Plan →</button></div>
+<div class="plan">
+<div class="plan-icon">★</div>
+<h3>Starter Plan</h3>
+<div class="price">$100 – $499</div>
+<p>Full demonstration features.</p>
+<p>Illustrative duration: 7 days</p>
+<button class="btn" onclick="selectPlan('Starter')">Explore Plan →</button>
+</div>
+
+<div class="plan">
+<div class="plan-icon">◆</div>
+<h3>Silver Plan</h3>
+<div class="price">$500 – $1,999</div>
+<p>Full demonstration features.</p>
+<p>Illustrative duration: 7 days</p>
+<button class="btn" onclick="selectPlan('Silver')">Explore Plan →</button>
+</div>
+
+<div class="plan featured">
+<div class="plan-label">FEATURED TIER</div>
+<div class="plan-icon">★</div>
+<h3>Gold Plan</h3>
+<div class="price">$2,000 – $4,999</div>
+<p>Full demonstration features.</p>
+<p>Illustrative duration: 7 days</p>
+<button class="btn" onclick="selectPlan('Gold')">Explore Plan →</button>
+</div>
+
+<div class="plan">
+<div class="plan-icon">♛</div>
+<h3>Platinum Plan</h3>
+<div class="price">$5,000+</div>
+<p>Full demonstration features.</p>
+<p>Illustrative duration: 7 days</p>
+<button class="btn" onclick="selectPlan('Platinum')">Explore Plan →</button>
+</div>
 </div>
 </section>
 
 <section class="features" id="about">
-<div class="section-heading"><div class="eyebrow">THE BLOCKVEST EXPERIENCE</div><h2 style="color:white">A Better Way to Track</h2><p>Explore the features of our demonstration platform.</p></div>
+<div class="section-heading">
+<div class="eyebrow">THE BLOCKVEST EXPERIENCE</div>
+<h2 style="color:white">A Better Way to Track</h2>
+<p>Explore the features of our demonstration platform.</p>
+</div>
 <div class="feature-grid">
-<div class="feature"><div class="symbol">◈</div><h3>Investment Tracking</h3><p>Explore simulated investment activity and progress.</p></div>
-<div class="feature"><div class="symbol">⌁</div><h3>Portfolio Overview</h3><p>View illustrative balances and portfolio information.</p></div>
-<div class="feature"><div class="symbol">▣</div><h3>Account Management</h3><p>Explore your customer account experience.</p></div>
+<div class="feature">
+<div class="symbol">◈</div>
+<h3>Investment Tracking</h3>
+<p>Explore simulated investment activity and progress.</p>
+</div>
+<div class="feature">
+<div class="symbol">⌁</div>
+<h3>Portfolio Overview</h3>
+<p>View illustrative balances and portfolio information.</p>
+</div>
+<div class="feature">
+<div class="symbol">▣</div>
+<h3>Account Management</h3>
+<p>Explore your customer account experience.</p>
+</div>
 </div>
 </section>
 
 <section id="how">
-<div class="section-heading"><div class="eyebrow">GETTING STARTED</div><h2>How It Works</h2><p>Explore the proposed customer journey.</p></div>
+<div class="section-heading">
+<div class="eyebrow">GETTING STARTED</div>
+<h2>How It Works</h2>
+<p>Explore the proposed customer journey.</p>
+</div>
 <div class="how-grid">
-<div class="step"><div class="step-number">01</div><h3>Create an Account</h3><p>Register for a demonstration account.</p></div>
-<div class="step"><div class="step-number">02</div><h3>Explore Plans</h3><p>Compare the four illustrative investment tiers.</p></div>
-<div class="step"><div class="step-number">03</div><h3>Track Progress</h3><p>View simulated portfolio activity over seven days.</p></div>
+<div class="step">
+<div class="step-number">01</div>
+<h3>Create an Account</h3>
+<p>Register for a demonstration account.</p>
+</div>
+<div class="step">
+<div class="step-number">02</div>
+<h3>Explore Plans</h3>
+<p>Compare the four illustrative investment tiers.</p>
+</div>
+<div class="step">
+<div class="step-number">03</div>
+<h3>Track Progress</h3>
+<p>View simulated portfolio activity over seven days.</p>
+</div>
 </div>
 </section>
 
-<section class="cta"><h2>Discover BlockVest Capital</h2><p>Explore our Bitcoin investment platform demonstration.</p><button class="btn" onclick="openAuth();showRegister()">Create Your Demo Account →</button></section>
+<section class="cta">
+<h2>Discover BlockVest Capital</h2>
+<p>Explore our Bitcoin investment platform demonstration.</p>
+<button class="btn" onclick="openAuth();showRegister()">Create Your Demo Account →</button>
+</section>
+
 </main>
 
 <section id="authArea" class="hidden">
 <div class="auth-wrap panel">
-<div class="section-heading"><div class="eyebrow">BLOCKVEST CAPITAL</div><h2 id="authTitle">Welcome Back</h2><p>Access your demonstration account.</p></div>
+<div class="section-heading">
+<div class="eyebrow">BLOCKVEST CAPITAL</div>
+<h2 id="authTitle">Welcome Back</h2>
+<p>Access your demonstration account.</p>
+</div>
+
 <div class="auth-tabs">
 <button class="btn active" id="loginTab" onclick="showLogin()">Sign In</button>
 <button class="btn" id="registerTab" onclick="showRegister()">Register</button>
 </div>
+
 <form id="authForm">
-<div class="field hidden" id="nameField"><label for="fullName">Full Name</label><input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name"></div>
-<div class="field"><label for="email">Email Address</label><input id="email" type="email" autocomplete="email" required placeholder="Enter your email"></div>
-<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Enter your password"></div>
+<div class="field hidden" id="nameField">
+<label for="fullName">Full Name</label>
+<input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name">
+</div>
+
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" type="email" autocomplete="email" required placeholder="Enter your email">
+</div>
+
+<div class="field">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Enter your password">
+</div>
+
 <button class="btn" id="authSubmit" type="submit" style="width:100%">Sign In</button>
 <p id="authMessage" class="form-message" role="status"></p>
 </form>
+
 <p class="muted" style="margin-top:18px">Demo platform only. Registration does not create a real investment account.</p>
 <button class="btn btn-outline" style="color:var(--navy);margin-top:15px" onclick="backHome()">← Back to Home</button>
 </div>
@@ -199,26 +568,51 @@ footer p{margin:9px 0}
 <div class="eyebrow">ADMINISTRATION</div>
 <h2 style="color:var(--navy);margin-top:5px">BlockVest Admin Dashboard</h2>
 <p class="muted">Administrator: blockvestcapital51@gmail.com</p>
+
 <div class="demo-warning">
 Admin controls apply only to demonstration requests. Approval does not verify or receive Bitcoin and does not activate a real investment.
 </div>
+
 <div class="admin-stats">
 <div class="balance-card"><small>TOTAL REQUESTS</small><div class="balance-value" id="adminTotal">0</div></div>
 <div class="balance-card"><small>PENDING</small><div class="balance-value" id="adminPending">0</div></div>
 <div class="balance-card"><small>APPROVED</small><div class="balance-value" id="adminApproved">0</div></div>
 <div class="balance-card"><small>REJECTED</small><div class="balance-value" id="adminRejected">0</div></div>
 </div>
+
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0">
 <h3 style="margin:0">All Customer Demo Deposit Requests</h3>
 <button class="btn" type="button" onclick="loadAdminRequests()">Refresh Requests</button>
 </div>
-<ul class="data-list" id="adminRequestList"><li>Loading requests...</li></ul>
+
+<ul class="data-list" id="adminRequestList">
+<li>Loading requests...</li>
+</ul>
+
 <p id="adminMessage" class="form-message" role="status"></p>
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0 15px">
+<h3 style="margin:0">Customer Demo Withdrawal Requests</h3>
+<button class="btn" type="button" onclick="loadAdminWithdrawals()">Refresh Withdrawals</button>
+</div>
+
+<div class="demo-warning">
+Withdrawal approvals are simulated administrative decisions only. No money or Bitcoin is transferred.
+</div>
+
+<ul class="data-list" id="adminWithdrawalList">
+<li>Loading withdrawal requests...</li>
+</ul>
+<p id="adminWithdrawalMessage" class="form-message" role="status"></p>
 </div>
 </div>
 
 <div class="account-heading">
-<div><div class="eyebrow">CUSTOMER AREA</div><h2>Account Overview</h2><p class="muted" id="welcomeText">Welcome to BlockVest Capital.</p></div>
+<div>
+<div class="eyebrow">CUSTOMER AREA</div>
+<h2>Account Overview</h2>
+<p class="muted" id="welcomeText">Welcome to BlockVest Capital.</p>
+</div>
 <button class="btn" onclick="signOut()">Sign Out</button>
 </div>
 
@@ -229,12 +623,26 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 </div>
 
 <div class="account-grid">
+
 <div class="panel">
 <h3>Request a Demo Deposit</h3>
-<div class="demo-warning">This is a simulated deposit demonstration. No real Bitcoin or money is accepted or collected.</div>
+<div class="demo-warning">
+This is a simulated deposit demonstration. No real Bitcoin or money is accepted or collected.
+</div>
+
 <form id="investmentForm">
-<div class="field"><label for="planSelect">Select Plan</label><select id="planSelect" required><option value="">Loading plans...</option></select></div>
-<div class="field"><label for="investmentAmount">Demo Amount (USD)</label><input id="investmentAmount" type="number" min="100" step="0.01" required placeholder="Example: 150"></div>
+<div class="field">
+<label for="planSelect">Select Plan</label>
+<select id="planSelect" required>
+<option value="">Loading plans...</option>
+</select>
+</div>
+
+<div class="field">
+<label for="investmentAmount">Demo Amount (USD)</label>
+<input id="investmentAmount" type="number" min="100" step="0.01" required placeholder="Example: 150">
+</div>
+
 <button class="btn" id="investmentSubmit" type="submit" style="width:100%">Continue to Demo Deposit</button>
 <p id="investmentMessage" class="form-message" role="status"></p>
 </form>
@@ -244,12 +652,19 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 <h3>Bitcoin Deposit Demonstration</h3>
 <p class="muted">Selected plan: <strong id="depositPlanName">—</strong></p>
 <p class="muted">Demo amount: <strong id="depositAmount">$0.00</strong></p>
-<div class="demo-warning"><strong>IMPORTANT:</strong> This is not a real Bitcoin wallet address. Do not send funds. No payment will be received or verified.</div>
+
+<div class="demo-warning">
+<strong>IMPORTANT:</strong> This is not a real Bitcoin wallet address. Do not send funds. No payment will be received or verified.
+</div>
+
 <p><strong>Fictional wallet label:</strong></p>
 <div class="wallet-label" id="walletLabel">DEMO-BTC-WALLET-NOT-FOR-PAYMENT</div>
+
 <button class="btn" type="button" onclick="copyWalletLabel()">Copy Sample Label</button>
 <p id="copyMessage" class="form-message" role="status"></p>
+
 <p class="muted" style="margin-top:15px">Submitting the button below only creates a pending demonstration request. It does not make a payment or activate an investment.</p>
+
 <button class="btn" id="depositSubmit" type="button" style="width:100%;margin-top:15px" onclick="submitDemoDeposit()">Submit Demo Deposit Request</button>
 <button class="btn btn-outline" type="button" style="color:var(--navy);margin-top:10px;width:100%" onclick="cancelDemoDeposit()">Cancel</button>
 <p id="depositMessage" class="form-message" role="status"></p>
@@ -257,17 +672,38 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 
 <div class="panel">
 <h3>Your Demo Investments</h3>
-<ul class="data-list" id="investmentList"><li>Loading investments...</li></ul>
+<div class="demo-warning">
+SIMULATION ONLY. Projected growth figures are hypothetical. They are not real earnings or withdrawable funds.
+</div>
+<ul class="data-list" id="investmentList">
+<li>Loading investments...</li>
+</ul>
+</div>
+
+<div class="panel">
+<h3>Demo Withdrawal Requests</h3>
+<p class="muted">Requests become available after the full seven-day demonstration period.</p>
+<div class="demo-warning">
+No money or Bitcoin will be paid. Administrator decisions are recorded for demonstration purposes only.
+</div>
+<ul class="data-list" id="customerWithdrawalList">
+<li>Loading withdrawal requests...</li>
+</ul>
+<p id="withdrawalMessage" class="form-message" role="status"></p>
 </div>
 
 <div class="panel">
 <h3>Your Demo Deposit Requests</h3>
-<ul class="data-list" id="depositRequestList"><li>Loading requests...</li></ul>
+<ul class="data-list" id="depositRequestList">
+<li>Loading requests...</li>
+</ul>
 </div>
 
 <div class="panel">
 <h3>Transaction History</h3>
-<ul class="data-list" id="transactionList"><li>Loading transactions...</li></ul>
+<ul class="data-list" id="transactionList">
+<li>Loading transactions...</li>
+</ul>
 </div>
 
 <div class="panel">
@@ -280,7 +716,9 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 </ul>
 
 <div id="nameSetup" class="hidden">
-<div class="demo-warning">Your account does not have a saved name yet. Enter your full name below. It will be saved to your demonstration account.</div>
+<div class="demo-warning">
+Your account does not have a saved name yet. Enter your full name below. It will be saved to your demonstration account.
+</div>
 <form id="nameSetupForm">
 <div class="field">
 <label for="accountFullName">Your Full Name</label>
@@ -291,22 +729,38 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 </form>
 </div>
 </div>
+
 </div>
 </section>
 
 <footer>
-<div class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></div>
+<div class="brand">
+<span class="logo">₿</span>
+<span>BLOCKVEST<small>CAPITAL</small></span>
+</div>
 <p>Digital asset investment platform demonstration.</p>
 <p>All balances, transactions and returns are simulated.</p>
-<p>Bitcoin is volatile. No investment return is guaranteed.</p>
+<p>No real Bitcoin deposits or payouts are accepted or made.</p>
 <p>© 2026 BlockVest Capital. Demo project.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+"use strict";
+
 const SUPABASE_URL="https://gjwqohbtahnbqtugmxem.supabase.co";
 const SUPABASE_KEY="sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
-const blockVestSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+if(!window.supabase){
+alert("Supabase library could not be loaded. Please refresh the page.");
+throw new Error("Supabase library unavailable.");
+}
+
+const blockVestSupabase=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
 const ADMIN_EMAIL="blockvestcapital51@gmail.com";
 const DEMO_WALLET_LABEL="DEMO-BTC-WALLET-NOT-FOR-PAYMENT";
@@ -316,669 +770,1269 @@ let availablePlans=[];
 let authMode="login";
 let pendingDemoDeposit=null;
 
-const money=amount=>"$"+Number(amount).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let customerInvestmentCache=[];
+let customerWithdrawalCache=[];
+let projectionTimer=null;
+let dashboardLoading=false;
+
+/*
+DEMONSTRATION MODEL ONLY.
+
+The illustrative example is:
+$2,000 principal -> $4,999 hypothetical maturity estimate.
+
+This is not a real investment rate, forecast, guarantee,
+account credit or payable amount.
+*/
+const DEMO_MATURITY_MULTIPLIER=4999/2000;
+
+const money=amount=>"$"+Number(amount).toLocaleString(
+"en-US",
+{minimumFractionDigits:2,maximumFractionDigits:2}
+);
 
 function message(elementId,text,type){
- const el=document.getElementById(elementId);
- el.textContent=text;
- el.className="form-message "+(type||"");
+const el=document.getElementById(elementId);
+if(!el)return;
+el.textContent=text;
+el.className="form-message "+(type||"");
 }
 
 function openAuth(){
- document.getElementById("homePage").classList.add("hidden");
- document.getElementById("accountArea").classList.add("hidden");
- document.getElementById("authArea").classList.remove("hidden");
- showLogin();
- window.scrollTo(0,0);
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("accountArea").classList.add("hidden");
+document.getElementById("authArea").classList.remove("hidden");
+showLogin();
+window.scrollTo(0,0);
 }
 
 function backHome(){
- document.getElementById("authArea").classList.add("hidden");
- document.getElementById("accountArea").classList.add("hidden");
- document.getElementById("homePage").classList.remove("hidden");
- window.scrollTo(0,0);
+document.getElementById("authArea").classList.add("hidden");
+document.getElementById("accountArea").classList.add("hidden");
+document.getElementById("homePage").classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
 function showLogin(){
- authMode="login";
- document.getElementById("authTitle").textContent="Welcome Back";
- document.getElementById("authSubmit").textContent="Sign In";
- document.getElementById("nameField").classList.add("hidden");
- document.getElementById("fullName").required=false;
- document.getElementById("password").autocomplete="current-password";
- document.getElementById("loginTab").classList.add("active");
- document.getElementById("registerTab").classList.remove("active");
- message("authMessage","");
+authMode="login";
+document.getElementById("authTitle").textContent="Welcome Back";
+document.getElementById("authSubmit").textContent="Sign In";
+document.getElementById("nameField").classList.add("hidden");
+document.getElementById("fullName").required=false;
+document.getElementById("password").autocomplete="current-password";
+document.getElementById("loginTab").classList.add("active");
+document.getElementById("registerTab").classList.remove("active");
+message("authMessage","");
 }
 
 function showRegister(){
- authMode="register";
- document.getElementById("authTitle").textContent="Create Your Account";
- document.getElementById("authSubmit").textContent="Create Account";
- document.getElementById("nameField").classList.remove("hidden");
- document.getElementById("fullName").required=true;
- document.getElementById("password").autocomplete="new-password";
- document.getElementById("registerTab").classList.add("active");
- document.getElementById("loginTab").classList.remove("active");
- message("authMessage","");
+authMode="register";
+document.getElementById("authTitle").textContent="Create Your Account";
+document.getElementById("authSubmit").textContent="Create Account";
+document.getElementById("nameField").classList.remove("hidden");
+document.getElementById("fullName").required=true;
+document.getElementById("password").autocomplete="new-password";
+document.getElementById("registerTab").classList.add("active");
+document.getElementById("loginTab").classList.remove("active");
+message("authMessage","");
 }
 
+/* AUTHENTICATION */
+
 document.getElementById("authForm").addEventListener("submit",async function(event){
- event.preventDefault();
+event.preventDefault();
 
- const button=document.getElementById("authSubmit");
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const fullName=document.getElementById("fullName").value.trim();
+const button=document.getElementById("authSubmit");
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const fullName=document.getElementById("fullName").value.trim();
 
- button.disabled=true;
- message("authMessage","Please wait...");
+button.disabled=true;
+message("authMessage","Please wait...");
 
- try{
-  if(authMode==="register"){
-   if(fullName.length<2)throw new Error("Please enter your full name.");
+try{
+if(authMode==="register"){
+if(fullName.length<2){
+throw new Error("Please enter your full name.");
+}
 
-   const {data,error}=await blockVestSupabase.auth.signUp({
-    email,
-    password,
-    options:{data:{full_name:fullName}}
-   });
+const {data,error}=await blockVestSupabase.auth.signUp({
+email,
+password,
+options:{data:{full_name:fullName}}
+});
 
-   if(error)throw error;
+if(error)throw error;
 
-   if(data.user && data.session){
-    currentUser=data.user;
+if(data.user&&data.session){
+const {error:profileError}=await blockVestSupabase
+.from("profiles")
+.upsert({
+id:data.user.id,
+full_name:fullName,
+email:data.user.email
+},{onConflict:"id"});
 
-    // Save the registration name in the customer profile.
-    const {error:profileError}=await blockVestSupabase
-     .from("profiles")
-     .upsert({
-      id:data.user.id,
-      full_name:fullName,
-      email:data.user.email
-     },{onConflict:"id"});
+if(profileError){
+console.error("Profile save:",profileError.message);
+}
 
-    if(profileError)console.error("Profile save:",profileError.message);
+await enterDashboard(data.user);
+}else{
+message(
+"authMessage",
+"Registration received. Check your email for a confirmation link.",
+"success"
+);
+}
+}else{
+const {data,error}=await blockVestSupabase.auth.signInWithPassword({
+email,
+password
+});
 
-    await enterDashboard(data.user);
-   }else{
-    message("authMessage","Registration received. Check your email for a confirmation link. Your registration name will be saved with your account.","success");
-   }
-  }else{
-   const {data,error}=await blockVestSupabase.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   await enterDashboard(data.user);
-  }
- }catch(error){
-  message("authMessage",error.message,"error");
- }finally{
-  button.disabled=false;
- }
+if(error)throw error;
+await enterDashboard(data.user);
+}
+}catch(error){
+message("authMessage",error.message,"error");
+}finally{
+button.disabled=false;
+}
 });
 
 async function enterDashboard(user){
- currentUser=user;
+currentUser=user;
 
- document.getElementById("homePage").classList.add("hidden");
- document.getElementById("authArea").classList.add("hidden");
- document.getElementById("accountArea").classList.remove("hidden");
- document.getElementById("navAccount").classList.remove("hidden");
- document.getElementById("navAuth").textContent="My Account";
- document.getElementById("navAuth").onclick=()=>showDashboard();
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("authArea").classList.add("hidden");
+document.getElementById("accountArea").classList.remove("hidden");
+document.getElementById("navAccount").classList.remove("hidden");
 
- window.scrollTo(0,0);
+document.getElementById("navAuth").textContent="My Account";
+document.getElementById("navAuth").onclick=()=>showDashboard();
 
- await loadDashboard();
- await checkAdminAccess();
+window.scrollTo(0,0);
+
+await loadDashboard();
+await checkAdminAccess();
 }
 
 function showDashboard(){
- document.getElementById("homePage").classList.add("hidden");
- document.getElementById("authArea").classList.add("hidden");
- document.getElementById("accountArea").classList.remove("hidden");
- window.scrollTo(0,0);
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("authArea").classList.add("hidden");
+document.getElementById("accountArea").classList.remove("hidden");
+window.scrollTo(0,0);
 }
+
+/* CUSTOMER DASHBOARD */
 
 async function loadDashboard(){
- if(!currentUser)return;
+if(!currentUser||dashboardLoading)return;
 
- const {data:profile,error:profileError}=await blockVestSupabase
-  .from("profiles")
-  .select("full_name,email")
-  .eq("id",currentUser.id)
-  .maybeSingle();
+dashboardLoading=true;
 
- if(profileError)console.error("Profile lookup failed:",profileError.message);
+try{
+const {data:profile,error:profileError}=await blockVestSupabase
+.from("profiles")
+.select("full_name,email")
+.eq("id",currentUser.id)
+.maybeSingle();
 
- let savedName=
-  profile?.full_name?.trim()||
-  currentUser.user_metadata?.full_name?.trim()||
-  "";
-
- // Synchronize an existing authentication name into the profile.
- if(savedName && !profile?.full_name?.trim()){
-  const {error:updateError}=await blockVestSupabase
-   .from("profiles")
-   .update({full_name:savedName,email:currentUser.email})
-   .eq("id",currentUser.id);
-
-  if(updateError)console.error("Profile sync failed:",updateError.message);
- }
-
- document.getElementById("welcomeText").textContent=
-  "Welcome, "+(savedName||currentUser.email);
-
- document.getElementById("profileName").textContent=
-  savedName||"Name not set";
-
- document.getElementById("profileEmail").textContent=
-  currentUser.email||"—";
-
- document.getElementById("nameSetup").classList.toggle("hidden",!!savedName);
-
- await loadPlans();
- await loadInvestments();
- await loadTransactions();
- await loadDepositRequests();
+if(profileError){
+console.error("Profile lookup failed:",profileError.message);
 }
 
-// Save the existing customer's missing name.
+let savedName=
+profile?.full_name?.trim()||
+currentUser.user_metadata?.full_name?.trim()||
+"";
+
+if(savedName&&!profile?.full_name?.trim()){
+const {error:updateError}=await blockVestSupabase
+.from("profiles")
+.update({full_name:savedName,email:currentUser.email})
+.eq("id",currentUser.id);
+
+if(updateError){
+console.error("Profile sync failed:",updateError.message);
+}
+}
+
+document.getElementById("welcomeText").textContent=
+"Welcome, "+(savedName||currentUser.email);
+
+document.getElementById("profileName").textContent=
+savedName||"Name not set";
+
+document.getElementById("profileEmail").textContent=
+currentUser.email||"—";
+
+document.getElementById("nameSetup").classList.toggle(
+"hidden",
+!!savedName
+);
+
+await loadPlans();
+await loadInvestments();
+await loadTransactions();
+await loadDepositRequests();
+
+}finally{
+dashboardLoading=false;
+}
+}
+
+/* CUSTOMER NAME SETUP */
+
 document.getElementById("nameSetupForm").addEventListener("submit",async function(event){
- event.preventDefault();
- if(!currentUser)return;
+event.preventDefault();
+if(!currentUser)return;
 
- const name=document.getElementById("accountFullName").value.trim();
- const button=document.getElementById("saveNameButton");
+const name=document.getElementById("accountFullName").value.trim();
+const button=document.getElementById("saveNameButton");
 
- if(name.length<2){
-  message("nameMessage","Please enter your full name.","error");
-  return;
- }
+if(name.length<2){
+message("nameMessage","Please enter your full name.","error");
+return;
+}
 
- button.disabled=true;
- message("nameMessage","Saving your name...");
+button.disabled=true;
+message("nameMessage","Saving your name...");
 
- try{
-  // Update the authenticated user's metadata.
-  const {data:authData,error:authError}=await blockVestSupabase.auth.updateUser({
-   data:{full_name:name}
-  });
-
-  if(authError)throw authError;
-  currentUser=authData.user;
-
-  // Update the existing profile row.
-  const {data:profileData,error:profileError}=await blockVestSupabase
-   .from("profiles")
-   .update({full_name:name,email:currentUser.email})
-   .eq("id",currentUser.id)
-   .select("id");
-
-  if(profileError)throw profileError;
-
-  if(!profileData||profileData.length===0){
-   throw new Error("The profile was not updated. Please check the profiles UPDATE policy in Supabase.");
-  }
-
-  document.getElementById("profileName").textContent=name;
-  document.getElementById("welcomeText").textContent="Welcome, "+name;
-  document.getElementById("nameSetup").classList.add("hidden");
-
-  message("nameMessage","Your name has been saved successfully.","success");
-
-  if(currentUser.email?.toLowerCase()===ADMIN_EMAIL){
-   await loadAdminRequests();
-  }
- }catch(error){
-  message("nameMessage","Unable to save your name: "+error.message,"error");
- }finally{
-  button.disabled=false;
- }
+try{
+const {data:authData,error:authError}=await blockVestSupabase.auth.updateUser({
+data:{full_name:name}
 });
 
+if(authError)throw authError;
+currentUser=authData.user;
+
+const {data:profileData,error:profileError}=await blockVestSupabase
+.from("profiles")
+.update({full_name:name,email:currentUser.email})
+.eq("id",currentUser.id)
+.select("id");
+
+if(profileError)throw profileError;
+
+if(!profileData||profileData.length===0){
+throw new Error("The profile was not updated. Please check the profiles UPDATE policy in Supabase.");
+}
+
+document.getElementById("profileName").textContent=name;
+document.getElementById("welcomeText").textContent="Welcome, "+name;
+document.getElementById("nameSetup").classList.add("hidden");
+
+message("nameMessage","Your name has been saved successfully.","success");
+
+if(currentUser.email?.toLowerCase()===ADMIN_EMAIL){
+await loadAdminRequests();
+await loadAdminWithdrawals();
+}
+
+}catch(error){
+message("nameMessage","Unable to save your name: "+error.message,"error");
+}finally{
+button.disabled=false;
+}
+});
+
+/* PLANS */
+
 async function loadPlans(){
- const select=document.getElementById("planSelect");
+const select=document.getElementById("planSelect");
 
- const {data,error}=await blockVestSupabase.from("investment_plans")
-  .select("id,name,minimum_amount,maximum_amount,duration_days")
-  .eq("active",true).order("minimum_amount");
+const {data,error}=await blockVestSupabase
+.from("investment_plans")
+.select("id,name,minimum_amount,maximum_amount,duration_days")
+.eq("active",true)
+.order("minimum_amount");
 
- if(error){
-  select.innerHTML='<option value="">Unable to load plans</option>';
-  message("investmentMessage","Unable to load plans: "+error.message,"error");
-  return;
- }
+if(error){
+select.innerHTML='<option value="">Unable to load plans</option>';
+message("investmentMessage","Unable to load plans: "+error.message,"error");
+return;
+}
 
- availablePlans=data||[];
+availablePlans=data||[];
 
- select.innerHTML='<option value="">Choose a plan</option>'+availablePlans.map(plan=>{
-  const option=document.createElement("option");
-  option.value=plan.id;
-  option.textContent=plan.name+" — "+money(plan.minimum_amount)+" to "+(plan.maximum_amount===null?"Unlimited":money(plan.maximum_amount));
-  return option.outerHTML;
- }).join("");
+select.innerHTML='<option value="">Choose a plan</option>'+
+availablePlans.map(plan=>{
+const option=document.createElement("option");
+option.value=plan.id;
+option.textContent=
+plan.name+" — "+money(plan.minimum_amount)+" to "+
+(plan.maximum_amount===null?"Unlimited":money(plan.maximum_amount));
+return option.outerHTML;
+}).join("");
+}
+
+/* INVESTMENT PROJECTION AND COUNTDOWN */
+
+function formatCountdown(milliseconds){
+if(milliseconds<=0)return "Matured";
+
+const seconds=Math.floor(milliseconds/1000);
+const days=Math.floor(seconds/86400);
+const hours=Math.floor((seconds%86400)/3600);
+const minutes=Math.floor((seconds%3600)/60);
+const remainingSeconds=seconds%60;
+
+return `${days}d ${hours}h ${minutes}m ${remainingSeconds}s`;
+}
+
+function getLatestWithdrawal(investmentId){
+return customerWithdrawalCache.find(
+item=>item.investment_id===investmentId
+);
 }
 
 async function loadInvestments(){
- const list=document.getElementById("investmentList");
- list.innerHTML="<li>Loading...</li>";
+const list=document.getElementById("investmentList");
+const withdrawalList=document.getElementById("customerWithdrawalList");
 
- const {data,error}=await blockVestSupabase.from("demo_investments")
-  .select("id,amount_usd,status,started_at,ends_at,investment_plans(name)")
-  .order("created_at",{ascending:false});
+list.textContent="Loading investments...";
+withdrawalList.textContent="Loading withdrawal requests...";
 
- if(error){list.textContent="Unable to load investment records.";return;}
+const {data:investments,error}=await blockVestSupabase
+.from("demo_investments")
+.select("id,amount_usd,status,started_at,ends_at,investment_plans(name)")
+.order("created_at",{ascending:false});
 
- let total=0;
-
- if(!data||data.length===0){
-  list.textContent="You have no demo investments yet.";
- }else{
-  list.replaceChildren();
-
-  data.forEach(item=>{
-   total+=Number(item.amount_usd);
-
-   const li=document.createElement("li");
-   const title=document.createElement("strong");
-   title.textContent=item.investment_plans?.name||"Demo Plan";
-
-   li.append(title,document.createElement("br"));
-   li.append("Amount: "+money(item.amount_usd),document.createElement("br"));
-   li.append("Status: "+item.status,document.createElement("br"));
-   li.append("Seven-day period ends: "+new Date(item.ends_at).toLocaleDateString());
-
-   list.append(li);
-  });
- }
-
- document.getElementById("portfolioTotal").textContent=money(total);
+if(error){
+list.textContent="Unable to load investment records: "+error.message;
+return;
 }
+
+const {data:withdrawals,error:withdrawalError}=await blockVestSupabase
+.from("demo_withdrawal_requests")
+.select("id,investment_id,status,requested_at,decision_at,admin_note")
+.eq("user_id",currentUser.id)
+.order("requested_at",{ascending:false});
+
+if(withdrawalError){
+withdrawalList.textContent=
+"Unable to load withdrawal requests: "+withdrawalError.message;
+customerWithdrawalCache=[];
+}else{
+customerWithdrawalCache=withdrawals||[];
+}
+
+customerInvestmentCache=investments||[];
+
+const total=customerInvestmentCache.reduce(
+(sum,item)=>sum+Number(item.amount_usd),
+0
+);
+
+document.getElementById("portfolioTotal").textContent=money(total);
+
+renderCustomerInvestments();
+renderCustomerWithdrawals();
+
+if(!projectionTimer){
+projectionTimer=setInterval(renderCustomerInvestments,1000);
+}
+}
+
+function renderCustomerInvestments(){
+const list=document.getElementById("investmentList");
+if(!list)return;
+
+if(customerInvestmentCache.length===0){
+list.textContent="You have no demo investments yet.";
+return;
+}
+
+const now=Date.now();
+list.replaceChildren();
+
+customerInvestmentCache.forEach(item=>{
+const principal=Number(item.amount_usd);
+const start=new Date(item.started_at).getTime();
+const end=new Date(item.ends_at).getTime();
+
+const validTimes=
+Number.isFinite(start)&&
+Number.isFinite(end)&&
+end>start;
+
+const duration=validTimes?end-start:7*24*60*60*1000;
+const elapsed=validTimes?Math.max(0,Math.min(duration,now-start)):0;
+const progress=duration>0?elapsed/duration:0;
+
+const finalEstimate=principal*DEMO_MATURITY_MULTIPLIER;
+const currentEstimate=principal+
+(finalEstimate-principal)*progress;
+
+const simulatedGrowth=currentEstimate-principal;
+const remaining=validTimes?end-now:duration;
+const matured=validTimes&&remaining<=0;
+
+const previousRequest=getLatestWithdrawal(item.id);
+const requestPending=previousRequest?.status==="pending";
+const requestApproved=previousRequest?.status==="approved";
+
+const li=document.createElement("li");
+
+const title=document.createElement("strong");
+title.textContent=item.investment_plans?.name||"Demo Plan";
+
+li.append(title,document.createElement("br"));
+li.append("Demo principal: "+money(principal),document.createElement("br"));
+li.append("Investment status: "+item.status,document.createElement("br"));
+
+const projection=document.createElement("div");
+projection.className="projection-card";
+
+const label=document.createElement("div");
+label.className="simulation-label";
+label.textContent="HYPOTHETICAL MATURITY PROJECTION";
+
+const estimate=document.createElement("div");
+estimate.className="projection-value";
+estimate.textContent=money(currentEstimate);
+
+const growth=document.createElement("p");
+growth.textContent="Illustrative simulated growth: "+money(simulatedGrowth);
+
+const progressText=document.createElement("p");
+progressText.className="muted";
+progressText.textContent=
+"Seven-day period completed: "+(progress*100).toFixed(1)+"%";
+
+const track=document.createElement("div");
+track.className="progress-track";
+
+const fill=document.createElement("div");
+fill.className="progress-fill";
+fill.style.width=(progress*100)+"%";
+track.append(fill);
+
+const timer=document.createElement("p");
+timer.className="countdown";
+timer.textContent=matured
+?"Seven-day period: COMPLETE"
+:"Time remaining: "+formatCountdown(remaining);
+
+const warning=document.createElement("p");
+warning.className="muted";
+warning.textContent=
+"Fictional projection only. This is not actual profit, a real balance or a promise of payment.";
+
+projection.append(
+label,
+estimate,
+growth,
+progressText,
+track,
+timer,
+warning
+);
+
+li.append(projection);
+
+if(matured&&item.status==="active"&&!requestPending&&!requestApproved){
+const button=document.createElement("button");
+button.className="btn";
+button.type="button";
+button.style.marginTop="12px";
+button.textContent="Submit Demo Withdrawal Request";
+button.onclick=()=>requestDemoWithdrawal(item.id);
+li.append(button);
+
+}else if(requestPending){
+const status=document.createElement("p");
+status.className="status-pending";
+status.style.fontWeight="bold";
+status.textContent="Withdrawal request: PENDING ADMIN REVIEW";
+li.append(status);
+
+}else if(requestApproved){
+const status=document.createElement("p");
+status.className="status-approved";
+status.style.fontWeight="bold";
+status.textContent="Withdrawal simulation: APPROVED — no funds paid";
+li.append(status);
+
+}else if(previousRequest?.status==="rejected"&&matured){
+const status=document.createElement("p");
+status.className="status-rejected";
+status.textContent=
+"Previous request rejected. You may submit another demonstration request.";
+li.append(status);
+}
+
+list.append(li);
+});
+}
+
+function renderCustomerWithdrawals(){
+const list=document.getElementById("customerWithdrawalList");
+if(!list)return;
+
+if(customerWithdrawalCache.length===0){
+list.textContent="You have no demo withdrawal requests.";
+return;
+}
+
+list.replaceChildren();
+
+customerWithdrawalCache.forEach(item=>{
+const li=document.createElement("li");
+const title=document.createElement("strong");
+
+title.textContent="Withdrawal simulation";
+
+li.append(title,document.createElement("br"));
+li.append("Status: "+item.status.toUpperCase(),document.createElement("br"));
+li.append("Submitted: "+new Date(item.requested_at).toLocaleString());
+
+if(item.decision_at){
+li.append(document.createElement("br"));
+li.append("Decision: "+new Date(item.decision_at).toLocaleString());
+}
+
+if(item.admin_note){
+li.append(document.createElement("br"));
+li.append("Administrator note: "+item.admin_note);
+}
+
+list.append(li);
+});
+}
+
+async function requestDemoWithdrawal(investmentId){
+if(!currentUser)return;
+
+const investment=customerInvestmentCache.find(
+item=>item.id===investmentId
+);
+
+if(!investment){
+message("withdrawalMessage","Investment record not found.","error");
+return;
+}
+
+if(investment.status!=="active"||
+!investment.ends_at||
+new Date(investment.ends_at).getTime()>Date.now()){
+message(
+"withdrawalMessage",
+"The full seven-day period has not finished.",
+"error"
+);
+return;
+}
+
+const existing=getLatestWithdrawal(investmentId);
+
+if(existing&&(
+existing.status==="pending"||
+existing.status==="approved"
+)){
+message(
+"withdrawalMessage",
+"A pending or approved request already exists for this investment.",
+"error"
+);
+return;
+}
+
+const confirmed=confirm(
+"Submit a demonstration withdrawal request? No money or Bitcoin will be paid."
+);
+
+if(!confirmed)return;
+
+message("withdrawalMessage","Submitting your demo withdrawal request...");
+
+const {error}=await blockVestSupabase
+.from("demo_withdrawal_requests")
+.insert({
+user_id:currentUser.id,
+investment_id:investmentId,
+status:"pending"
+});
+
+if(error){
+message("withdrawalMessage","Request failed: "+error.message,"error");
+return;
+}
+
+message(
+"withdrawalMessage",
+"Your demonstration withdrawal request has been submitted for administrator review. No funds will be paid.",
+"success"
+);
+
+await loadInvestments();
+}
+
+/* TRANSACTION HISTORY */
 
 async function loadTransactions(){
- const list=document.getElementById("transactionList");
- list.innerHTML="<li>Loading...</li>";
+const list=document.getElementById("transactionList");
+list.innerHTML="<li>Loading...</li>";
 
- const {data,error}=await blockVestSupabase.from("demo_transactions")
-  .select("transaction_type,amount_usd,description,created_at")
-  .order("created_at",{ascending:false}).limit(20);
+const {data,error}=await blockVestSupabase
+.from("demo_transactions")
+.select("transaction_type,amount_usd,description,created_at")
+.order("created_at",{ascending:false})
+.limit(20);
 
- if(error){list.textContent="Unable to load transaction history.";return;}
- if(!data||data.length===0){list.textContent="No demo transactions yet.";return;}
-
- list.replaceChildren();
-
- data.forEach(item=>{
-  const li=document.createElement("li");
-  const strong=document.createElement("strong");
-
-  strong.textContent=(item.transaction_type||"transaction").replaceAll("_"," ");
-
-  li.append(strong,document.createElement("br"));
-  li.append("Amount: "+money(item.amount_usd),document.createElement("br"));
-  li.append(new Date(item.created_at).toLocaleString(),document.createElement("br"));
-
-  const small=document.createElement("span");
-  small.className="muted";
-  small.textContent=item.description||"";
-
-  li.append(small);
-  list.append(li);
- });
+if(error){
+list.textContent="Unable to load transaction history.";
+return;
 }
+
+if(!data||data.length===0){
+list.textContent="No demo transactions yet.";
+return;
+}
+
+list.replaceChildren();
+
+data.forEach(item=>{
+const li=document.createElement("li");
+const strong=document.createElement("strong");
+
+strong.textContent=(item.transaction_type||"transaction")
+.replaceAll("_"," ");
+
+li.append(strong,document.createElement("br"));
+li.append("Amount: "+money(item.amount_usd),document.createElement("br"));
+li.append(new Date(item.created_at).toLocaleString(),document.createElement("br"));
+
+const small=document.createElement("span");
+small.className="muted";
+small.textContent=item.description||"";
+
+li.append(small);
+list.append(li);
+});
+}
+
+/* CUSTOMER DEPOSIT REQUEST HISTORY */
 
 async function loadDepositRequests(){
- const list=document.getElementById("depositRequestList");
- list.textContent="Loading requests...";
+const list=document.getElementById("depositRequestList");
+list.textContent="Loading requests...";
 
- const {data,error}=await blockVestSupabase.from("demo_deposit_requests")
-  .select("id,amount_usd,status,payment_method,wallet_label,created_at,investment_plans(name)")
-  .eq("user_id",currentUser.id)
-  .order("created_at",{ascending:false});
+const {data,error}=await blockVestSupabase
+.from("demo_deposit_requests")
+.select("id,amount_usd,status,payment_method,wallet_label,created_at,investment_plans(name)")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false});
 
- if(error){
-  list.textContent="Unable to load deposit requests: "+error.message;
-  return;
- }
-
- if(!data||data.length===0){
-  list.textContent="You have no demo deposit requests yet.";
-  return;
- }
-
- list.replaceChildren();
-
- data.forEach(item=>{
-  const li=document.createElement("li");
-  const title=document.createElement("strong");
-
-  title.textContent=item.investment_plans?.name||"Demo Plan";
-
-  li.append(title,document.createElement("br"));
-  li.append("Requested amount: "+money(item.amount_usd),document.createElement("br"));
-  li.append("Method: "+item.payment_method,document.createElement("br"));
-  li.append("Status: "+item.status,document.createElement("br"));
-  li.append(new Date(item.created_at).toLocaleString());
-
-  list.append(li);
- });
+if(error){
+list.textContent="Unable to load deposit requests: "+error.message;
+return;
 }
 
+if(!data||data.length===0){
+list.textContent="You have no demo deposit requests yet.";
+return;
+}
+
+list.replaceChildren();
+
+data.forEach(item=>{
+const li=document.createElement("li");
+const title=document.createElement("strong");
+
+title.textContent=item.investment_plans?.name||"Demo Plan";
+
+li.append(title,document.createElement("br"));
+li.append("Requested amount: "+money(item.amount_usd),document.createElement("br"));
+li.append("Method: "+item.payment_method,document.createElement("br"));
+li.append("Status: "+item.status,document.createElement("br"));
+li.append(new Date(item.created_at).toLocaleString());
+
+list.append(li);
+});
+}
+
+/* NEW DEMO DEPOSIT */
+
 document.getElementById("investmentForm").addEventListener("submit",function(event){
- event.preventDefault();
+event.preventDefault();
 
- const planId=document.getElementById("planSelect").value;
- const amount=Number(document.getElementById("investmentAmount").value);
- const plan=availablePlans.find(item=>item.id===planId);
+const planId=document.getElementById("planSelect").value;
+const amount=Number(document.getElementById("investmentAmount").value);
+const plan=availablePlans.find(item=>item.id===planId);
 
- if(!plan){
-  message("investmentMessage","Please select a valid plan.","error");
-  return;
- }
+if(!plan){
+message("investmentMessage","Please select a valid plan.","error");
+return;
+}
 
- if(!Number.isFinite(amount)||amount<Number(plan.minimum_amount)||
-  (plan.maximum_amount!==null&&amount>Number(plan.maximum_amount))){
-  message("investmentMessage","Enter an amount within the selected plan's range.","error");
-  return;
- }
+if(!Number.isFinite(amount)||
+amount<Number(plan.minimum_amount)||
+(plan.maximum_amount!==null&&amount>Number(plan.maximum_amount))){
+message(
+"investmentMessage",
+"Enter an amount within the selected plan's range.",
+"error"
+);
+return;
+}
 
- pendingDemoDeposit={planId:plan.id,planName:plan.name,amount:amount};
+pendingDemoDeposit={
+planId:plan.id,
+planName:plan.name,
+amount:amount
+};
 
- document.getElementById("depositPlanName").textContent=plan.name;
- document.getElementById("depositAmount").textContent=money(amount);
- document.getElementById("walletLabel").textContent=DEMO_WALLET_LABEL;
- document.getElementById("depositPanel").classList.remove("hidden");
+document.getElementById("depositPlanName").textContent=plan.name;
+document.getElementById("depositAmount").textContent=money(amount);
+document.getElementById("walletLabel").textContent=DEMO_WALLET_LABEL;
+document.getElementById("depositPanel").classList.remove("hidden");
 
- message("investmentMessage","Demo deposit details are ready. No payment has been made.","success");
- message("depositMessage","");
+message(
+"investmentMessage",
+"Demo deposit details are ready. No payment has been made.",
+"success"
+);
 
- document.getElementById("depositPanel").scrollIntoView({behavior:"smooth",block:"center"});
+message("depositMessage","");
+
+document.getElementById("depositPanel").scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
 });
 
 async function copyWalletLabel(){
- try{
-  await navigator.clipboard.writeText(DEMO_WALLET_LABEL);
-  message("copyMessage","Fictional sample label copied. It is not a payment address.","success");
- }catch(error){
-  message("copyMessage","Copy is unavailable in this browser. You can select the sample label manually.","error");
- }
+try{
+await navigator.clipboard.writeText(DEMO_WALLET_LABEL);
+message(
+"copyMessage",
+"Fictional sample label copied. It is not a payment address.",
+"success"
+);
+}catch(error){
+message(
+"copyMessage",
+"Copy is unavailable in this browser. You can select the sample label manually.",
+"error"
+);
+}
 }
 
 function cancelDemoDeposit(){
- pendingDemoDeposit=null;
- document.getElementById("depositPanel").classList.add("hidden");
- message("investmentMessage","Demo deposit request cancelled","");
+pendingDemoDeposit=null;
+document.getElementById("depositPanel").classList.add("hidden");
+message("investmentMessage","Demo deposit request cancelled","");
 }
 
 async function submitDemoDeposit(){
- if(!currentUser){
-  message("depositMessage","Please sign in again before submitting.","error");
-  return;
- }
+if(!currentUser){
+message("depositMessage","Please sign in again before submitting.","error");
+return;
+}
 
- if(!pendingDemoDeposit){
-  message("depositMessage","Please select a plan and amount first.","error");
-  return;
- }
+if(!pendingDemoDeposit){
+message("depositMessage","Please select a plan and amount first.","error");
+return;
+}
 
- const button=document.getElementById("depositSubmit");
- button.disabled=true;
- button.textContent="Submitting...";
+const button=document.getElementById("depositSubmit");
+button.disabled=true;
+button.textContent="Submitting...";
 
- message("depositMessage","Submitting your demonstration request...");
+message("depositMessage","Submitting your demonstration request...");
 
- try{
-  const {error}=await blockVestSupabase.from("demo_deposit_requests").insert({
-   user_id:currentUser.id,
-   plan_id:pendingDemoDeposit.planId,
-   amount_usd:pendingDemoDeposit.amount,
-   payment_method:"Bitcoin (BTC)",
-   status:"pending",
-   wallet_label:DEMO_WALLET_LABEL
-  });
+try{
+const {error}=await blockVestSupabase
+.from("demo_deposit_requests")
+.insert({
+user_id:currentUser.id,
+plan_id:pendingDemoDeposit.planId,
+amount_usd:pendingDemoDeposit.amount,
+payment_method:"Bitcoin (BTC)",
+status:"pending",
+wallet_label:DEMO_WALLET_LABEL
+});
 
-  if(error)throw error;
+if(error)throw error;
 
-  message("depositMessage","Your demo deposit request has been submitted with pending status. No Bitcoin was sent or received.","success");
+message(
+"depositMessage",
+"Your demo deposit request has been submitted with pending status. No Bitcoin was sent or received.",
+"success"
+);
 
-  pendingDemoDeposit=null;
-  document.getElementById("investmentAmount").value="";
-  document.getElementById("depositPanel").classList.add("hidden");
+pendingDemoDeposit=null;
+document.getElementById("investmentAmount").value="";
+document.getElementById("depositPanel").classList.add("hidden");
 
-  await loadDepositRequests();
- }catch(error){
-  message("depositMessage",error.message,"error");
- }finally{
-  button.disabled=false;
-  button.textContent="Submit Demo Deposit Request";
- }
+await loadDepositRequests();
+
+}catch(error){
+message("depositMessage",error.message,"error");
+}finally{
+button.disabled=false;
+button.textContent="Submit Demo Deposit Request";
+}
 }
 
 async function selectPlan(planName){
- if(!currentUser){
-  openAuth();
-  showRegister();
-  return;
- }
-
- await loadPlans();
- showDashboard();
-
- const plan=availablePlans.find(item=>item.name===planName);
- if(plan)document.getElementById("planSelect").value=plan.id;
-
- document.getElementById("investmentForm").scrollIntoView({behavior:"smooth"});
+if(!currentUser){
+openAuth();
+showRegister();
+return;
 }
 
-/* ADMIN DASHBOARD */
+await loadPlans();
+showDashboard();
+
+const plan=availablePlans.find(item=>item.name===planName);
+if(plan){
+document.getElementById("planSelect").value=plan.id;
+}
+
+document.getElementById("investmentForm").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+/* ADMINISTRATOR ACCESS */
 
 async function checkAdminAccess(){
- const adminArea=document.getElementById("adminArea");
- adminArea.classList.add("hidden");
+const adminArea=document.getElementById("adminArea");
+adminArea.classList.add("hidden");
 
- if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL)return;
-
- const {data,error}=await blockVestSupabase.rpc("is_blockvest_admin");
-
- if(error){
-  console.error("Admin permission check failed:",error.message);
-  message("adminMessage","Administrator permission check failed: "+error.message,"error");
-  return;
- }
-
- if(data!==true){
-  message("adminMessage","This account does not have administrator permissions.","error");
-  return;
- }
-
- adminArea.classList.remove("hidden");
- await loadAdminRequests();
+if(!currentUser||
+currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+return;
 }
+
+const {data,error}=await blockVestSupabase.rpc("is_blockvest_admin");
+
+if(error){
+console.error("Admin permission check failed:",error.message);
+message(
+"adminMessage",
+"Administrator permission check failed: "+error.message,
+"error"
+);
+return;
+}
+
+if(data!==true){
+message(
+"adminMessage",
+"This account does not have administrator permissions.",
+"error"
+);
+return;
+}
+
+adminArea.classList.remove("hidden");
+
+await loadAdminRequests();
+await loadAdminWithdrawals();
+}
+
+/* ADMIN DEPOSIT REQUESTS */
 
 async function loadAdminRequests(){
- if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL)return;
-
- const list=document.getElementById("adminRequestList");
- list.textContent="Loading customer requests...";
-
- const {data:requests,error}=await blockVestSupabase
-  .from("demo_deposit_requests")
-  .select("id,user_id,amount_usd,status,payment_method,created_at,investment_plans(name)")
-  .order("created_at",{ascending:false});
-
- if(error){
-  list.textContent="Unable to load requests: "+error.message;
-  return;
- }
-
- const rows=requests||[];
-
- document.getElementById("adminTotal").textContent=rows.length;
- document.getElementById("adminPending").textContent=rows.filter(r=>r.status==="pending").length;
- document.getElementById("adminApproved").textContent=rows.filter(r=>r.status==="approved").length;
- document.getElementById("adminRejected").textContent=rows.filter(r=>r.status==="rejected").length;
-
- if(rows.length===0){
-  list.textContent="No customer demonstration requests yet.";
-  return;
- }
-
- const userIds=[...new Set(rows.map(r=>r.user_id))];
-
- const {data:profiles,error:profileError}=await blockVestSupabase
-  .from("profiles")
-  .select("id,full_name,email")
-  .in("id",userIds);
-
- if(profileError)console.error("Admin profile lookup failed:",profileError.message);
-
- const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
-
- list.replaceChildren();
-
- rows.forEach(item=>{
-  const profile=profileMap.get(item.user_id);
-  const card=document.createElement("li");
-  card.className="admin-request";
-
-  const heading=document.createElement("strong");
-  heading.textContent=item.investment_plans?.name||"Demo Plan";
-
-  const customer=document.createElement("p");
-  customer.textContent="Customer: "+(profile?.full_name?.trim()||"Name not set");
-
-  const email=document.createElement("p");
-  email.textContent="Email: "+(profile?.email||"Unavailable");
-
-  const amount=document.createElement("p");
-  amount.textContent="Requested amount: "+money(item.amount_usd);
-
-  const method=document.createElement("p");
-  method.textContent="Method: "+item.payment_method;
-
-  const status=document.createElement("p");
-  status.className="status-"+item.status;
-  status.style.fontWeight="bold";
-  status.textContent="Status: "+item.status.toUpperCase();
-
-  const date=document.createElement("p");
-  date.className="muted";
-  date.textContent="Submitted: "+new Date(item.created_at).toLocaleString();
-
-  card.append(heading,customer,email,amount,method,status,date);
-
-  if(profileError){
-   const warning=document.createElement("p");
-   warning.className="muted";
-   warning.textContent="Customer profile details could not be loaded.";
-   card.append(warning);
-  }
-
-  if(item.status==="pending"){
-   const actions=document.createElement("div");
-   actions.className="admin-actions";
-
-   const approve=document.createElement("button");
-   approve.className="btn";
-   approve.type="button";
-   approve.textContent="Approve Demo Request";
-   approve.onclick=()=>updateDemoRequest(item.id,"approved");
-
-   const reject=document.createElement("button");
-   reject.className="btn reject-btn";
-   reject.type="button";
-   reject.textContent="Reject Demo Request";
-   reject.onclick=()=>updateDemoRequest(item.id,"rejected");
-
-   actions.append(approve,reject);
-   card.append(actions);
-  }
-
-  list.append(card);
- });
+if(!currentUser||
+currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+return;
 }
+
+const list=document.getElementById("adminRequestList");
+list.textContent="Loading customer requests...";
+
+const {data:requests,error}=await blockVestSupabase
+.from("demo_deposit_requests")
+.select("id,user_id,amount_usd,status,payment_method,created_at,investment_plans(name)")
+.order("created_at",{ascending:false});
+
+if(error){
+list.textContent="Unable to load requests: "+error.message;
+return;
+}
+
+const rows=requests||[];
+
+document.getElementById("adminTotal").textContent=rows.length;
+document.getElementById("adminPending").textContent=
+rows.filter(r=>r.status==="pending").length;
+document.getElementById("adminApproved").textContent=
+rows.filter(r=>r.status==="approved").length;
+document.getElementById("adminRejected").textContent=
+rows.filter(r=>r.status==="rejected").length;
+
+if(rows.length===0){
+list.textContent="No customer demonstration requests yet.";
+return;
+}
+
+const userIds=[...new Set(rows.map(r=>r.user_id))];
+
+const {data:profiles,error:profileError}=await blockVestSupabase
+.from("profiles")
+.select("id,full_name,email")
+.in("id",userIds);
+
+if(profileError){
+console.error("Admin profile lookup failed:",profileError.message);
+}
+
+const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+
+list.replaceChildren();
+
+rows.forEach(item=>{
+const profile=profileMap.get(item.user_id);
+const card=document.createElement("li");
+card.className="admin-request";
+
+const heading=document.createElement("strong");
+heading.textContent=item.investment_plans?.name||"Demo Plan";
+
+const customer=document.createElement("p");
+customer.textContent="Customer: "+
+(profile?.full_name?.trim()||"Name not set");
+
+const email=document.createElement("p");
+email.textContent="Email: "+(profile?.email||"Unavailable");
+
+const amount=document.createElement("p");
+amount.textContent="Requested amount: "+money(item.amount_usd);
+
+const method=document.createElement("p");
+method.textContent="Method: "+item.payment_method;
+
+const status=document.createElement("p");
+status.className="status-"+item.status;
+status.style.fontWeight="bold";
+status.textContent="Status: "+item.status.toUpperCase();
+
+const date=document.createElement("p");
+date.className="muted";
+date.textContent="Submitted: "+new Date(item.created_at).toLocaleString();
+
+card.append(heading,customer,email,amount,method,status,date);
+
+if(profileError){
+const warning=document.createElement("p");
+warning.className="muted";
+warning.textContent="Customer profile details could not be loaded.";
+card.append(warning);
+}
+
+if(item.status==="pending"){
+const actions=document.createElement("div");
+actions.className="admin-actions";
+
+const approve=document.createElement("button");
+approve.className="btn";
+approve.type="button";
+approve.textContent="Approve Demo Request";
+approve.onclick=()=>updateDemoRequest(item.id,"approved");
+
+const reject=document.createElement("button");
+reject.className="btn reject-btn";
+reject.type="button";
+reject.textContent="Reject Demo Request";
+reject.onclick=()=>updateDemoRequest(item.id,"rejected");
+
+actions.append(approve,reject);
+card.append(actions);
+}
+
+list.append(card);
+});
+}
+
+/* ADMIN WITHDRAWAL REQUESTS */
+
+async function loadAdminWithdrawals(){
+if(!currentUser||
+currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+return;
+}
+
+const list=document.getElementById("adminWithdrawalList");
+list.textContent="Loading withdrawal requests...";
+
+const {data:requests,error}=await blockVestSupabase
+.from("demo_withdrawal_requests")
+.select("id,user_id,investment_id,status,requested_at,decision_at,admin_note")
+.order("requested_at",{ascending:false});
+
+if(error){
+list.textContent="Unable to load withdrawal requests: "+error.message;
+return;
+}
+
+if(!requests||requests.length===0){
+list.textContent="No customer demo withdrawal requests yet.";
+return;
+}
+
+const userIds=[...new Set(requests.map(item=>item.user_id))];
+
+const {data:profiles,error:profileError}=await blockVestSupabase
+.from("profiles")
+.select("id,full_name,email")
+.in("id",userIds);
+
+if(profileError){
+message(
+"adminWithdrawalMessage",
+"Unable to load customer profiles: "+profileError.message,
+"error"
+);
+}
+
+const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+
+list.replaceChildren();
+
+requests.forEach(item=>{
+const profile=profileMap.get(item.user_id);
+const card=document.createElement("li");
+card.className="withdrawal-card";
+
+const heading=document.createElement("strong");
+heading.textContent="Demo Withdrawal Request";
+
+const customer=document.createElement("p");
+customer.textContent="Customer: "+
+(profile?.full_name?.trim()||"Name not set");
+
+const email=document.createElement("p");
+email.textContent="Email: "+(profile?.email||"Unavailable");
+
+const investment=document.createElement("p");
+investment.textContent="Investment reference: "+item.investment_id;
+
+const status=document.createElement("p");
+status.className="status-"+item.status;
+status.style.fontWeight="bold";
+status.textContent="Status: "+item.status.toUpperCase();
+
+const submitted=document.createElement("p");
+submitted.className="muted";
+submitted.textContent=
+"Submitted: "+new Date(item.requested_at).toLocaleString();
+
+card.append(heading,customer,email,investment,status,submitted);
+
+if(item.decision_at){
+const decision=document.createElement("p");
+decision.className="muted";
+decision.textContent=
+"Decision time: "+new Date(item.decision_at).toLocaleString();
+card.append(decision);
+}
+
+if(item.admin_note){
+const note=document.createElement("p");
+note.textContent="Administrator note: "+item.admin_note;
+card.append(note);
+}
+
+if(item.status==="pending"){
+const actions=document.createElement("div");
+actions.className="admin-actions";
+
+const approve=document.createElement("button");
+approve.className="btn";
+approve.type="button";
+approve.textContent="Approve Demo Withdrawal";
+approve.onclick=()=>updateDemoWithdrawalRequest(item.id,"approved");
+
+const reject=document.createElement("button");
+reject.className="btn reject-btn";
+reject.type="button";
+reject.textContent="Reject Demo Withdrawal";
+reject.onclick=()=>updateDemoWithdrawalRequest(item.id,"rejected");
+
+actions.append(approve,reject);
+card.append(actions);
+}
+
+list.append(card);
+});
+}
+
+async function updateDemoWithdrawalRequest(requestId,newStatus){
+if(!["approved","rejected"].includes(newStatus))return;
+
+if(!currentUser||
+currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+message("adminWithdrawalMessage","Administrator access required.","error");
+return;
+}
+
+const confirmed=confirm(
+"Mark this demonstration withdrawal request as "+
+newStatus.toUpperCase()+"? No funds will be transferred."
+);
+
+if(!confirmed)return;
+
+message(
+"adminWithdrawalMessage",
+"Updating demonstration withdrawal request..."
+);
+
+const {data,error}=await blockVestSupabase
+.from("demo_withdrawal_requests")
+.update({status:newStatus})
+.eq("id",requestId)
+.eq("status","pending")
+.select("id,status");
+
+if(error){
+message(
+"adminWithdrawalMessage",
+"Update failed: "+error.message,
+"error"
+);
+return;
+}
+
+if(!data||data.length===0){
+message(
+"adminWithdrawalMessage",
+"No change made. This request may already have been processed.",
+"error"
+);
+await loadAdminWithdrawals();
+return;
+}
+
+message(
+"adminWithdrawalMessage",
+"Demo withdrawal request marked "+newStatus+". No money or Bitcoin was paid.",
+"success"
+);
+
+await loadAdminWithdrawals();
+
+if(currentUser){
+await loadInvestments();
+}
+}
+
+/* ADMIN DEPOSIT DECISIONS */
 
 async function updateDemoRequest(requestId,newStatus){
- if(!["approved","rejected"].includes(newStatus))return;
+if(!["approved","rejected"].includes(newStatus))return;
 
- if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
-  message("adminMessage","Administrator access required.","error");
-  return;
- }
-
- const confirmed=confirm(
-  "Mark this demonstration request as "+newStatus.toUpperCase()+"? "+
-  "This does not verify or receive Bitcoin."
- );
-
- if(!confirmed)return;
-
- message("adminMessage","Updating demonstration request...");
-
- const {data,error}=await blockVestSupabase
-  .from("demo_deposit_requests")
-  .update({status:newStatus})
-  .eq("id",requestId)
-  .eq("status","pending")
-  .select("id,status");
-
- if(error){
-  message("adminMessage","Update failed: "+error.message,"error");
-  return;
- }
-
- if(!data||data.length===0){
-  message("adminMessage","No change made. The request may already have been processed.","error");
-  await loadAdminRequests();
-  return;
- }
-
- message("adminMessage",
-  "Demo request marked "+newStatus+". No Bitcoin payment was verified or received.",
-  "success"
- );
-
- await loadAdminRequests();
- await loadDepositRequests();
+if(!currentUser||
+currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+message("adminMessage","Administrator access required.","error");
+return;
 }
+
+const confirmed=confirm(
+"Mark this demonstration request as "+newStatus.toUpperCase()+"? "+
+"This does not verify or receive Bitcoin."
+);
+
+if(!confirmed)return;
+
+message("adminMessage","Updating demonstration request...");
+
+const {data,error}=await blockVestSupabase
+.from("demo_deposit_requests")
+.update({status:newStatus})
+.eq("id",requestId)
+.eq("status","pending")
+.select("id,status");
+
+if(error){
+message("adminMessage","Update failed: "+error.message,"error");
+return;
+}
+
+if(!data||data.length===0){
+message(
+"adminMessage",
+"No change made. The request may already have been processed.",
+"error"
+);
+await loadAdminRequests();
+return;
+}
+
+message(
+"adminMessage",
+"Demo request marked "+newStatus+
+". No Bitcoin payment was verified or received.",
+"success"
+);
+
+await loadAdminRequests();
+await loadDepositRequests();
+await loadInvestments();
+}
+
+/* SIGN OUT */
 
 async function signOut(){
- const {error}=await blockVestSupabase.auth.signOut();
+const {error}=await blockVestSupabase.auth.signOut();
 
- if(error){
-  alert("Unable to sign out: "+error.message);
-  return;
- }
-
- currentUser=null;
- pendingDemoDeposit=null;
-
- document.getElementById("adminArea").classList.add("hidden");
- document.getElementById("accountArea").classList.add("hidden");
- document.getElementById("navAccount").classList.add("hidden");
- document.getElementById("navAuth").textContent="Sign In / Register";
- document.getElementById("navAuth").onclick=openAuth;
- document.getElementById("homePage").classList.remove("hidden");
-
- window.scrollTo(0,0);
+if(error){
+alert("Unable to sign out: "+error.message);
+return;
 }
 
+currentUser=null;
+pendingDemoDeposit=null;
+customerInvestmentCache=[];
+customerWithdrawalCache=[];
+
+if(projectionTimer){
+clearInterval(projectionTimer);
+projectionTimer=null;
+}
+
+document.getElementById("adminArea").classList.add("hidden");
+document.getElementById("accountArea").classList.add("hidden");
+document.getElementById("authArea").classList.add("hidden");
+document.getElementById("navAccount").classList.add("hidden");
+
+document.getElementById("navAuth").textContent="Sign In / Register";
+document.getElementById("navAuth").onclick=openAuth;
+
+document.getElementById("homePage").classList.remove("hidden");
+
+window.scrollTo(0,0);
+}
+
+/* INITIALIZE */
+
 async function initializeApp(){
- const {data,error}=await blockVestSupabase.auth.getSession();
+const {data,error}=await blockVestSupabase.auth.getSession();
 
- if(error){
-  console.error("Session error:",error.message);
-  return;
- }
+if(error){
+console.error("Session error:",error.message);
+return;
+}
 
- if(data.session)await enterDashboard(data.session.user);
+if(data.session){
+await enterDashboard(data.session.user);
+}
 }
 
 blockVestSupabase.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT")currentUser=null;
+if(event==="SIGNED_OUT"){
+currentUser=null;
+}
 });
 
 initializeApp();
+
 </script>
 </body>
 </html>
