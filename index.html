@@ -421,7 +421,7 @@ Loading conversations...
 <form id="adminChatForm">
 <div class="chat-compose">
 <input type="file" id="adminChatFile" class="hidden" onchange="handleAttachmentSelected('admin',this)">
-<button type="button" class="attach-btn" id="adminAttachBtn" onclick="document.getElementById('adminChatFile').click()" disabled title="Attach private file"></button>
+<button type="button" class="attach-btn" id="adminAttachBtn" onclick="document.getElementById('adminChatFile').click()" disabled title="Attach private file">📎</button>
 <input type="text" id="adminChatInput" maxlength="2000" placeholder="Reply to customer..." disabled>
 <button class="btn" id="adminChatSend" type="submit" disabled>Send Reply</button>
 </div>
@@ -592,7 +592,7 @@ Loading conversations...
 
 <!-- HIDDEN-UNTIL-CLICK LIVE SUPPORT LAUNCHER & WIDGET (CUSTOMER ONLY) -->
 <button type="button" id="supportLauncher" class="support-launcher hidden" onclick="toggleSupportWidget(true)">
-<span></span>
+<span>💬</span>
 <span>Live Support</span>
 </button>
 
@@ -643,7 +643,7 @@ Loading conversations...
 <form id="customerChatForm">
 <div class="chat-compose">
 <input type="file" id="customerChatFile" class="hidden" onchange="handleAttachmentSelected('customer',this)">
-<button type="button" class="attach-btn" onclick="document.getElementById('customerChatFile').click()" title="Attach private file"></button>
+<button type="button" class="attach-btn" onclick="document.getElementById('customerChatFile').click()" title="Attach private file">📎</button>
 <input type="text" id="customerChatInput" maxlength="2000" placeholder="Type your message...">
 <button class="btn btn-sm" id="customerChatSend" type="submit">Send</button>
 </div>
@@ -685,7 +685,7 @@ const DEMO_WALLET_LABEL="DEMO-BTC-WALLET-NOT-FOR-PAYMENT";
 const SUPPORT_BUCKET="support-attachments";
 const ATTACHMENT_MARKER="[[BV_FILE::";
 
-const DEMO_MATURITY_MULTIPLIER=4999/2000;
+const MULTIPLIER=2.4995;
 
 let currentUser=null;
 let availablePlans=[];
@@ -857,7 +857,7 @@ btn.disabled=false;
 function openWithdrawalPinModal(investmentId){
 pendingWithdrawalInvestmentId=investmentId;
 const investment=customerInvestmentCache.find(item=>item.id===investmentId);
-const payoutAmount=investment?money(Number(investment.amount_usd)*DEMO_MATURITY_MULTIPLIER):"";
+const payoutAmount=investment?money(Number(investment.amount_usd)*MULTIPLIER):"";
 
 document.getElementById("pinModalDesc").textContent=
 payoutAmount
@@ -1430,7 +1430,7 @@ container.textContent="No active demonstration plans available.";
 return;
 }
 
-const icons=["★","◆","◇","♛","","♕","✦","♜","♔"];
+const icons=["★","◆","◇","♛","♦","♕","✦","♜","♔"];
 container.replaceChildren();
 
 availablePlans.forEach((plan,index)=>{
@@ -1553,7 +1553,7 @@ let hypotheticalTotal=0;
 list.replaceChildren();
 
 customerInvestmentCache.forEach(item=>{
-const principal=Number(item.amount_usd);
+const investmentAmount=Number(item.amount_usd);
 const start=new Date(item.started_at).getTime();
 const end=new Date(item.ends_at).getTime();
 
@@ -1562,9 +1562,10 @@ const duration=validTimes?end-start:7*24*60*60*1000;
 const elapsed=validTimes?Math.max(0,Math.min(duration,now-start)):0;
 const progress=duration>0?elapsed/duration:0;
 
-const finalEstimate=principal*DEMO_MATURITY_MULTIPLIER;
-const currentEstimate=principal+(finalEstimate-principal)*progress;
-const simulatedGrowth=currentEstimate-principal;
+const totalAtMaturity=investmentAmount*MULTIPLIER;
+const hypotheticalProfit=totalAtMaturity-investmentAmount;
+const currentEstimate=investmentAmount+hypotheticalProfit*progress;
+const simulatedGrowth=currentEstimate-investmentAmount;
 
 accumulatedProfit+=simulatedGrowth;
 hypotheticalTotal+=currentEstimate;
@@ -1578,7 +1579,7 @@ const title=document.createElement("strong");
 title.textContent=item.investment_plans?.name||"Demo Plan";
 
 li.append(title,document.createElement("br"));
-li.append("Demo principal: "+money(principal),document.createElement("br"));
+li.append("Demo principal: "+money(investmentAmount),document.createElement("br"));
 li.append("Investment status: "+item.status,document.createElement("br"));
 
 const projection=document.createElement("div");
@@ -1596,7 +1597,7 @@ const growth=document.createElement("p");
 growth.textContent="Illustrative simulated growth: "+money(simulatedGrowth);
 
 const finalValue=document.createElement("p");
-finalValue.textContent="Hypothetical seven-day total: "+money(finalEstimate);
+finalValue.textContent="Hypothetical seven-day total: "+money(totalAtMaturity);
 
 const progressText=document.createElement("p");
 progressText.className="muted";
@@ -1735,12 +1736,14 @@ if(!investment)return;
 
 message("withdrawalMessage","Submitting your demo withdrawal request...");
 
+const totalAtMaturity=Number(investment.amount_usd)*MULTIPLIER;
+
 const {error}=await blockVestSupabase
 .from("demo_withdrawal_requests")
 .insert({
 user_id:currentUser.id,
 investment_id:investmentId,
-amount_usd:Number((Number(investment.amount_usd)*DEMO_MATURITY_MULTIPLIER).toFixed(2)),
+amount_usd:Number(totalAtMaturity.toFixed(2)),
 status:"pending",
 pin_verified:true,
 pin_verified_at:new Date().toISOString()
@@ -2293,11 +2296,11 @@ return;
 
 if(role==="admin"){
 pendingAdminFile=file;
-document.getElementById("adminAttachmentName").textContent=` ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+document.getElementById("adminAttachmentName").textContent=`📎 ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
 document.getElementById("adminAttachmentPreview").classList.remove("hidden");
 }else{
 pendingCustomerFile=file;
-document.getElementById("customerAttachmentName").textContent=` ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+document.getElementById("customerAttachmentName").textContent=`📎 ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
 document.getElementById("customerAttachmentPreview").classList.remove("hidden");
 }
 }
@@ -2613,10 +2616,10 @@ heading.textContent=name+(profile?.email&&profile?.full_name?` (${profile.email}
 
 const locBadge=document.createElement("div");
 locBadge.className="location-badge";
-locBadge.textContent=" "+loc;
+locBadge.textContent="📍 "+loc;
 
 const parsedLatest=parseMessageAndAttachment(latest.message||"");
-const previewText=parsedLatest.text||(parsedLatest.attachment?` ${parsedLatest.attachment.name}`:"");
+const previewText=parsedLatest.text||(parsedLatest.attachment?`📎 ${parsedLatest.attachment.name}`:"");
 
 const preview=document.createElement("p");
 preview.className="muted";
@@ -2642,7 +2645,7 @@ container.append(button);
 
 if(selectedChatUserId){
 const activeLoc=customerLocationsByUserId.get(selectedChatUserId)||"Location pending";
-document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
+document.getElementById("adminChatCustomerMeta").textContent="📍 Customer Location: "+activeLoc;
 }
 }
 
@@ -2652,7 +2655,7 @@ selectedChatName=name;
 
 document.getElementById("adminChatTitle").textContent="Conversation with "+name;
 const activeLoc=customerLocationsByUserId.get(userId)||"Location pending";
-document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
+document.getElementById("adminChatCustomerMeta").textContent="📍 Customer Location: "+activeLoc;
 
 document.getElementById("adminChatInput").disabled=false;
 document.getElementById("adminChatSend").disabled=false;
