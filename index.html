@@ -91,6 +91,7 @@ footer p{margin:9px 0}
 .field{margin:13px 0}
 .field label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}
 .field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #ccd4df;border-radius:7px;font-size:14px;background:white;color:#152238;font-family:inherit}
+.pin-input{letter-spacing:10px;font-size:20px!important;font-weight:bold;text-align:center;font-family:monospace!important}
 .form-message{font-size:13px;margin-top:10px;overflow-wrap:anywhere}
 .success{color:#167445}
 .error{color:#bd3030}
@@ -120,6 +121,16 @@ footer p{margin:9px 0}
 .progress-fill{height:100%;background:var(--gold);border-radius:20px;transition:width .5s ease}
 .countdown{font-weight:bold;color:var(--navy);font-variant-numeric:tabular-nums}
 .simulation-label{color:#8a6416;font-size:11px;font-weight:bold;letter-spacing:1px}
+.pin-status-badge{display:inline-block;padding:3px 9px;border-radius:5px;font-size:12px;font-weight:bold}
+.pin-set{background:#e3f5eb;color:#167445}
+.pin-unset{background:#fff3d6;color:#8a6416}
+
+/* WITHDRAWAL PIN MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,17,34,.75);z-index:1200;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-card{background:white;border:2px solid var(--gold);border-radius:14px;max-width:420px;width:100%;padding:26px 22px;box-shadow:0 20px 50px rgba(4,17,34,.45)}
+.modal-card h3{color:var(--navy);font-family:Georgia,serif;font-size:22px;margin-bottom:8px}
+.modal-actions{display:flex;gap:10px;margin-top:16px}
+.modal-actions button{flex:1}
 
 /* HIDDEN-UNTIL-CLICK FLOATING LIVE SUPPORT WIDGET */
 .support-launcher{position:fixed;bottom:22px;right:22px;z-index:999;background:var(--navy);color:var(--goldlight);border:2px solid var(--gold);border-radius:50px;padding:13px 20px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(7,24,45,.32);display:flex;align-items:center;gap:9px;transition:transform .2s ease,background .2s ease}
@@ -201,7 +212,7 @@ DEMONSTRATION PLATFORM — All balances, investments, projections and performanc
 <p>Explore digital asset investment plans and track your simulated portfolio in one convenient place.</p>
 <div class="hero-buttons">
 <a href="#homepagePlans" class="btn" onclick="navigateToSection('homepagePlans',event)">Explore Plans →</a>
-<button class="btn btn-outline" onclick="openAuth();showRegister()">Create Account</button>
+<button class="btn btn-outline" id="heroActionBtn" onclick="openAuth();showRegister()">Create Account</button>
 </div>
 </div>
 </section>
@@ -292,7 +303,7 @@ Whether you are comparing entry-level allocations or high-tier institutional bra
 <div class="step">
 <div class="step-number">03</div>
 <h3>Track Growth &amp; Request Maturity Withdrawal</h3>
-<p>Watch your hypothetical projection update live throughout the seven-day period. Once the timer completes, submit a demo withdrawal request directly from your dashboard.</p>
+<p>Watch your hypothetical projection update live throughout the seven-day period. Once the timer completes, enter your personal 4-digit withdrawal PIN to submit a demo withdrawal request.</p>
 <div class="step-detail"><strong>What happens next:</strong> Your complete history of deposits, simulated returns, and withdrawal reviews remains recorded in your account.</div>
 </div>
 </div>
@@ -305,7 +316,7 @@ Whether you are comparing entry-level allocations or high-tier institutional bra
 <section class="cta">
 <h2>Discover BlockVest Capital</h2>
 <p>Explore our Bitcoin investment platform demonstration.</p>
-<button class="btn" onclick="openAuth();showRegister()">Create Your Demo Account →</button>
+<button class="btn" id="ctaActionBtn" onclick="openAuth();showRegister()">Create Your Demo Account →</button>
 </section>
 </main>
 
@@ -483,7 +494,7 @@ Loading conversations...
 
 <div class="panel">
 <h3>Demo Withdrawal Requests</h3>
-<p class="muted">Requests become available after the full seven-day demonstration period.</p>
+<p class="muted">Requests become available after the full seven-day demonstration period and require your personal 4-digit withdrawal PIN.</p>
 <div class="demo-warning">No money or Bitcoin will be paid. Administrator decisions are recorded for demonstration purposes only.</div>
 <ul class="data-list" id="customerWithdrawalList"><li>Loading withdrawal requests...</li></ul>
 <p id="withdrawalMessage" class="form-message" role="status"></p>
@@ -499,14 +510,16 @@ Loading conversations...
 <ul class="data-list" id="transactionList"><li>Loading transactions...</li></ul>
 </div>
 
-<div class="panel">
-<h3>Account Information</h3>
+<div class="panel" id="accountSecurityPanel">
+<h3>Account Information &amp; Withdrawal PIN</h3>
 <ul class="data-list">
 <li><strong>Name:</strong> <span id="profileName">—</span></li>
 <li><strong>Email:</strong> <span id="profileEmail">—</span></li>
+<li><strong>Withdrawal PIN:</strong> <span id="profilePinStatus" class="pin-status-badge pin-unset">Not Created</span></li>
 <li><strong>Currency:</strong> USD ($)</li>
 <li><strong>Platform:</strong> Demonstration</li>
 </ul>
+
 <div id="nameSetup" class="hidden">
 <div class="demo-warning">Your account does not have a saved name yet. Enter your full name below.</div>
 <form id="nameSetupForm">
@@ -518,10 +531,52 @@ Loading conversations...
 <p id="nameMessage" class="form-message" role="status"></p>
 </form>
 </div>
+
+<hr style="border-color:#e6eaf0;margin:18px 0">
+<h4 style="color:var(--navy);margin-bottom:6px" id="pinFormHeading">Create Personal 4-Digit Withdrawal PIN</h4>
+<p class="muted" id="pinFormSubtext">Create a personal 4-digit PIN. You will be required to enter this PIN whenever you withdraw your matured profits.</p>
+
+<form id="withdrawalPinSetupForm">
+<div class="field hidden" id="currentPinField">
+<label for="currentWithdrawalPin">Current 4-Digit PIN</label>
+<input id="currentWithdrawalPin" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" placeholder="••••">
+</div>
+<div class="field">
+<label for="newWithdrawalPin">New 4-Digit PIN</label>
+<input id="newWithdrawalPin" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="new-password" placeholder="••••">
+</div>
+<div class="field">
+<label for="confirmWithdrawalPin">Confirm 4-Digit PIN</label>
+<input id="confirmWithdrawalPin" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="new-password" placeholder="••••">
+</div>
+<button class="btn" id="savePinButton" type="submit" style="width:100%">Save 4-Digit Withdrawal PIN</button>
+<p id="pinSetupMessage" class="form-message" role="status"></p>
+</form>
 </div>
 </div>
 
 </section>
+
+<!-- WITHDRAWAL PIN VERIFICATION MODAL -->
+<div id="withdrawalPinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+<div class="modal-card">
+<div class="eyebrow">SECURITY VERIFICATION</div>
+<h3 id="pinModalTitle">Enter Withdrawal PIN</h3>
+<p class="muted" id="pinModalDesc">Enter your personal 4-digit withdrawal PIN to authorize your profit withdrawal request.</p>
+
+<form id="verifyWithdrawalPinForm">
+<div class="field">
+<label for="verifyPinInput">Personal 4-Digit PIN</label>
+<input id="verifyPinInput" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="off" placeholder="••••">
+</div>
+<p id="verifyPinMessage" class="form-message" role="status"></p>
+<div class="modal-actions">
+<button type="button" class="btn btn-outline" style="color:var(--navy)" onclick="closeWithdrawalPinModal()">Cancel</button>
+<button type="submit" class="btn" id="verifyPinSubmitBtn">Confirm Withdrawal</button>
+</div>
+</form>
+</div>
+</div>
 
 <!-- HIDDEN-UNTIL-CLICK LIVE SUPPORT LAUNCHER & WIDGET (CUSTOMER ONLY) -->
 <button type="button" id="supportLauncher" class="support-launcher hidden" onclick="toggleSupportWidget(true)">
@@ -629,6 +684,12 @@ let customerWithdrawalCache=[];
 let projectionTimer=null;
 let dashboardLoading=false;
 
+/* WITHDRAWAL PIN STATE (BACKED BY POSTGRESQL RPC) */
+let hasServerWithdrawalPin=false;
+let pendingWithdrawalInvestmentId=null;
+let failedPinAttempts=0;
+let pinLockoutUntil=0;
+
 /* CHAT, LOCATION, TYPING & ATTACHMENT STATE */
 let chatChannel=null;
 let presenceChannel=null;
@@ -660,7 +721,225 @@ function isAdminEmail(){
 return currentUser?.email?.toLowerCase()===ADMIN_EMAIL;
 }
 
-/* SMART SECTION NAVIGATION (WORKS FROM HOME, AUTH & MY ACCOUNT) */
+/* PERSONAL 4-DIGIT WITHDRAWAL PIN MANAGEMENT (POSTGRESQL BCRYPT RPC) */
+
+function refreshWithdrawalPinUI(){
+const badge=document.getElementById("profilePinStatus");
+const heading=document.getElementById("pinFormHeading");
+const subtext=document.getElementById("pinFormSubtext");
+const currentField=document.getElementById("currentPinField");
+const currentInput=document.getElementById("currentWithdrawalPin");
+const saveBtn=document.getElementById("savePinButton");
+
+if(hasServerWithdrawalPin){
+badge.textContent="Active & Encrypted (••••)";
+badge.className="pin-status-badge pin-set";
+heading.textContent="Update Personal 4-Digit Withdrawal PIN";
+subtext.textContent="Enter your current 4-digit PIN to set a new personal withdrawal PIN.";
+currentField.classList.remove("hidden");
+currentInput.required=true;
+saveBtn.textContent="Update 4-Digit Withdrawal PIN";
+}else{
+badge.textContent="Not Created";
+badge.className="pin-status-badge pin-unset";
+heading.textContent="Create Personal 4-Digit Withdrawal PIN";
+subtext.textContent="Create a personal 4-digit PIN. You will be required to enter this PIN whenever you withdraw your matured profits.";
+currentField.classList.add("hidden");
+currentInput.required=false;
+saveBtn.textContent="Create 4-Digit Withdrawal PIN";
+}
+}
+
+["currentWithdrawalPin","newWithdrawalPin","confirmWithdrawalPin","verifyPinInput"].forEach(id=>{
+const input=document.getElementById(id);
+if(input){
+input.addEventListener("input",function(){
+this.value=this.value.replace(/\D/g,"").slice(0,4);
+});
+}
+});
+
+document.getElementById("withdrawalPinSetupForm").addEventListener("submit",async function(event){
+event.preventDefault();
+if(!currentUser)return;
+
+const currentPin=document.getElementById("currentWithdrawalPin").value.trim();
+const newPin=document.getElementById("newWithdrawalPin").value.trim();
+const confirmPin=document.getElementById("confirmWithdrawalPin").value.trim();
+const btn=document.getElementById("savePinButton");
+
+if(hasServerWithdrawalPin&&!/^\d{4}$/.test(currentPin)){
+message("pinSetupMessage","Please enter your current 4-digit PIN.","error");
+return;
+}
+
+if(!/^\d{4}$/.test(newPin)){
+message("pinSetupMessage","Please enter a valid 4-digit numeric PIN (0000–9999).","error");
+return;
+}
+
+if(newPin!==confirmPin){
+message("pinSetupMessage","The new 4-digit PIN and confirmation PIN do not match.","error");
+return;
+}
+
+btn.disabled=true;
+message("pinSetupMessage","Encrypting and saving your personal withdrawal PIN...");
+
+try{
+const {data,error}=await blockVestSupabase.rpc("set_withdrawal_pin",{
+p_new_pin:newPin,
+p_current_pin:hasServerWithdrawalPin?currentPin:null
+});
+
+if(error)throw error;
+if(data!==true)throw new Error("Unable to confirm PIN storage.");
+
+// Clear any legacy plaintext metadata if present
+if(currentUser.user_metadata?.withdrawal_pin){
+const {data:authData}=await blockVestSupabase.auth.updateUser({
+data:{withdrawal_pin:null}
+});
+if(authData?.user)currentUser=authData.user;
+}
+
+hasServerWithdrawalPin=true;
+document.getElementById("currentWithdrawalPin").value="";
+document.getElementById("newWithdrawalPin").value="";
+document.getElementById("confirmWithdrawalPin").value="";
+
+refreshWithdrawalPinUI();
+message("pinSetupMessage","Your personal 4-digit withdrawal PIN is encrypted and active.","success");
+
+if(pendingWithdrawalInvestmentId){
+const invId=pendingWithdrawalInvestmentId;
+openWithdrawalPinModal(invId);
+}
+}catch(err){
+message("pinSetupMessage","Unable to save withdrawal PIN: "+err.message,"error");
+}finally{
+btn.disabled=false;
+}
+});
+
+function openWithdrawalPinModal(investmentId){
+pendingWithdrawalInvestmentId=investmentId;
+const investment=customerInvestmentCache.find(item=>item.id===investmentId);
+const payoutAmount=investment?money(Number(investment.amount_usd)*DEMO_MATURITY_MULTIPLIER):"";
+
+document.getElementById("pinModalDesc").textContent=
+payoutAmount
+?`Enter your personal 4-digit withdrawal PIN to authorize your ${payoutAmount} matured profit withdrawal.`
+:"Enter your personal 4-digit withdrawal PIN to authorize your withdrawal request.";
+
+document.getElementById("verifyPinInput").value="";
+message("verifyPinMessage","");
+document.getElementById("withdrawalPinModal").classList.remove("hidden");
+setTimeout(()=>document.getElementById("verifyPinInput").focus(),50);
+}
+
+function closeWithdrawalPinModal(){
+pendingWithdrawalInvestmentId=null;
+document.getElementById("verifyPinInput").value="";
+message("verifyPinMessage","");
+document.getElementById("withdrawalPinModal").classList.add("hidden");
+}
+
+document.getElementById("verifyWithdrawalPinForm").addEventListener("submit",async function(event){
+event.preventDefault();
+if(!currentUser||!pendingWithdrawalInvestmentId)return;
+
+const now=Date.now();
+if(pinLockoutUntil>now){
+const secs=Math.ceil((pinLockoutUntil-now)/1000);
+message("verifyPinMessage",`Too many incorrect PIN attempts. Please wait ${secs}s before trying again.`,"error");
+return;
+}
+
+const enteredPin=document.getElementById("verifyPinInput").value.trim();
+
+if(!/^\d{4}$/.test(enteredPin)){
+message("verifyPinMessage","Please enter your 4-digit numeric PIN.","error");
+return;
+}
+
+const investmentId=pendingWithdrawalInvestmentId;
+const submitBtn=document.getElementById("verifyPinSubmitBtn");
+submitBtn.disabled=true;
+message("verifyPinMessage","Verifying your personal PIN...");
+
+try{
+const {data:isValid,error}=await blockVestSupabase.rpc("verify_withdrawal_pin",{
+p_pin:enteredPin
+});
+
+if(error)throw error;
+
+if(isValid!==true){
+failedPinAttempts+=1;
+document.getElementById("verifyPinInput").value="";
+
+if(failedPinAttempts>=3){
+pinLockoutUntil=Date.now()+30000;
+failedPinAttempts=0;
+message("verifyPinMessage","Incorrect PIN entered 3 times. Verification locked for 30 seconds.","error");
+}else{
+const remainingTries=3-failedPinAttempts;
+message("verifyPinMessage",`Incorrect 4-digit withdrawal PIN. ${remainingTries} attempt(s) remaining.`,"error");
+}
+return;
+}
+
+failedPinAttempts=0;
+pinLockoutUntil=0;
+
+message("verifyPinMessage","PIN verified. Submitting withdrawal request...");
+await executeDemoWithdrawalSubmission(investmentId);
+closeWithdrawalPinModal();
+}catch(err){
+message("verifyPinMessage","Verification failed: "+err.message,"error");
+}finally{
+submitBtn.disabled=false;
+}
+});
+
+/* KEEP HOME PAGE BUTTONS SYNCED WITH AUTHENTICATED SESSION */
+
+function updateLoggedInHomeUI(isLoggedIn){
+const navAuth=document.getElementById("navAuth");
+const heroActionBtn=document.getElementById("heroActionBtn");
+const ctaActionBtn=document.getElementById("ctaActionBtn");
+
+if(isLoggedIn){
+if(navAuth){
+navAuth.textContent="My Account";
+navAuth.onclick=()=>showDashboard();
+}
+if(heroActionBtn){
+heroActionBtn.textContent="Return to My Account";
+heroActionBtn.onclick=()=>showDashboard();
+}
+if(ctaActionBtn){
+ctaActionBtn.textContent="Open My Dashboard →";
+ctaActionBtn.onclick=()=>showDashboard();
+}
+}else{
+if(navAuth){
+navAuth.textContent="Sign In / Register";
+navAuth.onclick=openAuth;
+}
+if(heroActionBtn){
+heroActionBtn.textContent="Create Account";
+heroActionBtn.onclick=()=>{openAuth();showRegister();};
+}
+if(ctaActionBtn){
+ctaActionBtn.textContent="Create Your Demo Account →";
+ctaActionBtn.onclick=()=>{openAuth();showRegister();};
+}
+}
+}
+
+/* SMART SECTION NAVIGATION (WORKS FROM HOME, AUTH & MY ACCOUNT WITHOUT LOGGING OUT) */
 
 function navigateToSection(sectionId,event){
 if(event)event.preventDefault();
@@ -668,6 +947,7 @@ if(event)event.preventDefault();
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("accountArea").classList.add("hidden");
 document.getElementById("homePage").classList.remove("hidden");
+updateLoggedInHomeUI(!!currentUser);
 
 if(sectionId==="homePage"){
 window.scrollTo({top:0,behavior:"smooth"});
@@ -842,6 +1122,10 @@ btn.disabled=false;
 /* NAVIGATION */
 
 function openAuth(){
+if(currentUser){
+showDashboard();
+return;
+}
 document.getElementById("homePage").classList.add("hidden");
 document.getElementById("accountArea").classList.add("hidden");
 document.getElementById("authArea").classList.remove("hidden");
@@ -853,6 +1137,7 @@ function backHome(){
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("accountArea").classList.add("hidden");
 document.getElementById("homePage").classList.remove("hidden");
+updateLoggedInHomeUI(!!currentUser);
 window.scrollTo(0,0);
 }
 
@@ -932,9 +1217,7 @@ document.getElementById("homePage").classList.add("hidden");
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("accountArea").classList.remove("hidden");
 
-document.getElementById("navAuth").textContent="My Account";
-document.getElementById("navAuth").onclick=()=>showDashboard();
-
+updateLoggedInHomeUI(true);
 window.scrollTo(0,0);
 
 await loadDashboard();
@@ -958,7 +1241,7 @@ dashboardLoading=true;
 try{
 const {data:profile,error:profileError}=await blockVestSupabase
 .from("profiles")
-.select("full_name,email")
+.select("full_name,email,withdrawal_pin_hash")
 .eq("id",currentUser.id)
 .maybeSingle();
 
@@ -977,10 +1260,29 @@ const {error:updateError}=await blockVestSupabase
 if(updateError)console.error("Profile sync failed:",updateError.message);
 }
 
+// Auto-migrate any legacy plaintext metadata PIN into PostgreSQL bcrypt hash
+const legacyPin=currentUser.user_metadata?.withdrawal_pin;
+if(!profile?.withdrawal_pin_hash&&typeof legacyPin==="string"&&/^\d{4}$/.test(legacyPin)){
+const {data:migrated}=await blockVestSupabase.rpc("set_withdrawal_pin",{
+p_new_pin:legacyPin,
+p_current_pin:null
+});
+if(migrated===true){
+hasServerWithdrawalPin=true;
+const {data:authData}=await blockVestSupabase.auth.updateUser({
+data:{withdrawal_pin:null}
+});
+if(authData?.user)currentUser=authData.user;
+}
+}else{
+hasServerWithdrawalPin=!!profile?.withdrawal_pin_hash;
+}
+
 document.getElementById("welcomeText").textContent="Welcome, "+(savedName||currentUser.email);
 document.getElementById("profileName").textContent=savedName||"Name not set";
 document.getElementById("profileEmail").textContent=currentUser.email||"—";
 document.getElementById("nameSetup").classList.toggle("hidden",!!savedName);
+refreshWithdrawalPinUI();
 
 await loadPlans();
 await loadInvestments();
@@ -1360,7 +1662,7 @@ list.append(li);
 });
 }
 
-async function requestDemoWithdrawal(investmentId){
+function requestDemoWithdrawal(investmentId){
 if(!currentUser)return;
 
 const investment=customerInvestmentCache.find(item=>item.id===investmentId);
@@ -1382,8 +1684,21 @@ message("withdrawalMessage","A withdrawal request has already been submitted for
 return;
 }
 
-const confirmed=confirm("Submit a demonstration withdrawal request? No money or Bitcoin will be paid.");
-if(!confirmed)return;
+if(!hasServerWithdrawalPin){
+pendingWithdrawalInvestmentId=investmentId;
+message("withdrawalMessage","Please create your personal 4-digit withdrawal PIN first before withdrawing.","error");
+message("pinSetupMessage","Create your personal 4-digit PIN below, then confirm your withdrawal.","error");
+document.getElementById("accountSecurityPanel").scrollIntoView({behavior:"smooth",block:"center"});
+setTimeout(()=>document.getElementById("newWithdrawalPin").focus(),350);
+return;
+}
+
+openWithdrawalPinModal(investmentId);
+}
+
+async function executeDemoWithdrawalSubmission(investmentId){
+const investment=customerInvestmentCache.find(item=>item.id===investmentId);
+if(!investment)return;
 
 message("withdrawalMessage","Submitting your demo withdrawal request...");
 
@@ -1393,7 +1708,9 @@ const {error}=await blockVestSupabase
 user_id:currentUser.id,
 investment_id:investmentId,
 amount_usd:Number((Number(investment.amount_usd)*DEMO_MATURITY_MULTIPLIER).toFixed(2)),
-status:"pending"
+status:"pending",
+pin_verified:true,
+pin_verified_at:new Date().toISOString()
 });
 
 if(error){
@@ -1401,7 +1718,7 @@ message("withdrawalMessage","Request failed: "+error.message,"error");
 return;
 }
 
-message("withdrawalMessage","Your demonstration withdrawal request has been submitted. No funds will be paid.","success");
+message("withdrawalMessage","PIN verified. Your demonstration withdrawal request has been submitted. No funds will be paid.","success");
 await loadInvestments();
 }
 
@@ -1580,6 +1897,14 @@ button.textContent="Submit Demo Deposit Request";
 
 async function selectPlan(planName){
 if(!currentUser){
+const {data}=await blockVestSupabase.auth.getSession();
+if(data?.session?.user){
+currentUser=data.session.user;
+updateLoggedInHomeUI(true);
+}
+}
+
+if(!currentUser){
 openAuth();
 showRegister();
 return;
@@ -1736,7 +2061,7 @@ list.textContent="Loading withdrawal requests...";
 
 const {data:requests,error}=await blockVestSupabase
 .from("demo_withdrawal_requests")
-.select("id,user_id,investment_id,amount_usd,status,requested_at,decision_at,admin_note")
+.select("id,user_id,investment_id,amount_usd,status,requested_at,decision_at,admin_note,pin_verified")
 .order("requested_at",{ascending:false});
 
 if(error){
@@ -1783,6 +2108,10 @@ amount.textContent="Hypothetical requested amount: "+money(item.amount_usd);
 const investment=document.createElement("p");
 investment.textContent="Investment reference: "+item.investment_id;
 
+const pinBadge=document.createElement("p");
+pinBadge.className=item.pin_verified?"status-approved":"muted";
+pinBadge.textContent="Customer 4-Digit PIN: "+(item.pin_verified?"VERIFIED":"Standard");
+
 const status=document.createElement("p");
 status.className="status-"+item.status;
 status.style.fontWeight="bold";
@@ -1792,7 +2121,7 @@ const submitted=document.createElement("p");
 submitted.className="muted";
 submitted.textContent="Submitted: "+new Date(item.requested_at).toLocaleString();
 
-card.append(heading,customer,email,amount,investment,status,submitted);
+card.append(heading,customer,email,amount,investment,pinBadge,status,submitted);
 
 if(item.decision_at){
 const reviewed=document.createElement("p");
@@ -2462,7 +2791,9 @@ return;
 }
 
 currentUser=null;
+hasServerWithdrawalPin=false;
 pendingDemoDeposit=null;
+pendingWithdrawalInvestmentId=null;
 customerInvestmentCache=[];
 customerWithdrawalCache=[];
 selectedChatUserId=null;
@@ -2471,6 +2802,8 @@ supportContactCompleted=false;
 activeCustomerTypingSet.clear();
 clearSelectedAttachment("customer");
 clearSelectedAttachment("admin");
+closeWithdrawalPinModal();
+updateLoggedInHomeUI(false);
 
 if(projectionTimer){
 clearInterval(projectionTimer);
@@ -2482,9 +2815,6 @@ document.getElementById("supportLauncher").classList.add("hidden");
 document.getElementById("supportWidget").classList.add("hidden");
 document.getElementById("accountArea").classList.add("hidden");
 document.getElementById("authArea").classList.add("hidden");
-
-document.getElementById("navAuth").textContent="Sign In / Register";
-document.getElementById("navAuth").onclick=openAuth;
 
 document.getElementById("homePage").classList.remove("hidden");
 window.scrollTo(0,0);
@@ -2508,8 +2838,13 @@ await enterDashboard(data.session.user);
 }
 
 blockVestSupabase.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_OUT"){
+if(event==="SIGNED_OUT"||!session){
 currentUser=null;
+hasServerWithdrawalPin=false;
+updateLoggedInHomeUI(false);
+}else if(session?.user){
+currentUser=session.user;
+updateLoggedInHomeUI(true);
 }
 });
 
