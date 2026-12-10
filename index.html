@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="BlockVest Capital - Explore and track simulated Bitcoin investment plans.">
+<meta name="description" content="BlockVest Capital - Bitcoin investment platform demonstration.">
 <title>BlockVest Capital | Bitcoin Investment</title>
 
 <style>
@@ -12,318 +12,94 @@
   --navy2:#102b49;
   --gold:#d6a943;
   --goldlight:#f2ce78;
-  --white:#ffffff;
+  --white:#fff;
   --muted:#68758a;
   --bg:#f5f7fa;
 }
-
-* {box-sizing:border-box;margin:0;padding:0}
-
-body {
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:#152238;
-  line-height:1.6;
-}
-
-a {text-decoration:none;color:inherit}
-
-header {
-  background:var(--navy);
-  color:white;
-  padding:17px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-family:Georgia,serif;
-  font-size:20px;
-  font-weight:bold;
-  line-height:1.1;
-}
-
-.logo {
-  color:var(--goldlight);
-  font-size:38px;
-}
-
-.brand small {
-  display:block;
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:4px;
-  margin-top:5px;
-}
-
-nav {
-  display:flex;
-  align-items:center;
-  gap:25px;
-  font-size:14px;
-}
-
-nav a:hover {color:var(--goldlight)}
-
-.btn {
-  display:inline-block;
-  background:var(--gold);
-  color:var(--navy);
-  border:0;
-  padding:12px 22px;
-  border-radius:7px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.btn:hover {background:var(--goldlight)}
-
-.btn-outline {
-  background:transparent;
-  border:1px solid var(--gold);
-  color:white;
-}
-
-.hero {
-  background:
-  linear-gradient(90deg,rgba(4,17,34,.97),rgba(4,17,34,.68)),
-  url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1800&q=85");
-  background-size:cover;
-  background-position:center;
-  color:white;
-  padding:100px 7%;
-  min-height:460px;
-  display:flex;
-  align-items:center;
-}
-
-.hero-content {max-width:650px}
-
-.eyebrow {
-  color:var(--goldlight);
-  letter-spacing:3px;
-  font-size:12px;
-  font-weight:bold;
-}
-
-.hero h1 {
-  font-family:Georgia,serif;
-  font-size:clamp(38px,6vw,65px);
-  line-height:1.12;
-  margin:20px 0;
-}
-
-.hero h1 span {color:var(--goldlight)}
-
-.hero p {
-  color:#d4dce7;
-  max-width:520px;
-  margin-bottom:28px;
-  font-size:17px;
-}
-
-.hero-buttons {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-section {padding:75px 6%}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:38px;
-}
-
-.section-heading h2 {
-  font-family:Georgia,serif;
-  font-size:34px;
-  color:var(--navy);
-}
-
-.section-heading p {color:var(--muted);margin-top:8px}
-
-.demo-notice {
-  background:#fff7e5;
-  border:1px solid #ead29b;
-  color:#70551c;
-  text-align:center;
-  padding:13px 20px;
-  font-size:13px;
-}
-
-.plans {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:20px;
-  max-width:1200px;
-  margin:auto;
-}
-
-.plan {
-  background:white;
-  border:1px solid #dce2eb;
-  border-radius:12px;
-  padding:27px 20px;
-  text-align:center;
-  position:relative;
-  box-shadow:0 5px 20px rgba(10,30,55,.05);
-}
-
-.plan.featured {
-  border:2px solid var(--gold);
-  transform:translateY(-8px);
-}
-
-.plan-icon {
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  background:#fff2d1;
-  color:#a87919;
-  display:grid;
-  place-items:center;
-  font-size:25px;
-  margin:0 auto 15px;
-}
-
-.plan h3 {color:var(--navy);font-size:21px}
-
-.plan .price {
-  font-size:24px;
-  font-weight:bold;
-  margin:13px 0;
-  color:#17253b;
-}
-
-.plan p {color:var(--muted);font-size:13px}
-
-.plan button {
-  width:100%;
-  margin-top:22px;
-}
-
-.plan-label {
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  background:var(--gold);
-  color:var(--navy);
-  font-size:12px;
-  padding:4px;
-  font-weight:bold;
-  border-radius:9px 9px 0 0;
-}
-
-.plan.featured .plan-icon {margin-top:20px}
-
-.features {
-  background:var(--navy);
-  color:white;
-}
-
-.feature-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:30px;
-  max-width:1100px;
-  margin:auto;
-  text-align:center;
-}
-
-.feature {padding:20px}
-
-.feature .symbol {
-  color:var(--goldlight);
-  font-size:35px;
-  margin-bottom:12px;
-}
-
-.feature h3 {margin-bottom:8px}
-.feature p {color:#b9c6d6;font-size:14px}
-
-.how-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-  max-width:1100px;
-  margin:auto;
-}
-
-.step {
-  background:white;
-  border-radius:12px;
-  padding:25px;
-  border:1px solid #e1e5ed;
-}
-
-.step-number {
-  color:#a87919;
-  font-size:25px;
-  font-weight:bold;
-}
-
-.step h3 {color:var(--navy);margin:10px 0}
-
-.step p {color:var(--muted);font-size:14px}
-
-.cta {
-  background:linear-gradient(120deg,var(--navy),var(--navy2));
-  color:white;
-  text-align:center;
-  padding:65px 20px;
-}
-
-.cta h2 {
-  font-family:Georgia,serif;
-  font-size:34px;
-  margin-bottom:12px;
-}
-
-.cta p {color:#cbd5e1;margin-bottom:24px}
-
-footer {
-  background:#041020;
-  color:#b9c6d6;
-  padding:35px 6%;
-  text-align:center;
-  font-size:13px;
-}
-
-footer .brand {
-  justify-content:center;
-  margin-bottom:15px;
-  color:white;
-}
-
-footer p {margin:9px 0}
-
-footer a {color:var(--goldlight)}
-
-@media(max-width:900px) {
-  .plans {grid-template-columns:repeat(2,1fr)}
-  nav {gap:12px}
-}
-
-@media(max-width:600px) {
-  header {padding:14px 5%;flex-wrap:wrap}
-  nav {width:100%;justify-content:space-between;gap:8px;font-size:12px}
-  .brand {font-size:17px}
-  .hero {padding:75px 6%;min-height:430px}
-  section {padding:55px 5%}
-  .plans {grid-template-columns:1fr}
-  .plan.featured {transform:none}
-  .feature-grid,.how-grid {grid-template-columns:1fr}
-  .section-heading h2 {font-size:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#152238;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:20px;font-weight:bold;line-height:1.1}
+.logo{color:var(--goldlight);font-size:38px}
+.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:4px;margin-top:5px}
+nav{display:flex;align-items:center;gap:17px;font-size:13px;flex-wrap:wrap}
+nav a:hover{color:var(--goldlight)}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn:hover{background:var(--goldlight)}
+.btn-outline{background:transparent;border:1px solid var(--gold);color:white}
+button:disabled{opacity:.6;cursor:not-allowed}
+.hero{background:linear-gradient(90deg,rgba(4,17,34,.97),rgba(4,17,34,.68)),url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center;color:white;padding:100px 7%;min-height:460px;display:flex;align-items:center}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--goldlight);letter-spacing:3px;font-size:12px;font-weight:bold}
+.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,65px);line-height:1.12;margin:20px 0}
+.hero h1 span{color:var(--goldlight)}
+.hero p{color:#d4dce7;max-width:520px;margin-bottom:28px;font-size:17px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:65px 6%}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{font-family:Georgia,serif;font-size:32px;color:var(--navy)}
+.section-heading p{color:var(--muted);margin-top:8px}
+.demo-notice{background:#fff7e5;border:1px solid #ead29b;color:#70551c;text-align:center;padding:12px 15px;font-size:13px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1200px;margin:auto}
+.plan,.panel,.step{background:white;border:1px solid #dce2eb;border-radius:12px;padding:24px 19px;box-shadow:0 5px 20px rgba(10,30,55,.05)}
+.plan{text-align:center;position:relative}
+.plan.featured{border:2px solid var(--gold);transform:translateY(-7px)}
+.plan-icon{width:48px;height:48px;border-radius:50%;background:#fff2d1;color:#a87919;display:grid;place-items:center;font-size:25px;margin:0 auto 15px}
+.plan h3{color:var(--navy);font-size:20px}
+.price{font-size:23px;font-weight:bold;margin:12px 0;color:#17253b}
+.plan p{color:var(--muted);font-size:13px}
+.plan button{width:100%;margin-top:20px}
+.plan-label{position:absolute;top:0;left:0;right:0;background:var(--gold);color:var(--navy);font-size:11px;padding:4px;font-weight:bold;border-radius:9px 9px 0 0}
+.plan.featured .plan-icon{margin-top:20px}
+.features{background:var(--navy);color:white}
+.feature-grid,.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1100px;margin:auto;text-align:center}
+.feature{padding:20px}
+.feature .symbol{color:var(--goldlight);font-size:35px;margin-bottom:12px}
+.feature p,.step p{color:var(--muted);font-size:14px}
+.features .feature p{color:#b9c6d6}
+.step-number{color:#a87919;font-size:25px;font-weight:bold}
+.step h3{color:var(--navy);margin:10px 0}
+.cta{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;text-align:center;padding:60px 20px}
+.cta h2{font-family:Georgia,serif;font-size:32px;margin-bottom:12px}
+.cta p{color:#cbd5e1;margin-bottom:24px}
+footer{background:#041020;color:#b9c6d6;padding:35px 6%;text-align:center;font-size:13px}
+footer .brand{justify-content:center;margin-bottom:15px;color:white}
+footer p{margin:9px 0}
+.hidden{display:none!important}
+#accountArea{padding:55px 5%;max-width:1100px;margin:auto}
+.account-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.account-heading h2{color:var(--navy);font-family:Georgia,serif}
+.account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.panel h3{color:var(--navy);margin-bottom:15px}
+.balance-card{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;border-radius:12px;padding:25px;margin-bottom:20px}
+.balance-card small{color:#d5dfeb}
+.balance-value{font-size:30px;font-weight:bold;margin:8px 0;color:var(--goldlight)}
+.field{margin:13px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}
+.field input,.field select{width:100%;padding:13px;border:1px solid #ccd4df;border-radius:7px;font-size:15px;background:white;color:#152238}
+.form-message{font-size:13px;margin-top:12px;overflow-wrap:anywhere}
+.success{color:#167445}
+.error{color:#bd3030}
+.auth-wrap{max-width:520px;margin:35px auto;padding:25px}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.auth-tabs button{flex:1}
+.auth-tabs .active{background:var(--navy);color:white}
+.data-list{list-style:none}
+.data-list li{border-bottom:1px solid #e6eaf0;padding:12px 0;font-size:14px;overflow-wrap:anywhere}
+.muted{color:var(--muted);font-size:13px}
+.demo-warning{background:#fff7e5;color:#70551c;border:1px solid #ead29b;padding:12px;border-radius:8px;font-size:12px;margin:15px 0}
+@media(max-width:900px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ header{padding:13px 5%}
+ nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}
+ .brand{font-size:17px}
+ .hero{padding:70px 6%;min-height:420px}
+ section{padding:50px 5%}
+ .plans,.account-grid,.feature-grid,.how-grid{grid-template-columns:1fr}
+ .plan.featured{transform:none}
+ .section-heading h2{font-size:27px}
+ .account-heading{align-items:flex-start}
 }
 </style>
 </head>
@@ -335,13 +111,13 @@ footer a {color:var(--goldlight)}
     <span class="logo">₿</span>
     <span>BLOCKVEST<small>CAPITAL</small></span>
   </a>
-
   <nav>
     <a href="#">Home</a>
-    <a href="#plans">Investment Plans</a>
+    <a href="#plans">Plans</a>
     <a href="#how">How It Works</a>
     <a href="#about">About</a>
-    <a href="#plans" class="btn">Get Started</a>
+    <a href="#accountArea" id="navAccount" class="hidden">My Account</a>
+    <button class="btn" id="navAuth" onclick="openAuth()">Sign In / Register</button>
   </nav>
 </header>
 
@@ -349,22 +125,16 @@ footer a {color:var(--goldlight)}
   DEMONSTRATION PLATFORM — All balances, investments and performance figures are simulated.
 </div>
 
-<main>
+<main id="homePage">
 
 <section class="hero">
   <div class="hero-content">
     <div class="eyebrow">DIGITAL ASSET INVESTMENT EXPERIENCE</div>
-
     <h1>A clearer way to explore <span>Bitcoin investing.</span></h1>
-
-    <p>
-      Explore digital asset investment plans and track
-      your simulated portfolio in one convenient place.
-    </p>
-
+    <p>Explore digital asset investment plans and track your simulated portfolio in one convenient place.</p>
     <div class="hero-buttons">
       <a href="#plans" class="btn">Explore Plans →</a>
-      <a href="#about" class="btn btn-outline">Learn More</a>
+      <button class="btn btn-outline" onclick="openAuth()">Create Account</button>
     </div>
   </div>
 </section>
@@ -375,27 +145,23 @@ footer a {color:var(--goldlight)}
     <h2>Our Investment Plans</h2>
     <p>Choose a demonstration tier to explore the platform.</p>
   </div>
-
   <div class="plans">
-
     <div class="plan">
       <div class="plan-icon">★</div>
       <h3>Starter Plan</h3>
       <div class="price">$100 – $499</div>
       <p>Entry-level demonstration tier.</p>
       <p>Illustrative duration: 7 days</p>
-      <button class="btn" onclick="demoMessage()">View Details →</button>
+      <button class="btn" onclick="selectPlan('Starter')">Explore Plan →</button>
     </div>
-
     <div class="plan">
       <div class="plan-icon">◆</div>
       <h3>Silver Plan</h3>
       <div class="price">$500 – $1,999</div>
       <p>Intermediate demonstration tier.</p>
       <p>Illustrative duration: 7 days</p>
-      <button class="btn" onclick="demoMessage()">View Details →</button>
+      <button class="btn" onclick="selectPlan('Silver')">Explore Plan →</button>
     </div>
-
     <div class="plan featured">
       <div class="plan-label">FEATURED TIER</div>
       <div class="plan-icon">★</div>
@@ -403,18 +169,16 @@ footer a {color:var(--goldlight)}
       <div class="price">$2,000 – $4,999</div>
       <p>Advanced demonstration tier.</p>
       <p>Illustrative duration: 7 days</p>
-      <button class="btn" onclick="demoMessage()">View Details →</button>
+      <button class="btn" onclick="selectPlan('Gold')">Explore Plan →</button>
     </div>
-
     <div class="plan">
       <div class="plan-icon">♛</div>
       <h3>Platinum Plan</h3>
       <div class="price">$5,000+</div>
       <p>Premium demonstration tier.</p>
       <p>Illustrative duration: 7 days</p>
-      <button class="btn" onclick="demoMessage()">View Details →</button>
+      <button class="btn" onclick="selectPlan('Platinum')">Explore Plan →</button>
     </div>
-
   </div>
 </section>
 
@@ -424,25 +188,10 @@ footer a {color:var(--goldlight)}
     <h2 style="color:white">A Better Way to Track</h2>
     <p>Explore the features of our demonstration platform.</p>
   </div>
-
   <div class="feature-grid">
-    <div class="feature">
-      <div class="symbol">◈</div>
-      <h3>Investment Tracking</h3>
-      <p>Explore simulated investment activity and progress.</p>
-    </div>
-
-    <div class="feature">
-      <div class="symbol">⌁</div>
-      <h3>Portfolio Overview</h3>
-      <p>View illustrative balances and portfolio information.</p>
-    </div>
-
-    <div class="feature">
-      <div class="symbol">▣</div>
-      <h3>Account Management</h3>
-      <p>Explore the planned customer account experience.</p>
-    </div>
+    <div class="feature"><div class="symbol">◈</div><h3>Investment Tracking</h3><p>Explore simulated investment activity and progress.</p></div>
+    <div class="feature"><div class="symbol">⌁</div><h3>Portfolio Overview</h3><p>View illustrative balances and portfolio information.</p></div>
+    <div class="feature"><div class="symbol">▣</div><h3>Account Management</h3><p>Explore your customer account experience.</p></div>
   </div>
 </section>
 
@@ -452,66 +201,467 @@ footer a {color:var(--goldlight)}
     <h2>How It Works</h2>
     <p>Explore the proposed customer journey.</p>
   </div>
-
   <div class="how-grid">
-    <div class="step">
-      <div class="step-number">01</div>
-      <h3>Create an Account</h3>
-      <p>Explore the customer registration experience.</p>
-    </div>
-
-    <div class="step">
-      <div class="step-number">02</div>
-      <h3>Explore Plans</h3>
-      <p>Compare the four illustrative investment tiers.</p>
-    </div>
-
-    <div class="step">
-      <div class="step-number">03</div>
-      <h3>Track Progress</h3>
-      <p>View simulated portfolio activity over seven days.</p>
-    </div>
+    <div class="step"><div class="step-number">01</div><h3>Create an Account</h3><p>Register for a demonstration account.</p></div>
+    <div class="step"><div class="step-number">02</div><h3>Explore Plans</h3><p>Compare the four illustrative investment tiers.</p></div>
+    <div class="step"><div class="step-number">03</div><h3>Track Progress</h3><p>View simulated portfolio activity over seven days.</p></div>
   </div>
 </section>
 
 <section class="cta">
   <h2>Discover BlockVest Capital</h2>
   <p>Explore our Bitcoin investment platform demonstration.</p>
-  <a href="#plans" class="btn">Explore Investment Plans →</a>
+  <button class="btn" onclick="openAuth()">Create Your Demo Account →</button>
 </section>
 
 </main>
 
-<footer>
-  <div class="brand">
-    <span class="logo">₿</span>
-    <span>BLOCKVEST<small>CAPITAL</small></span>
+<!-- AUTHENTICATION -->
+<section id="authArea" class="hidden">
+  <div class="auth-wrap panel">
+    <div class="section-heading">
+      <div class="eyebrow">BLOCKVEST CAPITAL</div>
+      <h2 id="authTitle">Welcome Back</h2>
+      <p>Access your demonstration account.</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="btn active" id="loginTab" onclick="showLogin()">Sign In</button>
+      <button class="btn" id="registerTab" onclick="showRegister()">Register</button>
+    </div>
+    <form id="authForm">
+      <div class="field hidden" id="nameField">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name">
+      </div>
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="Enter your email">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Enter your password">
+      </div>
+      <button class="btn" id="authSubmit" type="submit" style="width:100%">Sign In</button>
+      <p id="authMessage" class="form-message" role="status"></p>
+    </form>
+    <p class="muted" style="margin-top:18px">Demo platform only. Registration does not create a real investment account.</p>
+    <button class="btn btn-outline" style="color:var(--navy);margin-top:15px" onclick="backHome()">← Back to Home</button>
+  </div>
+</section>
+
+<!-- CUSTOMER DASHBOARD -->
+<section id="accountArea" class="hidden">
+  <div class="account-heading">
+    <div>
+      <div class="eyebrow">CUSTOMER AREA</div>
+      <h2>Account Overview</h2>
+      <p class="muted" id="welcomeText">Welcome to BlockVest Capital.</p>
+    </div>
+    <button class="btn" onclick="signOut()">Sign Out</button>
   </div>
 
+  <div class="balance-card">
+    <small>DEMONSTRATION PORTFOLIO PRINCIPAL</small>
+    <div class="balance-value" id="portfolioTotal">$0.00</div>
+    <small>Simulated investment amounts only. Not a withdrawable balance.</small>
+  </div>
+
+  <div class="account-grid">
+    <div class="panel">
+      <h3>Create a Demo Investment</h3>
+      <div class="demo-warning">This records a simulated investment entry only. No money or Bitcoin is collected.</div>
+      <form id="investmentForm">
+        <div class="field">
+          <label for="planSelect">Select Plan</label>
+          <select id="planSelect" required>
+            <option value="">Loading plans...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="investmentAmount">Demo Amount (USD)</label>
+          <input id="investmentAmount" type="number" min="100" step="0.01" required placeholder="Example: 150">
+        </div>
+        <button class="btn" id="investmentSubmit" type="submit" style="width:100%">Create Demo Record</button>
+        <p id="investmentMessage" class="form-message" role="status"></p>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Your Demo Investments</h3>
+      <ul class="data-list" id="investmentList">
+        <li>Loading investments...</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Transaction History</h3>
+      <ul class="data-list" id="transactionList">
+        <li>Loading transactions...</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Account Information</h3>
+      <ul class="data-list">
+        <li><strong>Name:</strong> <span id="profileName">—</span></li>
+        <li><strong>Email:</strong> <span id="profileEmail">—</span></li>
+        <li><strong>Currency:</strong> USD ($)</li>
+        <li><strong>Platform:</strong> Demonstration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></div>
   <p>Digital asset investment platform demonstration.</p>
   <p>All balances, transactions and returns are simulated.</p>
   <p>Bitcoin is volatile. No investment return is guaranteed.</p>
   <p>© 2026 BlockVest Capital. Demo project.</p>
 </footer>
 
-<script>
-function demoMessage() {
-  alert("Welcome to BlockVest Capital Demo. Investment plan details and simulated account features will be available in a future version.");
-}
-</script>
-<!-- Supabase connection -->
+<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  const SUPABASE_URL = "https://gjwqohbtahnbqtugmxem.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
+// ===========================================
+// SUPABASE CONNECTION
+// ===========================================
 
-  const blockVestSupabase = window.supabase.createClient(
-  const SUPABASE_URL = "https://gjwqohbtahnbqtugmxem.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
-  );
+const SUPABASE_URL = "https://gjwqohbtahnbqtugmxem.supabase.co";
+const SUPABASE_KEY = "sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
 
-  console.log("BlockVest Capital Supabase connected!");
+const blockVestSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("BlockVest Capital Supabase client initialized!");
+
+let currentUser = null;
+let availablePlans = [];
+let authMode = "login";
+
+const money = amount => "$" + Number(amount).toLocaleString("en-US", {
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+});
+
+function message(elementId, text, type) {
+  const el = document.getElementById(elementId);
+  el.textContent = text;
+  el.className = "form-message " + (type || "");
+}
+
+function openAuth() {
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("accountArea").classList.add("hidden");
+  document.getElementById("authArea").classList.remove("hidden");
+  showLogin();
+  window.scrollTo(0,0);
+}
+
+function backHome() {
+  document.getElementById("authArea").classList.add("hidden");
+  document.getElementById("accountArea").classList.add("hidden");
+  document.getElementById("homePage").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function showLogin() {
+  authMode = "login";
+  document.getElementById("authTitle").textContent = "Welcome Back";
+  document.getElementById("authSubmit").textContent = "Sign In";
+  document.getElementById("nameField").classList.add("hidden");
+  document.getElementById("fullName").required = false;
+  document.getElementById("password").autocomplete = "current-password";
+  document.getElementById("loginTab").classList.add("active");
+  document.getElementById("registerTab").classList.remove("active");
+  message("authMessage","");
+}
+
+function showRegister() {
+  authMode = "register";
+  document.getElementById("authTitle").textContent = "Create Your Account";
+  document.getElementById("authSubmit").textContent = "Create Account";
+  document.getElementById("nameField").classList.remove("hidden");
+  document.getElementById("fullName").required = true;
+  document.getElementById("password").autocomplete = "new-password";
+  document.getElementById("registerTab").classList.add("active");
+  document.getElementById("loginTab").classList.remove("active");
+  message("authMessage","");
+}
+
+document.getElementById("authForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("authSubmit");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const fullName = document.getElementById("fullName").value.trim();
+
+  button.disabled = true;
+  message("authMessage","Please wait...");
+
+  try {
+    if (authMode === "register") {
+      if (!fullName) throw new Error("Please enter your full name.");
+
+      const { data, error } = await blockVestSupabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        await enterDashboard(data.session.user);
+      } else {
+        message("authMessage","Registration received. Check your email for a confirmation link before signing in.","success");
+      }
+
+    } else {
+      const { data, error } = await blockVestSupabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+      await enterDashboard(data.user);
+    }
+
+  } catch (error) {
+    message("authMessage",error.message,"error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function enterDashboard(user) {
+  currentUser = user;
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("authArea").classList.add("hidden");
+  document.getElementById("accountArea").classList.remove("hidden");
+  document.getElementById("navAccount").classList.remove("hidden");
+  document.getElementById("navAuth").textContent = "My Account";
+  document.getElementById("navAuth").onclick = () => showDashboard();
+  window.scrollTo(0,0);
+  await loadDashboard();
+}
+
+function showDashboard() {
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("authArea").classList.add("hidden");
+  document.getElementById("accountArea").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+async function loadDashboard() {
+  if (!currentUser) return;
+
+  document.getElementById("welcomeText").textContent =
+    "Welcome, " + (currentUser.user_metadata?.full_name || currentUser.email);
+
+  document.getElementById("profileName").textContent =
+    currentUser.user_metadata?.full_name || "Customer";
+
+  document.getElementById("profileEmail").textContent = currentUser.email || "—";
+
+  await loadPlans();
+  await loadInvestments();
+  await loadTransactions();
+}
+
+async function loadPlans() {
+  const select = document.getElementById("planSelect");
+
+  const { data, error } = await blockVestSupabase
+    .from("investment_plans")
+    .select("id,name,minimum_amount,maximum_amount,duration_days")
+    .eq("active",true)
+    .order("minimum_amount");
+
+  if (error) {
+    select.innerHTML = '<option value="">Unable to load plans</option>';
+    return;
+  }
+
+  availablePlans = data || [];
+
+  select.innerHTML = '<option value="">Choose a plan</option>' +
+    availablePlans.map(plan =>
+      `<option value="${plan.id}">${plan.name} — ${money(plan.minimum_amount)} to ${plan.maximum_amount === null ? "Unlimited" : money(plan.maximum_amount)}</option>`
+    ).join("");
+}
+
+async function loadInvestments() {
+  const list = document.getElementById("investmentList");
+  list.innerHTML = "<li>Loading...</li>";
+
+  const { data, error } = await blockVestSupabase
+    .from("demo_investments")
+    .select("id,amount_usd,status,started_at,ends_at,investment_plans(name)")
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    list.innerHTML = "<li>Unable to load investment records.</li>";
+    return;
+  }
+
+  let total = 0;
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "<li>You have no demo investments yet.</li>";
+  } else {
+    list.innerHTML = data.map(item => {
+      total += Number(item.amount_usd);
+      const endDate = new Date(item.ends_at).toLocaleDateString();
+      const planName = item.investment_plans?.name || "Demo Plan";
+
+      return `<li>
+        <strong>${planName}</strong><br>
+        Amount: ${money(item.amount_usd)}<br>
+        Status: ${item.status}<br>
+        Seven-day period ends: ${endDate}
+      </li>`;
+    }).join("");
+  }
+
+  document.getElementById("portfolioTotal").textContent = money(total);
+}
+
+async function loadTransactions() {
+  const list = document.getElementById("transactionList");
+  list.innerHTML = "<li>Loading...</li>";
+
+  const { data, error } = await blockVestSupabase
+    .from("demo_transactions")
+    .select("transaction_type,amount_usd,description,created_at")
+    .order("created_at",{ascending:false})
+    .limit(20);
+
+  if (error) {
+    list.innerHTML = "<li>Unable to load transaction history.</li>";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "<li>No demo transactions yet.</li>";
+    return;
+  }
+
+  list.innerHTML = data.map(item => `
+    <li>
+      <strong>${item.transaction_type.replaceAll("_"," ")}</strong><br>
+      Amount: ${money(item.amount_usd)}<br>
+      ${new Date(item.created_at).toLocaleString()}<br>
+      <span class="muted">${item.description || ""}</span>
+    </li>
+  `).join("");
+}
+
+document.getElementById("investmentForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("investmentSubmit");
+  const planId = document.getElementById("planSelect").value;
+  const amount = Number(document.getElementById("investmentAmount").value);
+  const plan = availablePlans.find(item => item.id === planId);
+
+  if (!plan) {
+    message("investmentMessage","Please select a valid plan.","error");
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount < Number(plan.minimum_amount) ||
+      (plan.maximum_amount !== null && amount > Number(plan.maximum_amount))) {
+    message("investmentMessage","Enter an amount within the selected plan's range.","error");
+    return;
+  }
+
+  button.disabled = true;
+  message("investmentMessage","Creating your simulated record...");
+
+  try {
+    const { error } = await blockVestSupabase
+      .from("demo_investments")
+      .insert({
+        plan_id: planId,
+        amount_usd: amount
+      });
+
+    if (error) throw error;
+
+    message("investmentMessage","Your simulated investment record was created.","success");
+    document.getElementById("investmentAmount").value = "";
+    await loadInvestments();
+    await loadTransactions();
+
+  } catch (error) {
+    message("investmentMessage",error.message,"error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function selectPlan(planName) {
+  if (!currentUser) {
+    openAuth();
+    showRegister();
+    return;
+  }
+
+  showDashboard();
+
+  const plan = availablePlans.find(item => item.name === planName);
+  if (plan) {
+    document.getElementById("planSelect").value = plan.id;
+  }
+
+  document.getElementById("investmentForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function signOut() {
+  const { error } = await blockVestSupabase.auth.signOut();
+
+  if (error) {
+    alert("Unable to sign out: " + error.message);
+    return;
+  }
+
+  currentUser = null;
+  document.getElementById("accountArea").classList.add("hidden");
+  document.getElementById("navAccount").classList.add("hidden");
+  document.getElementById("navAuth").textContent = "Sign In / Register";
+  document.getElementById("navAuth").onclick = openAuth;
+  document.getElementById("homePage").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+async function initializeApp() {
+  const { data, error } = await blockVestSupabase.auth.getSession();
+
+  if (error) {
+    console.error("Session error:",error.message);
+    return;
+  }
+
+  if (data.session) {
+    await enterDashboard(data.session.user);
+  }
+}
+
+blockVestSupabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+  }
+});
+
+initializeApp();
 </script>
+
 </body>
 </html>
