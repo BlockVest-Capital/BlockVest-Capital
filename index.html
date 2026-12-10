@@ -2,49 +2,126 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BlockVest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#07182d">
 <meta name="description" content="BlockVest Capital - Bitcoin investment platform demonstration.">
 <title>BlockVest Capital | Bitcoin Investment</title>
 
 <style>
 :root{
 --navy:#07182d;--navy2:#102b49;--gold:#d6a943;
---goldlight:#f2ce78;--white:#fff;--muted:#68758a;--bg:#f5f7fa
+--goldlight:#f2ce78;--white:#fff;--muted:#68758a;--bg:#f5f7fa;
+--sat:env(safe-area-inset-top,0px);
+--sar:env(safe-area-inset-right,0px);
+--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px)
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#152238;line-height:1.6}
+
+/* HIDE SCROLLBARS GLOBALLY WHILE PRESERVING SMOOTH SCROLLING */
+*,*::before,*::after{
+box-sizing:border-box;
+margin:0;
+padding:0;
+scrollbar-width:none;
+-ms-overflow-style:none
+}
+*::-webkit-scrollbar{
+display:none;
+width:0;
+height:0
+}
+
+html{
+scroll-behavior:smooth;
+overflow-x:hidden;
+width:100%;
+-webkit-text-size-adjust:100%
+}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:#152238;
+line-height:1.6;
+overflow-x:hidden;
+width:100%;
+min-height:100vh;
+min-height:100dvh;
+-webkit-tap-highlight-color:transparent
+}
 a{text-decoration:none;color:inherit}
-header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+
+header{
+background:var(--navy);
+color:white;
+padding:calc(14px + var(--sat)) calc(6% + var(--sar)) 14px calc(6% + var(--sal));
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+position:sticky;
+top:0;
+z-index:10;
+flex-wrap:wrap
+}
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:20px;font-weight:bold;line-height:1.1}
 .logo{color:var(--goldlight);font-size:38px}
 .brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:4px;margin-top:5px}
 nav{display:flex;align-items:center;gap:17px;font-size:13px;flex-wrap:wrap}
 nav a:hover{color:var(--goldlight)}
-.btn{display:inline-block;background:var(--gold);color:var(--navy);border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+background:var(--gold);
+color:var(--navy);
+border:0;
+padding:12px 20px;
+border-radius:7px;
+font-weight:bold;
+cursor:pointer;
+touch-action:manipulation;
+min-height:42px
+}
 .btn:hover{background:var(--goldlight)}
 .btn-outline{background:transparent;border:1px solid var(--gold);color:white}
-.btn-sm{padding:7px 12px;font-size:12px;border-radius:6px}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:6px;min-height:34px}
 button:disabled{opacity:.6;cursor:not-allowed}
-.hero{background:linear-gradient(90deg,rgba(4,17,34,.97),rgba(4,17,34,.68)),url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center;color:white;padding:100px 7%;min-height:460px;display:flex;align-items:center}
-.hero-content{max-width:650px}
+
+.hero{
+background:linear-gradient(90deg,rgba(4,17,34,.97),rgba(4,17,34,.68)),url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1800&q=85");
+background-size:cover;
+background-position:center;
+color:white;
+padding:90px calc(7% + var(--sar)) 90px calc(7% + var(--sal));
+min-height:440px;
+display:flex;
+align-items:center
+}
+.hero-content{max-width:650px;width:100%}
 .eyebrow{color:var(--goldlight);letter-spacing:3px;font-size:12px;font-weight:bold}
-.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,65px);line-height:1.12;margin:20px 0}
+.hero h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,65px);line-height:1.12;margin:18px 0}
 .hero h1 span{color:var(--goldlight)}
-.hero p{color:#d4dce7;max-width:520px;margin-bottom:28px;font-size:17px}
+.hero p{color:#d4dce7;max-width:520px;margin-bottom:26px;font-size:16px}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
-section{padding:65px 6%}
+
+section{padding:60px calc(6% + var(--sar)) 60px calc(6% + var(--sal))}
 .section-heading{text-align:center;margin-bottom:35px}
 .section-heading h2{font-family:Georgia,serif;font-size:32px;color:var(--navy)}
 .section-heading p{color:var(--muted);margin-top:8px}
 .demo-notice{background:#fff7e5;border:1px solid #ead29b;color:#70551c;text-align:center;padding:12px 15px;font-size:13px}
+
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:auto;scroll-margin-top:95px}
-.plan,.panel,.step{background:white;border:1px solid #dce2eb;border-radius:12px;padding:24px 19px;box-shadow:0 5px 20px rgba(10,30,55,.05)}
+.plan,.panel,.step{background:white;border:1px solid #dce2eb;border-radius:12px;padding:24px 19px;box-shadow:0 5px 20px rgba(10,30,55,.05);min-width:0}
 .plan{text-align:center;position:relative}
 .plan.featured{border:2px solid var(--gold);transform:translateY(-5px)}
 .plan-icon{width:48px;height:48px;border-radius:50%;background:#fff2d1;color:#a87919;display:grid;place-items:center;font-size:25px;margin:0 auto 15px}
 .plan h3{color:var(--navy);font-size:20px}
-.price{font-size:22px;font-weight:bold;margin:12px 0;color:#17253b}
+.price{font-size:21px;font-weight:bold;margin:12px 0;color:#17253b;overflow-wrap:anywhere}
 .plan p{color:var(--muted);font-size:13px}
 .plan button{width:100%;margin-top:20px}
 .plan-label{position:absolute;top:0;left:0;right:0;background:var(--gold);color:var(--navy);font-size:11px;padding:4px;font-weight:bold;border-radius:9px 9px 0 0}
@@ -52,7 +129,7 @@ section{padding:65px 6%}
 
 /* ABOUT & HOW IT WORKS ENHANCED LAYOUT */
 .features{background:var(--navy);color:white;scroll-margin-top:80px}
-.about-story{max-width:860px;margin:0 auto 40px;background:rgba(255,255,255,.04);border:1px solid rgba(214,169,67,.28);border-radius:14px;padding:30px 28px;text-align:center}
+.about-story{max-width:860px;margin:0 auto 40px;background:rgba(255,255,255,.04);border:1px solid rgba(214,169,67,.28);border-radius:14px;padding:28px 24px;text-align:center}
 .about-story p{color:#d7e0ec;font-size:15.5px;line-height:1.78;margin-bottom:14px}
 .about-story p:last-child{margin-bottom:0;color:#b9c6d6;font-size:14px}
 .about-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;margin:0 auto 32px;text-align:center}
@@ -76,11 +153,19 @@ section{padding:65px 6%}
 .cta{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;text-align:center;padding:60px 20px}
 .cta h2{font-family:Georgia,serif;font-size:32px;margin-bottom:12px}
 .cta p{color:#cbd5e1;margin-bottom:24px}
-footer{background:#041020;color:#b9c6d6;padding:35px 6%;text-align:center;font-size:13px}
+
+footer{
+background:#041020;
+color:#b9c6d6;
+padding:35px calc(6% + var(--sar)) calc(42px + var(--sab)) calc(6% + var(--sal));
+text-align:center;
+font-size:13px
+}
 footer .brand{justify-content:center;margin-bottom:15px;color:white}
 footer p{margin:9px 0}
+
 .hidden{display:none!important}
-#accountArea{padding:55px 5%;max-width:1100px;margin:auto}
+#accountArea{padding:45px calc(5% + var(--sar)) calc(85px + var(--sab)) calc(5% + var(--sal));max-width:1100px;margin:auto}
 .account-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
 .account-heading h2{color:var(--navy);font-family:Georgia,serif}
 .account-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -90,17 +175,28 @@ footer p{margin:9px 0}
 .panel h3{color:var(--navy);margin-bottom:15px}
 .panel-header-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
 .panel-header-row h3{margin-bottom:0}
-.balance-card{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;border-radius:12px;padding:25px;margin-bottom:20px}
+.balance-card{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;border-radius:12px;padding:22px;margin-bottom:20px}
 .balance-card small{color:#d5dfeb}
-.balance-value{font-size:30px;font-weight:bold;margin:8px 0;color:var(--goldlight)}
+.balance-value{font-size:28px;font-weight:bold;margin:8px 0;color:var(--goldlight);overflow-wrap:anywhere}
 .field{margin:13px 0}
 .field label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}
-.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #ccd4df;border-radius:7px;font-size:14px;background:white;color:#152238;font-family:inherit}
+
+/* 16PX MINIMUM FONT SIZE PREVENTS IOS SAFARI AUTO-ZOOM ON INPUT FOCUS */
+.field input,.field select,.field textarea{
+width:100%;
+padding:12px;
+border:1px solid #ccd4df;
+border-radius:7px;
+font-size:16px;
+background:white;
+color:#152238;
+font-family:inherit
+}
 .pin-input{letter-spacing:10px;font-size:20px!important;font-weight:bold;text-align:center;font-family:monospace!important}
 .form-message{font-size:13px;margin-top:10px;overflow-wrap:anywhere}
 .success{color:#167445}
 .error{color:#bd3030}
-.auth-wrap{max-width:520px;margin:35px auto;padding:25px}
+.auth-wrap{max-width:520px;margin:25px auto;padding:24px 18px}
 .auth-tabs{display:flex;gap:10px;margin-bottom:20px}
 .auth-tabs button{flex:1}
 .auth-tabs .active{background:var(--navy);color:white}
@@ -130,32 +226,74 @@ footer p{margin:9px 0}
 .pin-set{background:#e3f5eb;color:#167445}
 .pin-unset{background:#fff3d6;color:#8a6416}
 
-/* WITHDRAWAL PIN MODAL */
-.modal-backdrop{position:fixed;inset:0;background:rgba(4,17,34,.75);z-index:1200;display:flex;align-items:center;justify-content:center;padding:18px}
+/* WITHDRAWAL PIN MODAL (IPHONE SAFE-AREA READY) */
+.modal-backdrop{
+position:fixed;
+inset:0;
+background:rgba(4,17,34,.75);
+z-index:1200;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:calc(18px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal))
+}
 .modal-card{background:white;border:2px solid var(--gold);border-radius:14px;max-width:420px;width:100%;padding:26px 22px;box-shadow:0 20px 50px rgba(4,17,34,.45)}
 .modal-card h3{color:var(--navy);font-family:Georgia,serif;font-size:22px;margin-bottom:8px}
 .modal-actions{display:flex;gap:10px;margin-top:16px}
 .modal-actions button{flex:1}
 
-/* HIDDEN-UNTIL-CLICK FLOATING LIVE SUPPORT WIDGET */
-.support-launcher{position:fixed;bottom:22px;right:22px;z-index:999;background:var(--navy);color:var(--goldlight);border:2px solid var(--gold);border-radius:50px;padding:13px 20px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(7,24,45,.32);display:flex;align-items:center;gap:9px;transition:transform .2s ease,background .2s ease}
+/* HIDDEN-UNTIL-CLICK FLOATING LIVE SUPPORT WIDGET (IPHONE SAFE-AREA READY) */
+.support-launcher{
+position:fixed;
+bottom:calc(18px + var(--sab));
+right:calc(18px + var(--sar));
+z-index:999;
+background:var(--navy);
+color:var(--goldlight);
+border:2px solid var(--gold);
+border-radius:50px;
+padding:12px 18px;
+font-weight:bold;
+font-size:14px;
+cursor:pointer;
+box-shadow:0 8px 24px rgba(7,24,45,.32);
+display:flex;
+align-items:center;
+gap:8px;
+transition:transform .2s ease,background .2s ease
+}
 .support-launcher:hover{background:var(--navy2);transform:translateY(-2px)}
-.support-widget{position:fixed;bottom:82px;right:22px;width:390px;max-width:calc(100vw - 28px);background:white;border:2px solid var(--gold);border-radius:14px;box-shadow:0 16px 40px rgba(7,24,45,.28);z-index:1000;overflow:hidden;display:flex;flex-direction:column}
-.support-widget-header{background:var(--navy);color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.support-widget{
+position:fixed;
+bottom:calc(76px + var(--sab));
+right:calc(18px + var(--sar));
+width:390px;
+max-width:calc(100vw - 24px - var(--sal) - var(--sar));
+max-height:calc(100dvh - 105px - var(--sat) - var(--sab));
+background:white;
+border:2px solid var(--gold);
+border-radius:14px;
+box-shadow:0 16px 40px rgba(7,24,45,.28);
+z-index:1000;
+overflow:hidden;
+display:flex;
+flex-direction:column
+}
+.support-widget-header{background:var(--navy);color:white;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
 .support-widget-header strong{color:var(--goldlight);font-size:15px;display:block}
 .support-widget-header small{color:#cbd5e1;font-size:11px}
-.support-close{background:transparent;border:1px solid rgba(255,255,255,.3);color:white;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px}
-.support-widget-body{padding:15px;max-height:72vh;overflow-y:auto}
+.support-close{background:transparent;border:1px solid rgba(255,255,255,.3);color:white;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:13px}
+.support-widget-body{padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 
 /* LIVE CHAT & ATTACHMENTS */
-.chat-messages{height:280px;overflow-y:auto;background:#f7f9fc;border:1px solid #dce2eb;border-radius:9px;padding:12px;margin:10px 0}
-.chat-message{padding:10px 13px;border-radius:9px;margin:9px 0;max-width:86%;overflow-wrap:anywhere;font-size:13.5px}
+.chat-messages{height:260px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f7f9fc;border:1px solid #dce2eb;border-radius:9px;padding:12px;margin:10px 0}
+.chat-message{padding:10px 13px;border-radius:9px;margin:9px 0;max-width:86%;overflow-wrap:anywhere;font-size:14px}
 .chat-message.customer{background:#e6edf8;margin-left:auto}
 .chat-message.admin{background:#fff0cf;margin-right:auto}
 .chat-message small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .chat-compose{display:flex;gap:7px;align-items:center}
-.chat-compose input[type="text"]{flex:1;min-width:0;padding:11px;border:1px solid #ccd4df;border-radius:7px;font-size:13.5px}
-.attach-btn{background:#eef2f7;color:var(--navy);border:1px solid #ccd4df;padding:10px 11px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:bold;white-space:nowrap}
+.chat-compose input[type="text"]{flex:1;min-width:0;padding:11px;border:1px solid #ccd4df;border-radius:7px;font-size:16px}
+.attach-btn{background:#eef2f7;color:var(--navy);border:1px solid #ccd4df;padding:10px 11px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:bold;white-space:nowrap;min-height:42px}
 .attach-btn:hover{background:#e2e8f0}
 .attachment-preview{background:#f0f4f9;border:1px solid #d0dae6;border-radius:6px;padding:6px 10px;font-size:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .attachment-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(7,24,45,.07);border:1px solid rgba(7,24,45,.18);border-radius:6px;padding:6px 10px;margin-top:7px;font-size:12px;font-weight:bold;color:var(--navy);cursor:pointer}
@@ -166,24 +304,64 @@ footer p{margin:9px 0}
 .location-badge{display:inline-block;background:#eef3fa;color:#1e3a5f;border:1px solid #cbd7e6;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:bold;margin-top:4px}
 .typing-indicator{font-size:12px;font-style:italic;color:#167445;font-weight:bold;padding:4px 2px;min-height:22px}
 
+/* TABLET & SMALL LAPTOP */
 @media(max-width:900px){
 .plans{grid-template-columns:repeat(2,1fr)}
 .admin-stats{grid-template-columns:repeat(2,1fr)}
 }
+
+/* IPHONE & MOBILE PORTRAIT (375PX - 430PX+) */
 @media(max-width:600px){
-header{padding:13px 5%}
-nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}
-.brand{font-size:17px}
-.hero{padding:70px 6%;min-height:420px}
-section{padding:50px 5%}
-.plans,.account-grid,.feature-grid,.how-grid,.about-pillars{grid-template-columns:1fr}
+header{
+padding:calc(12px + var(--sat)) calc(4.5% + var(--sar)) 12px calc(4.5% + var(--sal));
+gap:10px
+}
+.brand{font-size:17px;gap:8px}
+.logo{font-size:32px}
+.brand small{font-size:9.5px;letter-spacing:3px}
+nav{
+width:100%;
+justify-content:space-between;
+gap:6px;
+font-size:12px;
+padding-top:4px;
+border-top:1px solid rgba(255,255,255,.08)
+}
+nav .btn{padding:8px 12px;font-size:12px;min-height:36px}
+.hero{padding:58px calc(5% + var(--sar)) 58px calc(5% + var(--sal));min-height:390px}
+.hero h1{font-size:32px;margin:14px 0}
+.hero p{font-size:15px;margin-bottom:22px}
+.hero-buttons{flex-direction:column}
+.hero-buttons .btn{width:100%}
+section{padding:44px calc(4.5% + var(--sar)) 44px calc(4.5% + var(--sal))}
+.plans,.account-grid,.feature-grid,.how-grid,.about-pillars{grid-template-columns:1fr;gap:14px}
 .plan.featured{transform:none}
-.section-heading h2{font-size:27px}
-.account-heading{align-items:flex-start}
-.admin-stats{grid-template-columns:1fr 1fr}
-.admin-stats .balance-card{padding:15px}
-.admin-stats .balance-value{font-size:24px}
-.support-widget{right:14px;bottom:76px;width:calc(100vw - 28px)}
+.section-heading h2{font-size:26px}
+.cta h2{font-size:26px}
+#accountArea{padding:30px calc(4.5% + var(--sar)) calc(85px + var(--sab)) calc(4.5% + var(--sal))}
+.account-heading{align-items:stretch}
+.account-heading-actions{width:100%}
+.account-heading-actions .btn{flex:1;padding:10px 12px;font-size:13px}
+.panel{padding:20px 15px}
+.balance-card{padding:20px 16px}
+.balance-value{font-size:25px}
+.admin-stats{grid-template-columns:1fr 1fr;gap:10px}
+.admin-stats .balance-card{padding:14px 12px}
+.admin-stats .balance-value{font-size:22px}
+.admin-actions{flex-direction:column}
+.admin-actions .btn{width:100%}
+.how-summary{padding:18px 16px}
+.how-summary .btn{width:100%}
+.modal-card{padding:22px 16px}
+.modal-actions{flex-direction:column-reverse}
+.support-widget{
+right:calc(12px + var(--sar));
+left:calc(12px + var(--sal));
+bottom:calc(72px + var(--sab));
+width:auto;
+max-width:none
+}
+.chat-messages{height:220px}
 }
 </style>
 </head>
@@ -353,7 +531,7 @@ Whether you are comparing entry-level allocations or high-tier institutional bra
 <p id="authMessage" class="form-message" role="status"></p>
 </form>
 <p class="muted" style="margin-top:18px">Demo platform only. Registration does not create a real investment account.</p>
-<button class="btn btn-outline" style="color:var(--navy);margin-top:15px" onclick="backHome()">← Back to Home</button>
+<button class="btn btn-outline" style="color:var(--navy);margin-top:15px;width:100%" onclick="backHome()">← Back to Home</button>
 </div>
 </section>
 
@@ -423,7 +601,7 @@ Loading conversations...
 <input type="file" id="adminChatFile" class="hidden" onchange="handleAttachmentSelected('admin',this)">
 <button type="button" class="attach-btn" id="adminAttachBtn" onclick="document.getElementById('adminChatFile').click()" disabled title="Attach private file">📎</button>
 <input type="text" id="adminChatInput" maxlength="2000" placeholder="Reply to customer..." disabled>
-<button class="btn" id="adminChatSend" type="submit" disabled>Send Reply</button>
+<button class="btn" id="adminChatSend" type="submit" disabled>Send</button>
 </div>
 </form>
 <p id="adminChatStatus" class="form-message" role="status"></p>
@@ -472,7 +650,7 @@ Loading conversations...
 </div>
 <div class="field">
 <label for="investmentAmount">Demo Amount (USD)</label>
-<input id="investmentAmount" type="number" min="100" step="0.01" required placeholder="Enter demo amount">
+<input id="investmentAmount" type="number" inputmode="decimal" min="100" step="0.01" required placeholder="Enter demo amount">
 </div>
 <button class="btn" id="investmentSubmit" type="submit" style="width:100%">Continue to Demo Deposit</button>
 <p id="investmentMessage" class="form-message" role="status"></p>
@@ -486,7 +664,7 @@ Loading conversations...
 <div class="demo-warning"><strong>IMPORTANT:</strong> This is not a real Bitcoin wallet address. Do not send funds. No payment will be received or verified.</div>
 <p><strong>Fictional wallet label:</strong></p>
 <div class="wallet-label" id="walletLabel">DEMO-BTC-WALLET-NOT-FOR-PAYMENT</div>
-<button class="btn" type="button" onclick="copyWalletLabel()">Copy Sample Label</button>
+<button class="btn" type="button" style="width:100%" onclick="copyWalletLabel()">Copy Sample Label</button>
 <p id="copyMessage" class="form-message" role="status"></p>
 <p class="muted" style="margin-top:15px">Submitting the button below only creates a pending demonstration request. It does not make a payment or activate an investment.</p>
 <button class="btn" id="depositSubmit" type="button" style="width:100%;margin-top:15px" onclick="submitDemoDeposit()">Submit Demo Deposit Request</button>
@@ -539,7 +717,7 @@ Loading conversations...
 <label for="accountFullName">Your Full Name</label>
 <input id="accountFullName" type="text" required autocomplete="name" placeholder="Enter your full name">
 </div>
-<button class="btn" id="saveNameButton" type="submit">Save My Name</button>
+<button class="btn" id="saveNameButton" type="submit" style="width:100%">Save My Name</button>
 <p id="nameMessage" class="form-message" role="status"></p>
 </form>
 </div>
@@ -620,7 +798,7 @@ Loading conversations...
 </div>
 <div class="field">
 <label for="supportContactPhone">Phone / Preferred Contact (Optional)</label>
-<input id="supportContactPhone" type="text" placeholder="+1 (555) 000-0000">
+<input id="supportContactPhone" type="tel" placeholder="+1 (555) 000-0000">
 </div>
 <div class="field">
 <label for="supportContactSubject">How can we assist you?</label>
@@ -1451,13 +1629,25 @@ icon.textContent=icons[index%icons.length];
 const heading=document.createElement("h3");
 heading.textContent=plan.name+" Plan";
 
+const minAmt=Number(plan.minimum_amount);
+const sampleProfit=minAmt*(MULTIPLIER-1);
+const sampleTotal=minAmt*MULTIPLIER;
+
 const price=document.createElement("div");
 price.className="price";
-price.textContent=money(plan.minimum_amount)+" – "+
+price.textContent=money(minAmt)+" – "+
 (plan.maximum_amount===null?"Unlimited":money(plan.maximum_amount));
 
-const description=document.createElement("p");
-description.textContent="Full demonstration features.";
+const profitHighlight=document.createElement("p");
+profitHighlight.style.color="#167445";
+profitHighlight.style.fontWeight="bold";
+profitHighlight.style.margin="6px 0";
+profitHighlight.textContent="Hypothetical Profit (at "+money(minAmt)+"): +"+money(sampleProfit);
+
+const maturityNote=document.createElement("p");
+maturityNote.style.fontSize="12.5px";
+maturityNote.style.marginBottom="6px";
+maturityNote.textContent="7-Day Maturity Total: "+money(sampleTotal);
 
 const duration=document.createElement("p");
 duration.textContent="Illustrative duration: "+plan.duration_days+" days";
@@ -1468,7 +1658,7 @@ button.type="button";
 button.textContent="Explore Plan →";
 button.onclick=()=>selectPlan(plan.name);
 
-card.append(icon,heading,price,description,duration,button);
+card.append(icon,heading,price,profitHighlight,maturityNote,duration,button);
 container.append(card);
 });
 }
@@ -1627,6 +1817,7 @@ const button=document.createElement("button");
 button.className="btn";
 button.type="button";
 button.style.marginTop="12px";
+button.style.width="100%";
 button.textContent="Submit Demo Withdrawal Request";
 button.onclick=()=>requestDemoWithdrawal(item.id);
 li.append(button);
