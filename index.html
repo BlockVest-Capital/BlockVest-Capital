@@ -5,17 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="BlockVest Capital - Bitcoin investment platform demonstration.">
 <title>BlockVest Capital | Bitcoin Investment</title>
-
 <style>
-:root {
-  --navy:#07182d;
-  --navy2:#102b49;
-  --gold:#d6a943;
-  --goldlight:#f2ce78;
-  --white:#fff;
-  --muted:#68758a;
-  --bg:#f5f7fa;
-}
+:root{--navy:#07182d;--navy2:#102b49;--gold:#d6a943;--goldlight:#f2ce78;--white:#fff;--muted:#68758a;--bg:#f5f7fa}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#152238;line-height:1.6}
 a{text-decoration:none;color:inherit}
@@ -89,6 +80,8 @@ footer p{margin:9px 0}
 .data-list li{border-bottom:1px solid #e6eaf0;padding:12px 0;font-size:14px;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:13px}
 .demo-warning{background:#fff7e5;color:#70551c;border:1px solid #ead29b;padding:12px;border-radius:8px;font-size:12px;margin:15px 0}
+.wallet-label{background:#f0f3f7;border:1px dashed #9aa8ba;padding:15px;border-radius:8px;font-family:monospace;font-weight:bold;overflow-wrap:anywhere;margin:12px 0}
+.deposit-panel{border:2px solid var(--gold)}
 @media(max-width:900px){.plans{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
  header{padding:13px 5%}
@@ -103,565 +96,493 @@ footer p{margin:9px 0}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <a href="#" class="brand">
-    <span class="logo">₿</span>
-    <span>BLOCKVEST<small>CAPITAL</small></span>
-  </a>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#plans">Plans</a>
-    <a href="#how">How It Works</a>
-    <a href="#about">About</a>
-    <a href="#accountArea" id="navAccount" class="hidden">My Account</a>
-    <button class="btn" id="navAuth" onclick="openAuth()">Sign In / Register</button>
-  </nav>
+<a href="#" class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></a>
+<nav>
+<a href="#">Home</a><a href="#plans">Plans</a><a href="#how">How It Works</a><a href="#about">About</a>
+<a href="#accountArea" id="navAccount" class="hidden">My Account</a>
+<button class="btn" id="navAuth" onclick="openAuth()">Sign In / Register</button>
+</nav>
 </header>
 
-<div class="demo-notice">
-  DEMONSTRATION PLATFORM — All balances, investments and performance figures are simulated.
-</div>
+<div class="demo-notice">DEMONSTRATION PLATFORM — All balances, investments and performance figures are simulated.</div>
 
 <main id="homePage">
-
 <section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">DIGITAL ASSET INVESTMENT EXPERIENCE</div>
-    <h1>A clearer way to explore <span>Bitcoin investing.</span></h1>
-    <p>Explore digital asset investment plans and track your simulated portfolio in one convenient place.</p>
-    <div class="hero-buttons">
-      <a href="#plans" class="btn">Explore Plans →</a>
-      <button class="btn btn-outline" onclick="openAuth()">Create Account</button>
-    </div>
-  </div>
+<div class="hero-content">
+<div class="eyebrow">DIGITAL ASSET INVESTMENT EXPERIENCE</div>
+<h1>A clearer way to explore <span>Bitcoin investing.</span></h1>
+<p>Explore digital asset investment plans and track your simulated portfolio in one convenient place.</p>
+<div class="hero-buttons">
+<a href="#plans" class="btn">Explore Plans →</a>
+<button class="btn btn-outline" onclick="openAuth()">Create Account</button>
+</div>
+</div>
 </section>
 
 <section id="plans">
-  <div class="section-heading">
-    <div class="eyebrow">EXPLORE YOUR OPTIONS</div>
-    <h2>Our Investment Plans</h2>
-    <p>Choose a demonstration tier to explore the platform.</p>
-  </div>
-  <div class="plans">
-    <div class="plan">
-      <div class="plan-icon">★</div>
-      <h3>Starter Plan</h3>
-      <div class="price">$100 – $499</div>
-      <p>Entry-level demonstration tier.</p>
-      <p>Illustrative duration: 7 days</p>
-      <button class="btn" onclick="selectPlan('Starter')">Explore Plan →</button>
-    </div>
-    <div class="plan">
-      <div class="plan-icon">◆</div>
-      <h3>Silver Plan</h3>
-      <div class="price">$500 – $1,999</div>
-      <p>Intermediate demonstration tier.</p>
-      <p>Illustrative duration: 7 days</p>
-      <button class="btn" onclick="selectPlan('Silver')">Explore Plan →</button>
-    </div>
-    <div class="plan featured">
-      <div class="plan-label">FEATURED TIER</div>
-      <div class="plan-icon">★</div>
-      <h3>Gold Plan</h3>
-      <div class="price">$2,000 – $4,999</div>
-      <p>Advanced demonstration tier.</p>
-      <p>Illustrative duration: 7 days</p>
-      <button class="btn" onclick="selectPlan('Gold')">Explore Plan →</button>
-    </div>
-    <div class="plan">
-      <div class="plan-icon">♛</div>
-      <h3>Platinum Plan</h3>
-      <div class="price">$5,000+</div>
-      <p>Premium demonstration tier.</p>
-      <p>Illustrative duration: 7 days</p>
-      <button class="btn" onclick="selectPlan('Platinum')">Explore Plan →</button>
-    </div>
-  </div>
+<div class="section-heading">
+<div class="eyebrow">EXPLORE YOUR OPTIONS</div>
+<h2>Our Investment Plans</h2>
+<p>Choose a demonstration tier to explore the platform.</p>
+</div>
+<div class="plans">
+<div class="plan"><div class="plan-icon">★</div><h3>Starter Plan</h3><div class="price">$100 – $499</div><p>Entry-level demonstration tier.</p><p>Illustrative duration: 7 days</p><button class="btn" onclick="selectPlan('Starter')">Explore Plan →</button></div>
+<div class="plan"><div class="plan-icon">◆</div><h3>Silver Plan</h3><div class="price">$500 – $1,999</div><p>Intermediate demonstration tier.</p><p>Illustrative duration: 7 days</p><button class="btn" onclick="selectPlan('Silver')">Explore Plan →</button></div>
+<div class="plan featured"><div class="plan-label">FEATURED TIER</div><div class="plan-icon">★</div><h3>Gold Plan</h3><div class="price">$2,000 – $4,999</div><p>Advanced demonstration tier.</p><p>Illustrative duration: 7 days</p><button class="btn" onclick="selectPlan('Gold')">Explore Plan →</button></div>
+<div class="plan"><div class="plan-icon">♛</div><h3>Platinum Plan</h3><div class="price">$5,000+</div><p>Premium demonstration tier.</p><p>Illustrative duration: 7 days</p><button class="btn" onclick="selectPlan('Platinum')">Explore Plan →</button></div>
+</div>
 </section>
 
 <section class="features" id="about">
-  <div class="section-heading">
-    <div class="eyebrow">THE BLOCKVEST EXPERIENCE</div>
-    <h2 style="color:white">A Better Way to Track</h2>
-    <p>Explore the features of our demonstration platform.</p>
-  </div>
-  <div class="feature-grid">
-    <div class="feature"><div class="symbol">◈</div><h3>Investment Tracking</h3><p>Explore simulated investment activity and progress.</p></div>
-    <div class="feature"><div class="symbol">⌁</div><h3>Portfolio Overview</h3><p>View illustrative balances and portfolio information.</p></div>
-    <div class="feature"><div class="symbol">▣</div><h3>Account Management</h3><p>Explore your customer account experience.</p></div>
-  </div>
+<div class="section-heading"><div class="eyebrow">THE BLOCKVEST EXPERIENCE</div><h2 style="color:white">A Better Way to Track</h2><p>Explore the features of our demonstration platform.</p></div>
+<div class="feature-grid">
+<div class="feature"><div class="symbol">◈</div><h3>Investment Tracking</h3><p>Explore simulated investment activity and progress.</p></div>
+<div class="feature"><div class="symbol">⌁</div><h3>Portfolio Overview</h3><p>View illustrative balances and portfolio information.</p></div>
+<div class="feature"><div class="symbol">▣</div><h3>Account Management</h3><p>Explore your customer account experience.</p></div>
+</div>
 </section>
 
 <section id="how">
-  <div class="section-heading">
-    <div class="eyebrow">GETTING STARTED</div>
-    <h2>How It Works</h2>
-    <p>Explore the proposed customer journey.</p>
-  </div>
-  <div class="how-grid">
-    <div class="step"><div class="step-number">01</div><h3>Create an Account</h3><p>Register for a demonstration account.</p></div>
-    <div class="step"><div class="step-number">02</div><h3>Explore Plans</h3><p>Compare the four illustrative investment tiers.</p></div>
-    <div class="step"><div class="step-number">03</div><h3>Track Progress</h3><p>View simulated portfolio activity over seven days.</p></div>
-  </div>
+<div class="section-heading"><div class="eyebrow">GETTING STARTED</div><h2>How It Works</h2><p>Explore the proposed customer journey.</p></div>
+<div class="how-grid">
+<div class="step"><div class="step-number">01</div><h3>Create an Account</h3><p>Register for a demonstration account.</p></div>
+<div class="step"><div class="step-number">02</div><h3>Explore Plans</h3><p>Compare the four illustrative investment tiers.</p></div>
+<div class="step"><div class="step-number">03</div><h3>Track Progress</h3><p>View simulated portfolio activity over seven days.</p></div>
+</div>
 </section>
 
-<section class="cta">
-  <h2>Discover BlockVest Capital</h2>
-  <p>Explore our Bitcoin investment platform demonstration.</p>
-  <button class="btn" onclick="openAuth()">Create Your Demo Account →</button>
-</section>
-
+<section class="cta"><h2>Discover BlockVest Capital</h2><p>Explore our Bitcoin investment platform demonstration.</p><button class="btn" onclick="openAuth()">Create Your Demo Account →</button></section>
 </main>
 
-<!-- AUTHENTICATION -->
 <section id="authArea" class="hidden">
-  <div class="auth-wrap panel">
-    <div class="section-heading">
-      <div class="eyebrow">BLOCKVEST CAPITAL</div>
-      <h2 id="authTitle">Welcome Back</h2>
-      <p>Access your demonstration account.</p>
-    </div>
-    <div class="auth-tabs">
-      <button class="btn active" id="loginTab" onclick="showLogin()">Sign In</button>
-      <button class="btn" id="registerTab" onclick="showRegister()">Register</button>
-    </div>
-    <form id="authForm">
-      <div class="field hidden" id="nameField">
-        <label for="fullName">Full Name</label>
-        <input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name">
-      </div>
-      <div class="field">
-        <label for="email">Email Address</label>
-        <input id="email" type="email" autocomplete="email" required placeholder="Enter your email">
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Enter your password">
-      </div>
-      <button class="btn" id="authSubmit" type="submit" style="width:100%">Sign In</button>
-      <p id="authMessage" class="form-message" role="status"></p>
-    </form>
-    <p class="muted" style="margin-top:18px">Demo platform only. Registration does not create a real investment account.</p>
-    <button class="btn btn-outline" style="color:var(--navy);margin-top:15px" onclick="backHome()">← Back to Home</button>
-  </div>
+<div class="auth-wrap panel">
+<div class="section-heading"><div class="eyebrow">BLOCKVEST CAPITAL</div><h2 id="authTitle">Welcome Back</h2><p>Access your demonstration account.</p></div>
+<div class="auth-tabs">
+<button class="btn active" id="loginTab" onclick="showLogin()">Sign In</button>
+<button class="btn" id="registerTab" onclick="showRegister()">Register</button>
+</div>
+<form id="authForm">
+<div class="field hidden" id="nameField"><label for="fullName">Full Name</label><input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name"></div>
+<div class="field"><label for="email">Email Address</label><input id="email" type="email" autocomplete="email" required placeholder="Enter your email"></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Enter your password"></div>
+<button class="btn" id="authSubmit" type="submit" style="width:100%">Sign In</button>
+<p id="authMessage" class="form-message" role="status"></p>
+</form>
+<p class="muted" style="margin-top:18px">Demo platform only. Registration does not create a real investment account.</p>
+<button class="btn btn-outline" style="color:var(--navy);margin-top:15px" onclick="backHome()">← Back to Home</button>
+</div>
 </section>
 
-<!-- CUSTOMER DASHBOARD -->
 <section id="accountArea" class="hidden">
-  <div class="account-heading">
-    <div>
-      <div class="eyebrow">CUSTOMER AREA</div>
-      <h2>Account Overview</h2>
-      <p class="muted" id="welcomeText">Welcome to BlockVest Capital.</p>
-    </div>
-    <button class="btn" onclick="signOut()">Sign Out</button>
-  </div>
+<div class="account-heading">
+<div><div class="eyebrow">CUSTOMER AREA</div><h2>Account Overview</h2><p class="muted" id="welcomeText">Welcome to BlockVest Capital.</p></div>
+<button class="btn" onclick="signOut()">Sign Out</button>
+</div>
 
-  <div class="balance-card">
-    <small>DEMONSTRATION PORTFOLIO PRINCIPAL</small>
-    <div class="balance-value" id="portfolioTotal">$0.00</div>
-    <small>Simulated investment amounts only. Not a withdrawable balance.</small>
-  </div>
+<div class="balance-card">
+<small>DEMONSTRATION PORTFOLIO PRINCIPAL</small>
+<div class="balance-value" id="portfolioTotal">$0.00</div>
+<small>Simulated investment amounts only. Not a withdrawable balance.</small>
+</div>
 
-  <div class="account-grid">
-    <div class="panel">
-      <h3>Create a Demo Investment</h3>
-      <div class="demo-warning">This records a simulated investment entry only. No money or Bitcoin is collected.</div>
-      <form id="investmentForm">
-        <div class="field">
-          <label for="planSelect">Select Plan</label>
-          <select id="planSelect" required>
-            <option value="">Loading plans...</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="investmentAmount">Demo Amount (USD)</label>
-          <input id="investmentAmount" type="number" min="100" step="0.01" required placeholder="Example: 150">
-        </div>
-        <button class="btn" id="investmentSubmit" type="submit" style="width:100%">Create Demo Record</button>
-        <p id="investmentMessage" class="form-message" role="status"></p>
-      </form>
-    </div>
+<div class="account-grid">
+<div class="panel">
+<h3>Request a Demo Deposit</h3>
+<div class="demo-warning">This is a simulated deposit demonstration. No real Bitcoin or money is accepted or collected.</div>
+<form id="investmentForm">
+<div class="field"><label for="planSelect">Select Plan</label><select id="planSelect" required><option value="">Loading plans...</option></select></div>
+<div class="field"><label for="investmentAmount">Demo Amount (USD)</label><input id="investmentAmount" type="number" min="100" step="0.01" required placeholder="Example: 150"></div>
+<button class="btn" id="investmentSubmit" type="submit" style="width:100%">Continue to Demo Deposit</button>
+<p id="investmentMessage" class="form-message" role="status"></p>
+</form>
+</div>
 
-    <div class="panel">
-      <h3>Your Demo Investments</h3>
-      <ul class="data-list" id="investmentList">
-        <li>Loading investments...</li>
-      </ul>
-    </div>
+<div class="panel deposit-panel hidden" id="depositPanel">
+<h3>Bitcoin Deposit Demonstration</h3>
+<p class="muted">Selected plan: <strong id="depositPlanName">—</strong></p>
+<p class="muted">Demo amount: <strong id="depositAmount">$0.00</strong></p>
+<div class="demo-warning"><strong>IMPORTANT:</strong> This is not a real Bitcoin wallet address. Do not send funds. No payment will be received or verified.</div>
+<p><strong>Fictional wallet label:</strong></p>
+<div class="wallet-label" id="walletLabel">DEMO-BTC-WALLET-NOT-FOR-PAYMENT</div>
+<button class="btn" type="button" onclick="copyWalletLabel()">Copy Sample Label</button>
+<p id="copyMessage" class="form-message" role="status"></p>
+<p class="muted" style="margin-top:15px">Submitting the button below only creates a pending demonstration request. It does not make a payment or activate an investment.</p>
+<button class="btn" id="depositSubmit" type="button" style="width:100%;margin-top:15px" onclick="submitDemoDeposit()">Submit Demo Deposit Request</button>
+<button class="btn btn-outline" type="button" style="color:var(--navy);margin-top:10px;width:100%" onclick="cancelDemoDeposit()">Cancel</button>
+<p id="depositMessage" class="form-message" role="status"></p>
+</div>
 
-    <div class="panel">
-      <h3>Transaction History</h3>
-      <ul class="data-list" id="transactionList">
-        <li>Loading transactions...</li>
-      </ul>
-    </div>
+<div class="panel">
+<h3>Your Demo Investments</h3>
+<ul class="data-list" id="investmentList"><li>Loading investments...</li></ul>
+</div>
 
-    <div class="panel">
-      <h3>Account Information</h3>
-      <ul class="data-list">
-        <li><strong>Name:</strong> <span id="profileName">—</span></li>
-        <li><strong>Email:</strong> <span id="profileEmail">—</span></li>
-        <li><strong>Currency:</strong> USD ($)</li>
-        <li><strong>Platform:</strong> Demonstration</li>
-      </ul>
-    </div>
-  </div>
+<div class="panel">
+<h3>Your Demo Deposit Requests</h3>
+<ul class="data-list" id="depositRequestList"><li>Loading requests...</li></ul>
+</div>
+
+<div class="panel">
+<h3>Transaction History</h3>
+<ul class="data-list" id="transactionList"><li>Loading transactions...</li></ul>
+</div>
+
+<div class="panel">
+<h3>Account Information</h3>
+<ul class="data-list">
+<li><strong>Name:</strong> <span id="profileName">—</span></li>
+<li><strong>Email:</strong> <span id="profileEmail">—</span></li>
+<li><strong>Currency:</strong> USD ($)</li>
+<li><strong>Platform:</strong> Demonstration</li>
+</ul>
+</div>
+</div>
 </section>
 
 <footer>
-  <div class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></div>
-  <p>Digital asset investment platform demonstration.</p>
-  <p>All balances, transactions and returns are simulated.</p>
-  <p>Bitcoin is volatile. No investment return is guaranteed.</p>
-  <p>© 2026 BlockVest Capital. Demo project.</p>
+<div class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></div>
+<p>Digital asset investment platform demonstration.</p>
+<p>All balances, transactions and returns are simulated.</p>
+<p>Bitcoin is volatile. No investment return is guaranteed.</p>
+<p>© 2026 BlockVest Capital. Demo project.</p>
 </footer>
 
-<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-// ===========================================
-// SUPABASE CONNECTION
-// ===========================================
+const SUPABASE_URL="https://gjwqohbtahnbqtugmxem.supabase.co";
+const SUPABASE_KEY="sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
+const blockVestSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL = "https://gjwqohbtahnbqtugmxem.supabase.co";
-const SUPABASE_KEY = "sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
+let currentUser=null;
+let availablePlans=[];
+let authMode="login";
+let pendingDemoDeposit=null;
 
-const blockVestSupabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const DEMO_WALLET_LABEL="DEMO-BTC-WALLET-NOT-FOR-PAYMENT";
 
-console.log("BlockVest Capital Supabase client initialized!");
+const money=amount=>"$"+Number(amount).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 
-let currentUser = null;
-let availablePlans = [];
-let authMode = "login";
+function message(elementId,text,type){
+ const el=document.getElementById(elementId);
+ el.textContent=text;
+ el.className="form-message "+(type||"");
+}
 
-const money = amount => "$" + Number(amount).toLocaleString("en-US", {
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
+function openAuth(){
+ document.getElementById("homePage").classList.add("hidden");
+ document.getElementById("accountArea").classList.add("hidden");
+ document.getElementById("authArea").classList.remove("hidden");
+ showLogin();
+ window.scrollTo(0,0);
+}
+
+function backHome(){
+ document.getElementById("authArea").classList.add("hidden");
+ document.getElementById("accountArea").classList.add("hidden");
+ document.getElementById("homePage").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function showLogin(){
+ authMode="login";
+ document.getElementById("authTitle").textContent="Welcome Back";
+ document.getElementById("authSubmit").textContent="Sign In";
+ document.getElementById("nameField").classList.add("hidden");
+ document.getElementById("fullName").required=false;
+ document.getElementById("password").autocomplete="current-password";
+ document.getElementById("loginTab").classList.add("active");
+ document.getElementById("registerTab").classList.remove("active");
+ message("authMessage","");
+}
+
+function showRegister(){
+ authMode="register";
+ document.getElementById("authTitle").textContent="Create Your Account";
+ document.getElementById("authSubmit").textContent="Create Account";
+ document.getElementById("nameField").classList.remove("hidden");
+ document.getElementById("fullName").required=true;
+ document.getElementById("password").autocomplete="new-password";
+ document.getElementById("registerTab").classList.add("active");
+ document.getElementById("loginTab").classList.remove("active");
+ message("authMessage","");
+}
+
+document.getElementById("authForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ const button=document.getElementById("authSubmit");
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const fullName=document.getElementById("fullName").value.trim();
+ button.disabled=true;
+ message("authMessage","Please wait...");
+ try{
+  if(authMode==="register"){
+   if(!fullName) throw new Error("Please enter your full name.");
+   const {data,error}=await blockVestSupabase.auth.signUp({
+    email,password,options:{data:{full_name:fullName}}
+   });
+   if(error) throw error;
+   if(data.session) await enterDashboard(data.session.user);
+   else message("authMessage","Registration received. Check your email for a confirmation link before signing in.","success");
+  }else{
+   const {data,error}=await blockVestSupabase.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   await enterDashboard(data.user);
+  }
+ }catch(error){
+  message("authMessage",error.message,"error");
+ }finally{
+  button.disabled=false;
+ }
 });
 
-function message(elementId, text, type) {
-  const el = document.getElementById(elementId);
-  el.textContent = text;
-  el.className = "form-message " + (type || "");
+async function enterDashboard(user){
+ currentUser=user;
+ document.getElementById("homePage").classList.add("hidden");
+ document.getElementById("authArea").classList.add("hidden");
+ document.getElementById("accountArea").classList.remove("hidden");
+ document.getElementById("navAccount").classList.remove("hidden");
+ document.getElementById("navAuth").textContent="My Account";
+ document.getElementById("navAuth").onclick=()=>showDashboard();
+ window.scrollTo(0,0);
+ await loadDashboard();
 }
 
-function openAuth() {
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("accountArea").classList.add("hidden");
-  document.getElementById("authArea").classList.remove("hidden");
-  showLogin();
-  window.scrollTo(0,0);
+function showDashboard(){
+ document.getElementById("homePage").classList.add("hidden");
+ document.getElementById("authArea").classList.add("hidden");
+ document.getElementById("accountArea").classList.remove("hidden");
+ window.scrollTo(0,0);
 }
 
-function backHome() {
-  document.getElementById("authArea").classList.add("hidden");
-  document.getElementById("accountArea").classList.add("hidden");
-  document.getElementById("homePage").classList.remove("hidden");
-  window.scrollTo(0,0);
+async function loadDashboard(){
+ if(!currentUser)return;
+ document.getElementById("welcomeText").textContent="Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email);
+ document.getElementById("profileName").textContent=currentUser.user_metadata?.full_name||"Customer";
+ document.getElementById("profileEmail").textContent=currentUser.email||"—";
+ await loadPlans();
+ await loadInvestments();
+ await loadTransactions();
+ await loadDepositRequests();
 }
 
-function showLogin() {
-  authMode = "login";
-  document.getElementById("authTitle").textContent = "Welcome Back";
-  document.getElementById("authSubmit").textContent = "Sign In";
-  document.getElementById("nameField").classList.add("hidden");
-  document.getElementById("fullName").required = false;
-  document.getElementById("password").autocomplete = "current-password";
-  document.getElementById("loginTab").classList.add("active");
-  document.getElementById("registerTab").classList.remove("active");
-  message("authMessage","");
+async function loadPlans(){
+ const select=document.getElementById("planSelect");
+ const {data,error}=await blockVestSupabase.from("investment_plans")
+  .select("id,name,minimum_amount,maximum_amount,duration_days")
+  .eq("active",true).order("minimum_amount");
+ if(error){
+  select.innerHTML='<option value="">Unable to load plans</option>';
+  message("investmentMessage","Unable to load plans: "+error.message,"error");
+  return;
+ }
+ availablePlans=data||[];
+ select.innerHTML='<option value="">Choose a plan</option>'+availablePlans.map(plan=>{
+  const option=document.createElement("option");
+  option.value=plan.id;
+  option.textContent=plan.name+" — "+money(plan.minimum_amount)+" to "+(plan.maximum_amount===null?"Unlimited":money(plan.maximum_amount));
+  return option.outerHTML;
+ }).join("");
 }
 
-function showRegister() {
-  authMode = "register";
-  document.getElementById("authTitle").textContent = "Create Your Account";
-  document.getElementById("authSubmit").textContent = "Create Account";
-  document.getElementById("nameField").classList.remove("hidden");
-  document.getElementById("fullName").required = true;
-  document.getElementById("password").autocomplete = "new-password";
-  document.getElementById("registerTab").classList.add("active");
-  document.getElementById("loginTab").classList.remove("active");
-  message("authMessage","");
+async function loadInvestments(){
+ const list=document.getElementById("investmentList");
+ list.innerHTML="<li>Loading...</li>";
+ const {data,error}=await blockVestSupabase.from("demo_investments")
+  .select("id,amount_usd,status,started_at,ends_at,investment_plans(name)")
+  .order("created_at",{ascending:false});
+ if(error){list.textContent="Unable to load investment records.";return;}
+ let total=0;
+ if(!data||data.length===0){
+  list.textContent="You have no demo investments yet.";
+ }else{
+  list.replaceChildren();
+  data.forEach(item=>{
+   total+=Number(item.amount_usd);
+   const li=document.createElement("li");
+   const title=document.createElement("strong");
+   title.textContent=item.investment_plans?.name||"Demo Plan";
+   li.append(title,document.createElement("br"));
+   li.append("Amount: "+money(item.amount_usd),document.createElement("br"));
+   li.append("Status: "+item.status,document.createElement("br"));
+   li.append("Seven-day period ends: "+new Date(item.ends_at).toLocaleDateString());
+   list.append(li);
+  });
+ }
+ document.getElementById("portfolioTotal").textContent=money(total);
 }
 
-document.getElementById("authForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
+async function loadTransactions(){
+ const list=document.getElementById("transactionList");
+ list.innerHTML="<li>Loading...</li>";
+ const {data,error}=await blockVestSupabase.from("demo_transactions")
+  .select("transaction_type,amount_usd,description,created_at")
+  .order("created_at",{ascending:false}).limit(20);
+ if(error){list.textContent="Unable to load transaction history.";return;}
+ if(!data||data.length===0){list.textContent="No demo transactions yet.";return;}
+ list.replaceChildren();
+ data.forEach(item=>{
+  const li=document.createElement("li");
+  const strong=document.createElement("strong");
+  strong.textContent=(item.transaction_type||"transaction").replaceAll("_"," ");
+  li.append(strong,document.createElement("br"));
+  li.append("Amount: "+money(item.amount_usd),document.createElement("br"));
+  li.append(new Date(item.created_at).toLocaleString(),document.createElement("br"));
+  const small=document.createElement("span");
+  small.className="muted";
+  small.textContent=item.description||"";
+  li.append(small);
+  list.append(li);
+ });
+}
 
-  const button = document.getElementById("authSubmit");
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const fullName = document.getElementById("fullName").value.trim();
+async function loadDepositRequests(){
+ const list=document.getElementById("depositRequestList");
+ list.textContent="Loading requests...";
+ const {data,error}=await blockVestSupabase.from("demo_deposit_requests")
+  .select("id,amount_usd,status,payment_method,wallet_label,created_at,investment_plans(name)")
+  .order("created_at",{ascending:false});
+ if(error){
+  list.textContent="Unable to load deposit requests: "+error.message;
+  return;
+ }
+ if(!data||data.length===0){
+  list.textContent="You have no demo deposit requests yet.";
+  return;
+ }
+ list.replaceChildren();
+ data.forEach(item=>{
+  const li=document.createElement("li");
+  const title=document.createElement("strong");
+  title.textContent=item.investment_plans?.name||"Demo Plan";
+  li.append(title,document.createElement("br"));
+  li.append("Requested amount: "+money(item.amount_usd),document.createElement("br"));
+  li.append("Method: "+item.payment_method,document.createElement("br"));
+  li.append("Status: "+item.status,document.createElement("br"));
+  li.append(new Date(item.created_at).toLocaleString());
+  list.append(li);
+ });
+}
 
-  button.disabled = true;
-  message("authMessage","Please wait...");
+document.getElementById("investmentForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const planId=document.getElementById("planSelect").value;
+ const amount=Number(document.getElementById("investmentAmount").value);
+ const plan=availablePlans.find(item=>item.id===planId);
+ if(!plan){
+  message("investmentMessage","Please select a valid plan.","error");
+  return;
+ }
+ if(!Number.isFinite(amount)||amount<Number(plan.minimum_amount)||
+  (plan.maximum_amount!==null&&amount>Number(plan.maximum_amount))){
+  message("investmentMessage","Enter an amount within the selected plan's range.","error");
+  return;
+ }
 
-  try {
-    if (authMode === "register") {
-      if (!fullName) throw new Error("Please enter your full name.");
-
-      const { data, error } = await blockVestSupabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { full_name: fullName }
-        }
-      });
-
-      if (error) throw error;
-
-      if (data.session) {
-        await enterDashboard(data.session.user);
-      } else {
-        message("authMessage","Registration received. Check your email for a confirmation link before signing in.","success");
-      }
-
-    } else {
-      const { data, error } = await blockVestSupabase.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) throw error;
-      await enterDashboard(data.user);
-    }
-
-  } catch (error) {
-    message("authMessage",error.message,"error");
-  } finally {
-    button.disabled = false;
-  }
+ pendingDemoDeposit={planId:plan.id,planName:plan.name,amount:amount};
+ document.getElementById("depositPlanName").textContent=plan.name;
+ document.getElementById("depositAmount").textContent=money(amount);
+ document.getElementById("walletLabel").textContent=DEMO_WALLET_LABEL;
+ document.getElementById("depositPanel").classList.remove("hidden");
+ message("investmentMessage","Demo deposit details are ready. No payment has been made.","success");
+ message("depositMessage","");
+ document.getElementById("depositPanel").scrollIntoView({behavior:"smooth",block:"center"});
 });
 
-async function enterDashboard(user) {
-  currentUser = user;
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("authArea").classList.add("hidden");
-  document.getElementById("accountArea").classList.remove("hidden");
-  document.getElementById("navAccount").classList.remove("hidden");
-  document.getElementById("navAuth").textContent = "My Account";
-  document.getElementById("navAuth").onclick = () => showDashboard();
-  window.scrollTo(0,0);
-  await loadDashboard();
+async function copyWalletLabel(){
+ try{
+  await navigator.clipboard.writeText(DEMO_WALLET_LABEL);
+  message("copyMessage","Fictional sample label copied. It is not a payment address.","success");
+ }catch(error){
+  message("copyMessage","Copy is unavailable in this browser. You can select the sample label manually.","error");
+ }
 }
 
-function showDashboard() {
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("authArea").classList.add("hidden");
-  document.getElementById("accountArea").classList.remove("hidden");
-  window.scrollTo(0,0);
+function cancelDemoDeposit(){
+ pendingDemoDeposit=null;
+ document.getElementById("depositPanel").classList.add("hidden");
+ message("investmentMessage","Demo deposit request cancelled.","");
 }
 
-async function loadDashboard() {
-  if (!currentUser) return;
+async function submitDemoDeposit(){
+ if(!currentUser){
+  message("depositMessage","Please sign in again before submitting.","error");
+  return;
+ }
+ if(!pendingDemoDeposit){
+  message("depositMessage","Please select a plan and amount first.","error");
+  return;
+ }
 
-  document.getElementById("welcomeText").textContent =
-    "Welcome, " + (currentUser.user_metadata?.full_name || currentUser.email);
+ const button=document.getElementById("depositSubmit");
+ button.disabled=true;
+ button.textContent="Submitting...";
+ message("depositMessage","Submitting your demonstration request...");
 
-  document.getElementById("profileName").textContent =
-    currentUser.user_metadata?.full_name || "Customer";
+ try{
+  const {error}=await blockVestSupabase.from("demo_deposit_requests").insert({
+   user_id:currentUser.id,
+   plan_id:pendingDemoDeposit.planId,
+   amount_usd:pendingDemoDeposit.amount,
+   payment_method:"Bitcoin (BTC)",
+   status:"pending",
+   wallet_label:DEMO_WALLET_LABEL
+  });
+  if(error)throw error;
 
-  document.getElementById("profileEmail").textContent = currentUser.email || "—";
-
-  await loadPlans();
-  await loadInvestments();
-  await loadTransactions();
+  message("depositMessage","Your demo deposit request has been submitted with pending status. No Bitcoin was sent or received.","success");
+  pendingDemoDeposit=null;
+  document.getElementById("investmentAmount").value="";
+  document.getElementById("depositPanel").classList.add("hidden");
+  await loadDepositRequests();
+ }catch(error){
+  message("depositMessage",error.message,"error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Submit Demo Deposit Request";
+ }
 }
 
-async function loadPlans() {
-  const select = document.getElementById("planSelect");
-
-  const { data, error } = await blockVestSupabase
-    .from("investment_plans")
-    .select("id,name,minimum_amount,maximum_amount,duration_days")
-    .eq("active",true)
-    .order("minimum_amount");
-
-  if (error) {
-    select.innerHTML = '<option value="">Unable to load plans</option>';
-    return;
-  }
-
-  availablePlans = data || [];
-
-  select.innerHTML = '<option value="">Choose a plan</option>' +
-    availablePlans.map(plan =>
-      `<option value="${plan.id}">${plan.name} — ${money(plan.minimum_amount)} to ${plan.maximum_amount === null ? "Unlimited" : money(plan.maximum_amount)}</option>`
-    ).join("");
+async function selectPlan(planName){
+ if(!currentUser){
+  openAuth();
+  showRegister();
+  return;
+ }
+ await loadPlans();
+ showDashboard();
+ const plan=availablePlans.find(item=>item.name===planName);
+ if(plan)document.getElementById("planSelect").value=plan.id;
+ document.getElementById("investmentForm").scrollIntoView({behavior:"smooth"});
 }
 
-async function loadInvestments() {
-  const list = document.getElementById("investmentList");
-  list.innerHTML = "<li>Loading...</li>";
-
-  const { data, error } = await blockVestSupabase
-    .from("demo_investments")
-    .select("id,amount_usd,status,started_at,ends_at,investment_plans(name)")
-    .order("created_at",{ascending:false});
-
-  if (error) {
-    list.innerHTML = "<li>Unable to load investment records.</li>";
-    return;
-  }
-
-  let total = 0;
-
-  if (!data || data.length === 0) {
-    list.innerHTML = "<li>You have no demo investments yet.</li>";
-  } else {
-    list.innerHTML = data.map(item => {
-      total += Number(item.amount_usd);
-      const endDate = new Date(item.ends_at).toLocaleDateString();
-      const planName = item.investment_plans?.name || "Demo Plan";
-
-      return `<li>
-        <strong>${planName}</strong><br>
-        Amount: ${money(item.amount_usd)}<br>
-        Status: ${item.status}<br>
-        Seven-day period ends: ${endDate}
-      </li>`;
-    }).join("");
-  }
-
-  document.getElementById("portfolioTotal").textContent = money(total);
+async function signOut(){
+ const {error}=await blockVestSupabase.auth.signOut();
+ if(error){alert("Unable to sign out: "+error.message);return;}
+ currentUser=null;
+ pendingDemoDeposit=null;
+ document.getElementById("accountArea").classList.add("hidden");
+ document.getElementById("navAccount").classList.add("hidden");
+ document.getElementById("navAuth").textContent="Sign In / Register";
+ document.getElementById("navAuth").onclick=openAuth;
+ document.getElementById("homePage").classList.remove("hidden");
+ window.scrollTo(0,0);
 }
 
-async function loadTransactions() {
-  const list = document.getElementById("transactionList");
-  list.innerHTML = "<li>Loading...</li>";
-
-  const { data, error } = await blockVestSupabase
-    .from("demo_transactions")
-    .select("transaction_type,amount_usd,description,created_at")
-    .order("created_at",{ascending:false})
-    .limit(20);
-
-  if (error) {
-    list.innerHTML = "<li>Unable to load transaction history.</li>";
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    list.innerHTML = "<li>No demo transactions yet.</li>";
-    return;
-  }
-
-  list.innerHTML = data.map(item => `
-    <li>
-      <strong>${item.transaction_type.replaceAll("_"," ")}</strong><br>
-      Amount: ${money(item.amount_usd)}<br>
-      ${new Date(item.created_at).toLocaleString()}<br>
-      <span class="muted">${item.description || ""}</span>
-    </li>
-  `).join("");
+async function initializeApp(){
+ const {data,error}=await blockVestSupabase.auth.getSession();
+ if(error){console.error("Session error:",error.message);return;}
+ if(data.session)await enterDashboard(data.session.user);
 }
 
-document.getElementById("investmentForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const button = document.getElementById("investmentSubmit");
-  const planId = document.getElementById("planSelect").value;
-  const amount = Number(document.getElementById("investmentAmount").value);
-  const plan = availablePlans.find(item => item.id === planId);
-
-  if (!plan) {
-    message("investmentMessage","Please select a valid plan.","error");
-    return;
-  }
-
-  if (!Number.isFinite(amount) || amount < Number(plan.minimum_amount) ||
-      (plan.maximum_amount !== null && amount > Number(plan.maximum_amount))) {
-    message("investmentMessage","Enter an amount within the selected plan's range.","error");
-    return;
-  }
-
-  button.disabled = true;
-  message("investmentMessage","Creating your simulated record...");
-
-  try {
-    const { error } = await blockVestSupabase
-      .from("demo_investments")
-      .insert({
-        plan_id: planId,
-        amount_usd: amount
-      });
-
-    if (error) throw error;
-
-    message("investmentMessage","Your simulated investment record was created.","success");
-    document.getElementById("investmentAmount").value = "";
-    await loadInvestments();
-    await loadTransactions();
-
-  } catch (error) {
-    message("investmentMessage",error.message,"error");
-  } finally {
-    button.disabled = false;
-  }
-});
-
-async function selectPlan(planName) {
-  if (!currentUser) {
-    openAuth();
-    showRegister();
-    return;
-  }
-
-  showDashboard();
-
-  const plan = availablePlans.find(item => item.name === planName);
-  if (plan) {
-    document.getElementById("planSelect").value = plan.id;
-  }
-
-  document.getElementById("investmentForm").scrollIntoView({behavior:"smooth"});
-}
-
-async function signOut() {
-  const { error } = await blockVestSupabase.auth.signOut();
-
-  if (error) {
-    alert("Unable to sign out: " + error.message);
-    return;
-  }
-
-  currentUser = null;
-  document.getElementById("accountArea").classList.add("hidden");
-  document.getElementById("navAccount").classList.add("hidden");
-  document.getElementById("navAuth").textContent = "Sign In / Register";
-  document.getElementById("navAuth").onclick = openAuth;
-  document.getElementById("homePage").classList.remove("hidden");
-  window.scrollTo(0,0);
-}
-
-async function initializeApp() {
-  const { data, error } = await blockVestSupabase.auth.getSession();
-
-  if (error) {
-    console.error("Session error:",error.message);
-    return;
-  }
-
-  if (data.session) {
-    await enterDashboard(data.session.user);
-  }
-}
-
-blockVestSupabase.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    currentUser = null;
-  }
+blockVestSupabase.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT")currentUser=null;
 });
 
 initializeApp();
 </script>
-
 </body>
 </html>
