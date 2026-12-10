@@ -83,8 +83,13 @@ footer p{margin:9px 0}
 #accountArea{padding:55px 5%;max-width:1100px;margin:auto}
 .account-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
 .account-heading h2{color:var(--navy);font-family:Georgia,serif}
+.account-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-navy-outline{background:white;border:1.5px solid var(--navy);color:var(--navy)}
+.btn-navy-outline:hover{background:#eef3fa}
 .account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .panel h3{color:var(--navy);margin-bottom:15px}
+.panel-header-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.panel-header-row h3{margin-bottom:0}
 .balance-card{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;border-radius:12px;padding:25px;margin-bottom:20px}
 .balance-card small{color:#d5dfeb}
 .balance-value{font-size:30px;font-weight:bold;margin:8px 0;color:var(--goldlight)}
@@ -433,7 +438,10 @@ Loading conversations...
 <h2>Account Overview</h2>
 <p class="muted" id="welcomeText">Welcome to BlockVest Capital.</p>
 </div>
-<button class="btn" onclick="signOut()">Sign Out</button>
+<div class="account-heading-actions">
+<button class="btn btn-navy-outline" type="button" id="toggleAccountSecurityBtn" onclick="toggleAccountSecurityPanel()">Account &amp; PIN</button>
+<button class="btn" type="button" onclick="signOut()">Sign Out</button>
+</div>
 </div>
 
 <div class="balance-card">
@@ -510,8 +518,12 @@ Loading conversations...
 <ul class="data-list" id="transactionList"><li>Loading transactions...</li></ul>
 </div>
 
-<div class="panel" id="accountSecurityPanel">
+<!-- HIDDEN UNTIL CLICKED: ACCOUNT INFORMATION & WITHDRAWAL PIN -->
+<div class="panel hidden" id="accountSecurityPanel" style="grid-column:1 / -1">
+<div class="panel-header-row">
 <h3>Account Information &amp; Withdrawal PIN</h3>
+<button type="button" class="btn btn-sm btn-navy-outline" onclick="toggleAccountSecurityPanel(false)">✕ Hide</button>
+</div>
 <ul class="data-list">
 <li><strong>Name:</strong> <span id="profileName">—</span></li>
 <li><strong>Email:</strong> <span id="profileEmail">—</span></li>
@@ -721,6 +733,27 @@ function isAdminEmail(){
 return currentUser?.email?.toLowerCase()===ADMIN_EMAIL;
 }
 
+/* HIDDEN-UNTIL-CLICK ACCOUNT INFORMATION & WITHDRAWAL PIN PANEL */
+
+function toggleAccountSecurityPanel(forceOpen){
+const panel=document.getElementById("accountSecurityPanel");
+const btn=document.getElementById("toggleAccountSecurityBtn");
+if(!panel)return;
+
+const shouldOpen=typeof forceOpen==="boolean"
+?forceOpen
+:panel.classList.contains("hidden");
+
+panel.classList.toggle("hidden",!shouldOpen);
+if(btn){
+btn.textContent=shouldOpen?"Hide Account & PIN":"Account & PIN";
+}
+
+if(shouldOpen){
+panel.scrollIntoView({behavior:"smooth",block:"center"});
+}
+}
+
 /* PERSONAL 4-DIGIT WITHDRAWAL PIN MANAGEMENT (POSTGRESQL BCRYPT RPC) */
 
 function refreshWithdrawalPinUI(){
@@ -795,7 +828,6 @@ p_current_pin:hasServerWithdrawalPin?currentPin:null
 if(error)throw error;
 if(data!==true)throw new Error("Unable to confirm PIN storage.");
 
-// Clear any legacy plaintext metadata if present
 if(currentUser.user_metadata?.withdrawal_pin){
 const {data:authData}=await blockVestSupabase.auth.updateUser({
 data:{withdrawal_pin:null}
@@ -1216,6 +1248,7 @@ currentUser=user;
 document.getElementById("homePage").classList.add("hidden");
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("accountArea").classList.remove("hidden");
+toggleAccountSecurityPanel(false);
 
 updateLoggedInHomeUI(true);
 window.scrollTo(0,0);
@@ -1688,7 +1721,7 @@ if(!hasServerWithdrawalPin){
 pendingWithdrawalInvestmentId=investmentId;
 message("withdrawalMessage","Please create your personal 4-digit withdrawal PIN first before withdrawing.","error");
 message("pinSetupMessage","Create your personal 4-digit PIN below, then confirm your withdrawal.","error");
-document.getElementById("accountSecurityPanel").scrollIntoView({behavior:"smooth",block:"center"});
+toggleAccountSecurityPanel(true);
 setTimeout(()=>document.getElementById("newWithdrawalPin").focus(),350);
 return;
 }
@@ -2803,6 +2836,7 @@ activeCustomerTypingSet.clear();
 clearSelectedAttachment("customer");
 clearSelectedAttachment("admin");
 closeWithdrawalPinModal();
+toggleAccountSecurityPanel(false);
 updateLoggedInHomeUI(false);
 
 if(projectionTimer){
