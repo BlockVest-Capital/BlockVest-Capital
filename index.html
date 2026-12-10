@@ -12,6 +12,7 @@
 --goldlight:#f2ce78;--white:#fff;--muted:#68758a;--bg:#f5f7fa
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#152238;line-height:1.6}
 a{text-decoration:none;color:inherit}
 header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
@@ -37,7 +38,7 @@ section{padding:65px 6%}
 .section-heading h2{font-family:Georgia,serif;font-size:32px;color:var(--navy)}
 .section-heading p{color:var(--muted);margin-top:8px}
 .demo-notice{background:#fff7e5;border:1px solid #ead29b;color:#70551c;text-align:center;padding:12px 15px;font-size:13px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:auto}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:auto;scroll-margin-top:95px}
 .plan,.panel,.step{background:white;border:1px solid #dce2eb;border-radius:12px;padding:24px 19px;box-shadow:0 5px 20px rgba(10,30,55,.05)}
 .plan{text-align:center;position:relative}
 .plan.featured{border:2px solid var(--gold);transform:translateY(-5px)}
@@ -48,14 +49,30 @@ section{padding:65px 6%}
 .plan button{width:100%;margin-top:20px}
 .plan-label{position:absolute;top:0;left:0;right:0;background:var(--gold);color:var(--navy);font-size:11px;padding:4px;font-weight:bold;border-radius:9px 9px 0 0}
 .plan.featured .plan-icon{margin-top:20px}
-.features{background:var(--navy);color:white}
+
+/* ABOUT & HOW IT WORKS ENHANCED LAYOUT */
+.features{background:var(--navy);color:white;scroll-margin-top:80px}
+.about-story{max-width:860px;margin:0 auto 40px;background:rgba(255,255,255,.04);border:1px solid rgba(214,169,67,.28);border-radius:14px;padding:30px 28px;text-align:center}
+.about-story p{color:#d7e0ec;font-size:15.5px;line-height:1.78;margin-bottom:14px}
+.about-story p:last-child{margin-bottom:0;color:#b9c6d6;font-size:14px}
+.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;margin:0 auto 32px;text-align:center}
+.about-pillar{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:18px 14px}
+.about-pillar strong{display:block;color:var(--goldlight);font-family:Georgia,serif;font-size:22px;margin-bottom:4px}
+.about-pillar span{color:#cbd5e1;font-size:12.5px}
 .feature-grid,.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1100px;margin:auto;text-align:center}
-.feature{padding:20px}
+.feature{padding:22px 18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px}
 .feature .symbol{color:var(--goldlight);font-size:35px;margin-bottom:12px}
-.feature p,.step p{color:var(--muted);font-size:14px}
+.feature h3{margin-bottom:8px;font-size:18px}
+.feature p,.step p{color:var(--muted);font-size:14px;line-height:1.65}
 .features .feature p{color:#b9c6d6}
-.step-number{color:#a87919;font-size:25px;font-weight:bold}
-.step h3{color:var(--navy);margin:10px 0}
+#how{scroll-margin-top:80px}
+.step{text-align:left;padding:28px 22px;position:relative;border-top:3px solid var(--gold)}
+.step-number{color:#a87919;font-size:26px;font-weight:bold;font-family:Georgia,serif}
+.step h3{color:var(--navy);margin:10px 0 8px;font-size:19px}
+.step-detail{margin-top:12px;padding-top:10px;border-top:1px solid #edf1f6;font-size:12.5px;color:#516178}
+.how-summary{max-width:1100px;margin:28px auto 0;background:white;border:1px solid #dce2eb;border-radius:12px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.how-summary p{color:#3c4b62;font-size:14px;max-width:740px}
+
 .cta{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;text-align:center;padding:60px 20px}
 .cta h2{font-family:Georgia,serif;font-size:32px;margin-bottom:12px}
 .cta p{color:#cbd5e1;margin-bottom:24px}
@@ -143,7 +160,7 @@ nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}
 .brand{font-size:17px}
 .hero{padding:70px 6%;min-height:420px}
 section{padding:50px 5%}
-.plans,.account-grid,.feature-grid,.how-grid{grid-template-columns:1fr}
+.plans,.account-grid,.feature-grid,.how-grid,.about-pillars{grid-template-columns:1fr}
 .plan.featured{transform:none}
 .section-heading h2{font-size:27px}
 .account-heading{align-items:flex-start}
@@ -158,16 +175,15 @@ section{padding:50px 5%}
 <body>
 
 <header>
-<a href="#" class="brand">
+<a href="#homePage" class="brand" onclick="navigateToSection('homePage',event)">
 <span class="logo">₿</span>
 <span>BLOCKVEST<small>CAPITAL</small></span>
 </a>
 <nav>
-<a href="#">Home</a>
-<a href="#plans">Plans</a>
-<a href="#how">How It Works</a>
-<a href="#about">About</a>
-<a href="#accountArea" id="navAccount" class="hidden">My Account</a>
+<a href="#homePage" onclick="navigateToSection('homePage',event)">Home</a>
+<a href="#homepagePlans" onclick="navigateToSection('homepagePlans',event)">Plans</a>
+<a href="#how" onclick="navigateToSection('how',event)">How It Works</a>
+<a href="#about" onclick="navigateToSection('about',event)">About</a>
 <button class="btn" id="navAuth" onclick="openAuth()">Sign In / Register</button>
 </nav>
 </header>
@@ -184,7 +200,7 @@ DEMONSTRATION PLATFORM — All balances, investments, projections and performanc
 <h1>A clearer way to explore <span>Bitcoin investing.</span></h1>
 <p>Explore digital asset investment plans and track your simulated portfolio in one convenient place.</p>
 <div class="hero-buttons">
-<a href="#plans" class="btn">Explore Plans →</a>
+<a href="#homepagePlans" class="btn" onclick="navigateToSection('homepagePlans',event)">Explore Plans →</a>
 <button class="btn btn-outline" onclick="openAuth();showRegister()">Create Account</button>
 </div>
 </div>
@@ -206,27 +222,83 @@ All amounts and hypothetical projections are demonstration figures, not investme
 
 <section class="features" id="about">
 <div class="section-heading">
-<div class="eyebrow">THE BLOCKVEST EXPERIENCE</div>
-<h2 style="color:white">A Better Way to Track</h2>
-<p>Explore the features of our demonstration platform.</p>
+<div class="eyebrow">ABOUT BLOCKVEST CAPITAL</div>
+<h2 style="color:white">Clarity, Structure &amp; Digital Asset Insight</h2>
+<p>Designed to make structured Bitcoin portfolio modeling transparent, intuitive, and accessible.</p>
 </div>
+
+<div class="about-story">
+<p>
+<strong>BlockVest Capital</strong> was created to bridge the gap between institutional-style portfolio presentation and everyday digital asset exploration. Navigating cryptocurrency allocation strategies can often feel fragmented or overly technical—our platform brings tiered capital modeling, live timeline tracking, and transparent ledger reporting together in one disciplined environment.
+</p>
+<p>
+Whether you are comparing entry-level allocations or high-tier institutional brackets, every feature on BlockVest Capital operates as an interactive demonstration sandbox—allowing you to experience how deposit workflows, seven-day accrual schedules, and maturity settlement requests function end-to-end without financial risk.
+</p>
+</div>
+
+<div class="about-pillars">
+<div class="about-pillar">
+<strong>9 Structured Tiers</strong>
+<span>Scalable simulated allocation brackets tailored for every exploration level</span>
+</div>
+<div class="about-pillar">
+<strong>7-Day Cycle Modeling</strong>
+<span>Real-time countdowns and transparent second-by-second growth visualization</span>
+</div>
+<div class="about-pillar">
+<strong>100% Risk-Free Sandbox</strong>
+<span>Zero real funds collected—built purely for evaluation and portfolio education</span>
+</div>
+</div>
+
 <div class="feature-grid">
-<div class="feature"><div class="symbol">◈</div><h3>Investment Tracking</h3><p>Explore simulated investment activity and progress.</p></div>
-<div class="feature"><div class="symbol">⌁</div><h3>Portfolio Overview</h3><p>View illustrative balances and portfolio information.</p></div>
-<div class="feature"><div class="symbol">▣</div><h3>Account Management</h3><p>Explore your customer account experience.</p></div>
+<div class="feature">
+<div class="symbol">◈</div>
+<h3>Live Investment Tracking</h3>
+<p>Monitor active demonstration allocations in real time with visual progress bars, elapsed cycle percentages, and live countdown timers.</p>
+</div>
+<div class="feature">
+<div class="symbol">⌁</div>
+<h3>Unified Portfolio Overview</h3>
+<p>View your total simulated principal, accumulated hypothetical yield, and complete deposit and withdrawal request history from a single dashboard.</p>
+</div>
+<div class="feature">
+<div class="symbol">▣</div>
+<h3>Dedicated Client Support</h3>
+<p>Connect directly with the BlockVest support desk through your personal account portal whenever you have questions about tiers or workflows.</p>
+</div>
 </div>
 </section>
 
 <section id="how">
 <div class="section-heading">
-<div class="eyebrow">GETTING STARTED</div>
+<div class="eyebrow">STEP-BY-STEP PROCESS</div>
 <h2>How It Works</h2>
-<p>Explore the proposed customer journey.</p>
+<p>Follow three straightforward steps to explore plans, simulate an allocation, and track seven-day maturity.</p>
 </div>
 <div class="how-grid">
-<div class="step"><div class="step-number">01</div><h3>Create an Account</h3><p>Register for a demonstration account.</p></div>
-<div class="step"><div class="step-number">02</div><h3>Explore Plans</h3><p>Compare nine illustrative demonstration tiers.</p></div>
-<div class="step"><div class="step-number">03</div><h3>Track Progress</h3><p>View simulated portfolio activity over seven days.</p></div>
+<div class="step">
+<div class="step-number">01</div>
+<h3>Create Your Free Account</h3>
+<p>Register in seconds using your name and email address to unlock your personal BlockVest Capital client dashboard and portfolio ledger.</p>
+<div class="step-detail"><strong>What happens next:</strong> Instant access to your simulated portfolio overview, transaction log, and live support desk.</div>
+</div>
+<div class="step">
+<div class="step-number">02</div>
+<h3>Select a Plan &amp; Submit a Demo Request</h3>
+<p>Compare our nine demonstration tiers, enter an illustrative USD amount within your chosen bracket, and submit a simulated Bitcoin deposit request.</p>
+<div class="step-detail"><strong>What happens next:</strong> An administrator reviews and activates your demo request—no real Bitcoin or payment is ever required.</div>
+</div>
+<div class="step">
+<div class="step-number">03</div>
+<h3>Track Growth &amp; Request Maturity Withdrawal</h3>
+<p>Watch your hypothetical projection update live throughout the seven-day period. Once the timer completes, submit a demo withdrawal request directly from your dashboard.</p>
+<div class="step-detail"><strong>What happens next:</strong> Your complete history of deposits, simulated returns, and withdrawal reviews remains recorded in your account.</div>
+</div>
+</div>
+<div class="how-summary">
+<p><strong>Ready to see it in action?</strong> Browse the nine tiers above or open your demonstration account now to test the full seven-day investment lifecycle.</p>
+<a href="#homepagePlans" class="btn" onclick="navigateToSection('homepagePlans',event)">View All 9 Plans →</a>
 </div>
 </section>
 
@@ -588,6 +660,26 @@ function isAdminEmail(){
 return currentUser?.email?.toLowerCase()===ADMIN_EMAIL;
 }
 
+/* SMART SECTION NAVIGATION (WORKS FROM HOME, AUTH & MY ACCOUNT) */
+
+function navigateToSection(sectionId,event){
+if(event)event.preventDefault();
+
+document.getElementById("authArea").classList.add("hidden");
+document.getElementById("accountArea").classList.add("hidden");
+document.getElementById("homePage").classList.remove("hidden");
+
+if(sectionId==="homePage"){
+window.scrollTo({top:0,behavior:"smooth"});
+return;
+}
+
+const target=document.getElementById(sectionId);
+if(target){
+target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+}
+
 /* CUSTOMER LOCATION RESOLUTION */
 
 async function detectAndPersistCustomerLocation(){
@@ -629,9 +721,7 @@ await blockVestSupabase
 .from("profiles")
 .update({location:resolved})
 .eq("id",currentUser.id);
-}catch(_e){
-// Safe no-op if optional location column is not present on profiles
-}
+}catch(_e){}
 }
 
 /* HIDDEN-UNTIL-CLICK LIVE SUPPORT WIDGET */
@@ -841,7 +931,6 @@ currentUser=user;
 document.getElementById("homePage").classList.add("hidden");
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("accountArea").classList.remove("hidden");
-document.getElementById("navAccount").classList.remove("hidden");
 
 document.getElementById("navAuth").textContent="My Account";
 document.getElementById("navAuth").onclick=()=>showDashboard();
@@ -2321,7 +2410,6 @@ console.error("Chat Realtime subscription error.");
 presenceChannel=blockVestSupabase
 .channel("blockvest-support-presence")
 .on("broadcast",{event:"customer_typing"},({payload})=>{
-// Admin-only typing & live location listener
 if(!isAdminEmail()||!payload?.user_id)return;
 
 if(payload.location){
@@ -2394,7 +2482,6 @@ document.getElementById("supportLauncher").classList.add("hidden");
 document.getElementById("supportWidget").classList.add("hidden");
 document.getElementById("accountArea").classList.add("hidden");
 document.getElementById("authArea").classList.add("hidden");
-document.getElementById("navAccount").classList.add("hidden");
 
 document.getElementById("navAuth").textContent="Sign In / Register";
 document.getElementById("navAuth").onclick=openAuth;
