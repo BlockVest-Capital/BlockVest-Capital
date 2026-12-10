@@ -82,7 +82,20 @@ footer p{margin:9px 0}
 .demo-warning{background:#fff7e5;color:#70551c;border:1px solid #ead29b;padding:12px;border-radius:8px;font-size:12px;margin:15px 0}
 .wallet-label{background:#f0f3f7;border:1px dashed #9aa8ba;padding:15px;border-radius:8px;font-family:monospace;font-weight:bold;overflow-wrap:anywhere;margin:12px 0}
 .deposit-panel{border:2px solid var(--gold)}
-@media(max-width:900px){.plans{grid-template-columns:repeat(2,1fr)}}
+.admin-panel{border:2px solid var(--gold);margin-bottom:30px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.admin-stats .balance-card{margin:0}
+.admin-request{background:#fff;border:1px solid #dce2eb;border-radius:9px;padding:15px;margin:12px 0}
+.admin-request p{margin:4px 0}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.reject-btn{background:#f2d6d6;color:#8b2020}
+.status-pending{color:#9a6a00}
+.status-approved{color:#167445}
+.status-rejected{color:#bd3030}
+@media(max-width:900px){
+ .plans{grid-template-columns:repeat(2,1fr)}
+ .admin-stats{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:600px){
  header{padding:13px 5%}
  nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}
@@ -93,6 +106,9 @@ footer p{margin:9px 0}
  .plan.featured{transform:none}
  .section-heading h2{font-size:27px}
  .account-heading{align-items:flex-start}
+ .admin-stats{grid-template-columns:1fr 1fr}
+ .admin-stats .balance-card{padding:15px}
+ .admin-stats .balance-value{font-size:24px}
 }
 </style>
 </head>
@@ -177,6 +193,35 @@ footer p{margin:9px 0}
 </section>
 
 <section id="accountArea" class="hidden">
+
+<!-- PRIVATE ADMIN DASHBOARD -->
+<div id="adminArea" class="hidden">
+<div class="panel admin-panel">
+<div class="eyebrow">ADMINISTRATION</div>
+<h2 style="color:var(--navy);margin-top:5px">BlockVest Admin Dashboard</h2>
+<p class="muted">Administrator: blockvestcapital51@gmail.com</p>
+<div class="demo-warning">
+Admin controls apply only to demonstration requests. Approval does not verify or receive Bitcoin and does not activate a real investment.
+</div>
+
+<div class="admin-stats">
+<div class="balance-card"><small>TOTAL REQUESTS</small><div class="balance-value" id="adminTotal">0</div></div>
+<div class="balance-card"><small>PENDING</small><div class="balance-value" id="adminPending">0</div></div>
+<div class="balance-card"><small>APPROVED</small><div class="balance-value" id="adminApproved">0</div></div>
+<div class="balance-card"><small>REJECTED</small><div class="balance-value" id="adminRejected">0</div></div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0">
+<h3 style="margin:0">All Customer Demo Deposit Requests</h3>
+<button class="btn" type="button" onclick="loadAdminRequests()">Refresh Requests</button>
+</div>
+<ul class="data-list" id="adminRequestList">
+<li>Loading requests...</li>
+</ul>
+<p id="adminMessage" class="form-message" role="status"></p>
+</div>
+</div>
+
 <div class="account-heading">
 <div><div class="eyebrow">CUSTOMER AREA</div><h2>Account Overview</h2><p class="muted" id="welcomeText">Welcome to BlockVest Capital.</p></div>
 <button class="btn" onclick="signOut()">Sign Out</button>
@@ -256,12 +301,13 @@ const SUPABASE_URL="https://gjwqohbtahnbqtugmxem.supabase.co";
 const SUPABASE_KEY="sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
 const blockVestSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+const ADMIN_EMAIL="blockvestcapital51@gmail.com";
+const DEMO_WALLET_LABEL="DEMO-BTC-WALLET-NOT-FOR-PAYMENT";
+
 let currentUser=null;
 let availablePlans=[];
 let authMode="login";
 let pendingDemoDeposit=null;
-
-const DEMO_WALLET_LABEL="DEMO-BTC-WALLET-NOT-FOR-PAYMENT";
 
 const money=amount=>"$"+Number(amount).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 
@@ -349,6 +395,7 @@ async function enterDashboard(user){
  document.getElementById("navAuth").onclick=()=>showDashboard();
  window.scrollTo(0,0);
  await loadDashboard();
+ await checkAdminAccess();
 }
 
 function showDashboard(){
@@ -444,6 +491,7 @@ async function loadDepositRequests(){
  list.textContent="Loading requests...";
  const {data,error}=await blockVestSupabase.from("demo_deposit_requests")
   .select("id,amount_usd,status,payment_method,wallet_label,created_at,investment_plans(name)")
+  .eq("user_id",currentUser.id)
   .order("created_at",{ascending:false});
  if(error){
   list.textContent="Unable to load deposit requests: "+error.message;
@@ -504,7 +552,7 @@ async function copyWalletLabel(){
 function cancelDemoDeposit(){
  pendingDemoDeposit=null;
  document.getElementById("depositPanel").classList.add("hidden");
- message("investmentMessage","Demo deposit request cancelled.","");
+ message("investmentMessage","Demo deposit request cancelled","");
 }
 
 async function submitDemoDeposit(){
@@ -559,11 +607,194 @@ async function selectPlan(planName){
  document.getElementById("investmentForm").scrollIntoView({behavior:"smooth"});
 }
 
+/* ADMIN DASHBOARD */
+
+async function checkAdminAccess(){
+ const adminArea=document.getElementById("adminArea");
+ adminArea.classList.add("hidden");
+
+ if(!currentUser ||
+    currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+  return;
+ }
+
+ const {data,error}=await blockVestSupabase.rpc("is_blockvest_admin");
+
+ if(error){
+  console.error("Admin permission check failed:",error.message);
+  message("adminMessage","Administrator permission check failed: "+error.message,"error");
+  return;
+ }
+
+ if(data!==true){
+  message("adminMessage","This account does not have administrator permissions.","error");
+  return;
+ }
+
+ adminArea.classList.remove("hidden");
+ await loadAdminRequests();
+}
+
+async function loadAdminRequests(){
+ if(!currentUser ||
+    currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+  return;
+ }
+
+ const list=document.getElementById("adminRequestList");
+ list.textContent="Loading customer requests...";
+
+ const {data:requests,error}=await blockVestSupabase
+  .from("demo_deposit_requests")
+  .select("id,user_id,amount_usd,status,payment_method,created_at,investment_plans(name)")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  list.textContent="Unable to load requests: "+error.message;
+  return;
+ }
+
+ const rows=requests||[];
+
+ document.getElementById("adminTotal").textContent=rows.length;
+ document.getElementById("adminPending").textContent=rows.filter(r=>r.status==="pending").length;
+ document.getElementById("adminApproved").textContent=rows.filter(r=>r.status==="approved").length;
+ document.getElementById("adminRejected").textContent=rows.filter(r=>r.status==="rejected").length;
+
+ if(rows.length===0){
+  list.textContent="No customer demonstration requests yet.";
+  return;
+ }
+
+ const userIds=[...new Set(rows.map(r=>r.user_id))];
+
+ const {data:profiles,error:profileError}=await blockVestSupabase
+  .from("profiles")
+  .select("id,full_name,email")
+  .in("id",userIds);
+
+ const profileMap=new Map(
+  (profiles||[]).map(p=>[p.id,p])
+ );
+
+ list.replaceChildren();
+
+ rows.forEach(item=>{
+  const profile=profileMap.get(item.user_id);
+  const card=document.createElement("li");
+  card.className="admin-request";
+
+  const heading=document.createElement("strong");
+  heading.textContent=item.investment_plans?.name||"Demo Plan";
+
+  const customer=document.createElement("p");
+  customer.textContent="Customer: "+(profile?.full_name||"Name unavailable");
+
+  const email=document.createElement("p");
+  email.textContent="Email: "+(profile?.email||"Unavailable");
+
+  const amount=document.createElement("p");
+  amount.textContent="Requested amount: "+money(item.amount_usd);
+
+  const method=document.createElement("p");
+  method.textContent="Method: "+item.payment_method;
+
+  const status=document.createElement("p");
+  status.className="status-"+item.status;
+  status.style.fontWeight="bold";
+  status.textContent="Status: "+item.status.toUpperCase();
+
+  const date=document.createElement("p");
+  date.className="muted";
+  date.textContent="Submitted: "+new Date(item.created_at).toLocaleString();
+
+  card.append(heading,customer,email,amount,method,status,date);
+
+  if(profileError){
+   const warning=document.createElement("p");
+   warning.className="muted";
+   warning.textContent="Customer profile details could not be loaded.";
+   card.append(warning);
+  }
+
+  if(item.status==="pending"){
+   const actions=document.createElement("div");
+   actions.className="admin-actions";
+
+   const approve=document.createElement("button");
+   approve.className="btn";
+   approve.type="button";
+   approve.textContent="Approve Demo Request";
+   approve.onclick=()=>updateDemoRequest(item.id,"approved");
+
+   const reject=document.createElement("button");
+   reject.className="btn reject-btn";
+   reject.type="button";
+   reject.textContent="Reject Demo Request";
+   reject.onclick=()=>updateDemoRequest(item.id,"rejected");
+
+   actions.append(approve,reject);
+   card.append(actions);
+  }
+
+  list.append(card);
+ });
+}
+
+async function updateDemoRequest(requestId,newStatus){
+ if(!["approved","rejected"].includes(newStatus))return;
+
+ if(!currentUser ||
+    currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+  message("adminMessage","Administrator access required.","error");
+  return;
+ }
+
+ const confirmed=confirm(
+  "Mark this demonstration request as "+newStatus.toUpperCase()+"? "+
+  "This does not verify or receive Bitcoin."
+ );
+
+ if(!confirmed)return;
+
+ message("adminMessage","Updating demonstration request...");
+
+ const {data,error}=await blockVestSupabase
+  .from("demo_deposit_requests")
+  .update({status:newStatus})
+  .eq("id",requestId)
+  .eq("status","pending")
+  .select("id,status");
+
+ if(error){
+  message("adminMessage","Update failed: "+error.message,"error");
+  return;
+ }
+
+ if(!data||data.length===0){
+  message("adminMessage","No change made. The request may already have been processed.","error");
+  await loadAdminRequests();
+  return;
+ }
+
+ message(
+  "adminMessage",
+  "Demo request marked "+newStatus+". No Bitcoin payment was verified or received.",
+  "success"
+ );
+
+ await loadAdminRequests();
+ await loadDepositRequests();
+}
+
 async function signOut(){
  const {error}=await blockVestSupabase.auth.signOut();
  if(error){alert("Unable to sign out: "+error.message);return;}
+
  currentUser=null;
  pendingDemoDeposit=null;
+
+ document.getElementById("adminArea").classList.add("hidden");
  document.getElementById("accountArea").classList.add("hidden");
  document.getElementById("navAccount").classList.add("hidden");
  document.getElementById("navAuth").textContent="Sign In / Register";
@@ -574,7 +805,10 @@ async function signOut(){
 
 async function initializeApp(){
  const {data,error}=await blockVestSupabase.auth.getSession();
- if(error){console.error("Session error:",error.message);return;}
+ if(error){
+  console.error("Session error:",error.message);
+  return;
+ }
  if(data.session)await enterDashboard(data.session.user);
 }
 
