@@ -37,13 +37,13 @@ section{padding:65px 6%}
 .section-heading h2{font-family:Georgia,serif;font-size:32px;color:var(--navy)}
 .section-heading p{color:var(--muted);margin-top:8px}
 .demo-notice{background:#fff7e5;border:1px solid #ead29b;color:#70551c;text-align:center;padding:12px 15px;font-size:13px}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1200px;margin:auto}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:auto}
 .plan,.panel,.step{background:white;border:1px solid #dce2eb;border-radius:12px;padding:24px 19px;box-shadow:0 5px 20px rgba(10,30,55,.05)}
 .plan{text-align:center;position:relative}
-.plan.featured{border:2px solid var(--gold);transform:translateY(-7px)}
+.plan.featured{border:2px solid var(--gold);transform:translateY(-5px)}
 .plan-icon{width:48px;height:48px;border-radius:50%;background:#fff2d1;color:#a87919;display:grid;place-items:center;font-size:25px;margin:0 auto 15px}
 .plan h3{color:var(--navy);font-size:20px}
-.price{font-size:23px;font-weight:bold;margin:12px 0;color:#17253b}
+.price{font-size:22px;font-weight:bold;margin:12px 0;color:#17253b}
 .plan p{color:var(--muted);font-size:13px}
 .plan button{width:100%;margin-top:20px}
 .plan-label{position:absolute;top:0;left:0;right:0;background:var(--gold);color:var(--navy);font-size:11px;padding:4px;font-weight:bold;border-radius:9px 9px 0 0}
@@ -103,6 +103,22 @@ footer p{margin:9px 0}
 .progress-fill{height:100%;background:var(--gold);border-radius:20px;transition:width .5s ease}
 .countdown{font-weight:bold;color:var(--navy);font-variant-numeric:tabular-nums}
 .simulation-label{color:#8a6416;font-size:11px;font-weight:bold;letter-spacing:1px}
+
+/* LIVE CHAT */
+.chat-panel{border:2px solid var(--gold);margin-top:25px}
+.chat-messages{height:300px;overflow-y:auto;background:#f7f9fc;border:1px solid #dce2eb;border-radius:9px;padding:12px;margin:12px 0}
+.chat-message{padding:10px 13px;border-radius:9px;margin:9px 0;max-width:85%;overflow-wrap:anywhere}
+.chat-message.customer{background:#e6edf8;margin-left:auto}
+.chat-message.admin{background:#fff0cf;margin-right:auto}
+.chat-message small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.chat-compose{display:flex;gap:8px}
+.chat-compose input{flex:1;min-width:0;padding:12px;border:1px solid #ccd4df;border-radius:7px}
+.chat-compose button{white-space:nowrap}
+.chat-thread{display:block;width:100%;text-align:left;padding:12px;border:1px solid #dce2eb;border-radius:8px;background:white;margin:7px 0;cursor:pointer;color:#152238}
+.chat-thread.active{border:2px solid var(--gold)}
+.chat-thread p{margin:5px 0}
+.chat-unread{color:#167445;font-weight:bold;font-size:12px}
+
 @media(max-width:900px){
 .plans{grid-template-columns:repeat(2,1fr)}
 .admin-stats{grid-template-columns:repeat(2,1fr)}
@@ -120,6 +136,8 @@ section{padding:50px 5%}
 .admin-stats{grid-template-columns:1fr 1fr}
 .admin-stats .balance-card{padding:15px}
 .admin-stats .balance-value{font-size:24px}
+.chat-compose{flex-direction:column}
+.chat-compose button{width:100%}
 }
 </style>
 </head>
@@ -162,44 +180,15 @@ DEMONSTRATION PLATFORM — All balances, investments, projections and performanc
 <section id="plans">
 <div class="section-heading">
 <div class="eyebrow">EXPLORE YOUR OPTIONS</div>
-<h2>Our Investment Plans</h2>
-<p>All demonstration plans include the same features.</p>
+<h2>Our Demonstration Plans</h2>
+<p>Explore all nine simulated tiers. Each has a seven-day demonstration period.</p>
 </div>
-<div class="plans">
-<div class="plan">
-<div class="plan-icon">★</div>
-<h3>Starter Plan</h3>
-<div class="price">$100 – $499</div>
-<p>Full demonstration features.</p>
-<p>Illustrative duration: 7 days</p>
-<button class="btn" onclick="selectPlan('Starter')">Explore Plan →</button>
+<div class="plans" id="homepagePlans">
+<p>Loading demonstration plans...</p>
 </div>
-<div class="plan">
-<div class="plan-icon">◆</div>
-<h3>Silver Plan</h3>
-<div class="price">$500 – $1,999</div>
-<p>Full demonstration features.</p>
-<p>Illustrative duration: 7 days</p>
-<button class="btn" onclick="selectPlan('Silver')">Explore Plan →</button>
-</div>
-<div class="plan featured">
-<div class="plan-label">FEATURED TIER</div>
-<div class="plan-icon">★</div>
-<h3>Gold Plan</h3>
-<div class="price">$2,000 – $4,999</div>
-<p>Full demonstration features.</p>
-<p>Illustrative duration: 7 days</p>
-<button class="btn" onclick="selectPlan('Gold')">Explore Plan →</button>
-</div>
-<div class="plan">
-<div class="plan-icon">♛</div>
-<h3>Platinum Plan</h3>
-<div class="price">$5,000+</div>
-<p>Full demonstration features.</p>
-<p>Illustrative duration: 7 days</p>
-<button class="btn" onclick="selectPlan('Platinum')">Explore Plan →</button>
-</div>
-</div>
+<p class="muted" style="text-align:center;margin-top:20px">
+All amounts and hypothetical projections are demonstration figures, not investment offers or promises of returns.
+</p>
 </section>
 
 <section class="features" id="about">
@@ -223,7 +212,7 @@ DEMONSTRATION PLATFORM — All balances, investments, projections and performanc
 </div>
 <div class="how-grid">
 <div class="step"><div class="step-number">01</div><h3>Create an Account</h3><p>Register for a demonstration account.</p></div>
-<div class="step"><div class="step-number">02</div><h3>Explore Plans</h3><p>Compare the four illustrative investment tiers.</p></div>
+<div class="step"><div class="step-number">02</div><h3>Explore Plans</h3><p>Compare nine illustrative demonstration tiers.</p></div>
 <div class="step"><div class="step-number">03</div><h3>Track Progress</h3><p>View simulated portfolio activity over seven days.</p></div>
 </div>
 </section>
@@ -299,6 +288,29 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 <div class="demo-warning">Withdrawal approvals are simulated administrative decisions only. No money or Bitcoin is transferred.</div>
 <ul class="data-list" id="adminWithdrawalList"><li>Loading withdrawal requests...</li></ul>
 <p id="adminWithdrawalMessage" class="form-message" role="status"></p>
+
+<!-- ADMIN SUPPORT INBOX -->
+<div style="margin-top:30px">
+<h3>Customer Live Chat Inbox</h3>
+<p class="muted">View and reply to customer support conversations.</p>
+<button class="btn" type="button" onclick="loadAdminChatThreads()">Refresh Conversations</button>
+
+<div id="adminChatThreads" style="margin-top:15px">
+Loading conversations...
+</div>
+
+<div class="panel" style="margin-top:15px">
+<h3 id="adminChatTitle">Select a customer conversation</h3>
+<div class="chat-messages" id="adminChatMessages">No conversation selected.</div>
+<form id="adminChatForm">
+<div class="chat-compose">
+<input id="adminChatInput" maxlength="2000" placeholder="Reply to customer..." required disabled>
+<button class="btn" id="adminChatSend" type="submit" disabled>Send Reply</button>
+</div>
+</form>
+<p id="adminChatStatus" class="form-message" role="status"></p>
+</div>
+</div>
 </div>
 </div>
 
@@ -339,7 +351,7 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 </div>
 <div class="field">
 <label for="investmentAmount">Demo Amount (USD)</label>
-<input id="investmentAmount" type="number" min="100" step="0.01" required placeholder="Example: 150">
+<input id="investmentAmount" type="number" min="100" step="0.01" required placeholder="Enter demo amount">
 </div>
 <button class="btn" id="investmentSubmit" type="submit" style="width:100%">Continue to Demo Deposit</button>
 <p id="investmentMessage" class="form-message" role="status"></p>
@@ -394,7 +406,7 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 <li><strong>Platform:</strong> Demonstration</li>
 </ul>
 <div id="nameSetup" class="hidden">
-<div class="demo-warning">Your account does not have a saved name yet. Enter your full name below. It will be saved to your demonstration account.</div>
+<div class="demo-warning">Your account does not have a saved name yet. Enter your full name below.</div>
 <form id="nameSetupForm">
 <div class="field">
 <label for="accountFullName">Your Full Name</label>
@@ -406,6 +418,22 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 </div>
 </div>
 </div>
+
+<!-- CUSTOMER SUPPORT CHAT -->
+<div class="panel chat-panel" id="customerChatPanel">
+<h3>Live Customer Support</h3>
+<p class="muted">Send a message to the BlockVest support administrator.</p>
+<div class="chat-messages" id="customerChatMessages">Loading conversation...</div>
+<form id="customerChatForm">
+<div class="chat-compose">
+<input id="customerChatInput" maxlength="2000" placeholder="Type your message..." required>
+<button class="btn" id="customerChatSend" type="submit">Send</button>
+</div>
+</form>
+<p id="customerChatStatus" class="form-message" role="status"></p>
+<div class="demo-warning">Demonstration support chat. Do not share passwords, payment details or private keys.</div>
+</div>
+
 </section>
 
 <footer>
@@ -439,9 +467,6 @@ const DEMO_WALLET_LABEL="DEMO-BTC-WALLET-NOT-FOR-PAYMENT";
 
 /*
 DEMONSTRATION MODEL ONLY.
-
-$2,000 principal -> $4,999 hypothetical maturity estimate.
-
 The multiplier is an invented demonstration scenario.
 It is not a real investment rate, forecast, guarantee,
 account credit or payable amount.
@@ -457,6 +482,12 @@ let customerWithdrawalCache=[];
 let projectionTimer=null;
 let dashboardLoading=false;
 
+/* CHAT STATE */
+let chatChannel=null;
+let selectedChatUserId=null;
+let selectedChatName="";
+let chatSending=false;
+
 const money=amount=>"$"+Number(amount).toLocaleString(
 "en-US",
 {minimumFractionDigits:2,maximumFractionDigits:2}
@@ -467,6 +498,10 @@ const el=document.getElementById(elementId);
 if(!el)return;
 el.textContent=text;
 el.className="form-message "+(type||"");
+}
+
+function isAdminEmail(){
+return currentUser?.email?.toLowerCase()===ADMIN_EMAIL;
 }
 
 function openAuth(){
@@ -616,6 +651,14 @@ await loadInvestments();
 await loadTransactions();
 await loadDepositRequests();
 
+if(isAdminEmail()){
+document.getElementById("customerChatPanel").classList.add("hidden");
+}else{
+document.getElementById("customerChatPanel").classList.remove("hidden");
+await loadCustomerChat();
+startChatRealtime();
+}
+
 }finally{
 dashboardLoading=false;
 }
@@ -683,13 +726,15 @@ const {data,error}=await blockVestSupabase
 .order("minimum_amount");
 
 if(error){
-select.innerHTML='<option value="">Unable to load plans</option>';
+if(select)select.innerHTML='<option value="">Unable to load plans</option>';
 message("investmentMessage","Unable to load plans: "+error.message,"error");
+document.getElementById("homepagePlans").textContent="Unable to load demonstration plans.";
 return;
 }
 
 availablePlans=data||[];
 
+if(select){
 select.innerHTML='<option value="">Choose a plan</option>'+
 availablePlans.map(plan=>{
 const option=document.createElement("option");
@@ -698,6 +743,61 @@ option.textContent=plan.name+" — "+money(plan.minimum_amount)+" to "+
 (plan.maximum_amount===null?"Unlimited":money(plan.maximum_amount));
 return option.outerHTML;
 }).join("");
+}
+
+renderHomepagePlans();
+}
+
+function renderHomepagePlans(){
+const container=document.getElementById("homepagePlans");
+if(!container)return;
+
+if(!availablePlans.length){
+container.textContent="No active demonstration plans available.";
+return;
+}
+
+const icons=["★","◆","◇","♛","","♕","✦","♜","♔"];
+container.replaceChildren();
+
+availablePlans.forEach((plan,index)=>{
+const card=document.createElement("div");
+card.className="plan"+(index===4?" featured":"");
+
+if(index===4){
+const badge=document.createElement("div");
+badge.className="plan-label";
+badge.textContent="FEATURED TIER";
+card.append(badge);
+}
+
+const icon=document.createElement("div");
+icon.className="plan-icon";
+icon.textContent=icons[index%icons.length];
+
+const heading=document.createElement("h3");
+heading.textContent=plan.name+" Plan";
+
+const price=document.createElement("div");
+price.className="price";
+price.textContent=money(plan.minimum_amount)+" – "+
+(plan.maximum_amount===null?"Unlimited":money(plan.maximum_amount));
+
+const description=document.createElement("p");
+description.textContent="Full demonstration features.";
+
+const duration=document.createElement("p");
+duration.textContent="Illustrative duration: "+plan.duration_days+" days";
+
+const button=document.createElement("button");
+button.className="btn";
+button.type="button";
+button.textContent="Explore Plan →";
+button.onclick=()=>selectPlan(plan.name);
+
+card.append(icon,heading,price,description,duration,button);
+container.append(card);
+});
 }
 
 /* PROJECTION AND COUNTDOWN */
@@ -735,7 +835,6 @@ list.textContent="Unable to load investment records: "+error.message;
 return;
 }
 
-/* CORRECTED: use the actual withdrawal table column names. */
 const {data:withdrawals,error:withdrawalError}=await blockVestSupabase
 .from("demo_withdrawal_requests")
 .select("id,investment_id,amount_usd,status,requested_at,decision_at,admin_note")
@@ -907,11 +1006,8 @@ title.textContent="Demo Withdrawal Request";
 li.append(title,document.createElement("br"));
 li.append("Hypothetical requested amount: "+money(item.amount_usd),document.createElement("br"));
 li.append("Status: "+item.status.toUpperCase(),document.createElement("br"));
-
-/* CORRECTED: requested_at replaces created_at. */
 li.append("Submitted: "+new Date(item.requested_at).toLocaleString());
 
-/* CORRECTED: decision_at replaces reviewed_at. */
 if(item.decision_at){
 li.append(document.createElement("br"));
 li.append("Decision date: "+new Date(item.decision_at).toLocaleString());
@@ -1166,7 +1262,7 @@ async function checkAdminAccess(){
 const adminArea=document.getElementById("adminArea");
 adminArea.classList.add("hidden");
 
-if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL)return;
+if(!isAdminEmail())return;
 
 const {data,error}=await blockVestSupabase.rpc("is_blockvest_admin");
 
@@ -1184,12 +1280,14 @@ return;
 adminArea.classList.remove("hidden");
 await loadAdminRequests();
 await loadAdminWithdrawals();
+await loadAdminChatThreads();
+startChatRealtime();
 }
 
 /* ADMIN DEPOSIT REQUESTS */
 
 async function loadAdminRequests(){
-if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL)return;
+if(!currentUser||!isAdminEmail())return;
 
 const list=document.getElementById("adminRequestList");
 list.textContent="Loading customer requests...";
@@ -1293,12 +1391,11 @@ list.append(card);
 /* ADMIN WITHDRAWAL REQUESTS */
 
 async function loadAdminWithdrawals(){
-if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL)return;
+if(!currentUser||!isAdminEmail())return;
 
 const list=document.getElementById("adminWithdrawalList");
 list.textContent="Loading withdrawal requests...";
 
-/* CORRECTED: query the actual table columns. */
 const {data:requests,error}=await blockVestSupabase
 .from("demo_withdrawal_requests")
 .select("id,user_id,investment_id,amount_usd,status,requested_at,decision_at,admin_note")
@@ -1359,7 +1456,6 @@ submitted.textContent="Submitted: "+new Date(item.requested_at).toLocaleString()
 
 card.append(heading,customer,email,amount,investment,status,submitted);
 
-/* CORRECTED: decision_at replaces reviewed_at. */
 if(item.decision_at){
 const reviewed=document.createElement("p");
 reviewed.className="muted";
@@ -1400,7 +1496,7 @@ list.append(card);
 async function updateDemoWithdrawalRequest(requestId,newStatus){
 if(!["approved","rejected"].includes(newStatus))return;
 
-if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+if(!currentUser||!isAdminEmail()){
 message("adminWithdrawalMessage","Administrator access required.","error");
 return;
 }
@@ -1443,7 +1539,7 @@ await loadInvestments();
 async function updateDemoRequest(requestId,newStatus){
 if(!["approved","rejected"].includes(newStatus))return;
 
-if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
+if(!currentUser||!isAdminEmail()){
 message("adminMessage","Administrator access required.","error");
 return;
 }
@@ -1482,9 +1578,289 @@ await loadDepositRequests();
 await loadInvestments();
 }
 
+/* CHAT MESSAGE DISPLAY */
+
+function renderChatMessages(containerId,messages){
+const container=document.getElementById(containerId);
+if(!container)return;
+
+container.replaceChildren();
+
+if(!messages||messages.length===0){
+container.textContent="No messages yet. Start the conversation.";
+return;
+}
+
+messages.forEach(item=>{
+const bubble=document.createElement("div");
+bubble.className="chat-message "+
+(item.sender_role==="admin"?"admin":"customer");
+
+const sender=document.createElement("strong");
+sender.textContent=item.sender_role==="admin"?"BlockVest Support":"Customer";
+
+const content=document.createElement("div");
+content.textContent=item.message;
+
+const date=document.createElement("small");
+date.textContent=new Date(item.created_at).toLocaleString();
+
+bubble.append(sender,content,date);
+container.append(bubble);
+});
+
+container.scrollTop=container.scrollHeight;
+}
+
+/* CUSTOMER CHAT */
+
+async function loadCustomerChat(){
+if(!currentUser||isAdminEmail())return;
+
+const {data,error}=await blockVestSupabase
+.from("demo_support_messages")
+.select("id,user_id,sender_role,message,created_at")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:true});
+
+if(error){
+message("customerChatStatus","Unable to load messages: "+error.message,"error");
+return;
+}
+
+renderChatMessages("customerChatMessages",data||[]);
+}
+
+async function sendCustomerChatMessage(event){
+event.preventDefault();
+if(!currentUser||isAdminEmail()||chatSending)return;
+
+const input=document.getElementById("customerChatInput");
+const textValue=input.value.trim();
+
+if(!textValue)return;
+
+chatSending=true;
+document.getElementById("customerChatSend").disabled=true;
+
+try{
+const {error}=await blockVestSupabase
+.from("demo_support_messages")
+.insert({
+user_id:currentUser.id,
+sender_role:"customer",
+message:textValue
+});
+
+if(error)throw error;
+
+input.value="";
+message("customerChatStatus","Message sent.","success");
+await loadCustomerChat();
+
+}catch(error){
+message("customerChatStatus","Unable to send message: "+error.message,"error");
+}finally{
+chatSending=false;
+document.getElementById("customerChatSend").disabled=false;
+}
+}
+
+/* ADMIN CHAT INBOX */
+
+async function loadAdminChatThreads(){
+if(!currentUser||!isAdminEmail())return;
+
+const container=document.getElementById("adminChatThreads");
+container.textContent="Loading conversations...";
+
+const {data:messages,error}=await blockVestSupabase
+.from("demo_support_messages")
+.select("id,user_id,sender_role,message,created_at")
+.order("created_at",{ascending:false})
+.limit(500);
+
+if(error){
+container.textContent="Unable to load conversations: "+error.message;
+return;
+}
+
+if(!messages||messages.length===0){
+container.textContent="No customer conversations yet.";
+return;
+}
+
+const latestByUser=new Map();
+
+messages.forEach(item=>{
+if(!latestByUser.has(item.user_id)){
+latestByUser.set(item.user_id,item);
+}
+});
+
+const userIds=[...latestByUser.keys()];
+
+const {data:profiles,error:profileError}=await blockVestSupabase
+.from("profiles")
+.select("id,full_name,email")
+.in("id",userIds);
+
+if(profileError){
+container.textContent="Unable to load customer profiles: "+profileError.message;
+return;
+}
+
+const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+container.replaceChildren();
+
+latestByUser.forEach((latest,userId)=>{
+const profile=profileMap.get(userId);
+const name=profile?.full_name||profile?.email||"Customer";
+
+const button=document.createElement("button");
+button.type="button";
+button.className="chat-thread"+
+(selectedChatUserId===userId?" active":"");
+
+const heading=document.createElement("strong");
+heading.textContent=name;
+
+const preview=document.createElement("p");
+preview.className="muted";
+preview.textContent=(latest.sender_role==="admin"?"You: ":"Customer: ")+latest.message;
+
+const date=document.createElement("small");
+date.textContent=new Date(latest.created_at).toLocaleString();
+
+button.append(heading,preview,date);
+button.onclick=()=>selectAdminChat(userId,name);
+
+container.append(button);
+});
+}
+
+async function selectAdminChat(userId,name){
+selectedChatUserId=userId;
+selectedChatName=name;
+
+document.getElementById("adminChatTitle").textContent="Conversation with "+name;
+document.getElementById("adminChatInput").disabled=false;
+document.getElementById("adminChatSend").disabled=false;
+
+await loadAdminChatMessages();
+await loadAdminChatThreads();
+}
+
+async function loadAdminChatMessages(){
+if(!selectedChatUserId||!isAdminEmail())return;
+
+const {data,error}=await blockVestSupabase
+.from("demo_support_messages")
+.select("id,user_id,sender_role,message,created_at")
+.eq("user_id",selectedChatUserId)
+.order("created_at",{ascending:true});
+
+if(error){
+message("adminChatStatus","Unable to load messages: "+error.message,"error");
+return;
+}
+
+renderChatMessages("adminChatMessages",data||[]);
+}
+
+async function sendAdminChatMessage(event){
+event.preventDefault();
+
+if(!selectedChatUserId||!currentUser||!isAdminEmail()||chatSending)return;
+
+const input=document.getElementById("adminChatInput");
+const textValue=input.value.trim();
+
+if(!textValue)return;
+
+chatSending=true;
+document.getElementById("adminChatSend").disabled=true;
+
+try{
+const {error}=await blockVestSupabase
+.from("demo_support_messages")
+.insert({
+user_id:selectedChatUserId,
+sender_role:"admin",
+message:textValue
+});
+
+if(error)throw error;
+
+input.value="";
+message("adminChatStatus","Reply sent.","success");
+
+await loadAdminChatMessages();
+await loadAdminChatThreads();
+
+}catch(error){
+message("adminChatStatus","Unable to send reply: "+error.message,"error");
+}finally{
+chatSending=false;
+document.getElementById("adminChatSend").disabled=false;
+}
+}
+
+/* SUPABASE REALTIME */
+
+function startChatRealtime(){
+if(!currentUser)return;
+
+if(chatChannel){
+blockVestSupabase.removeChannel(chatChannel);
+chatChannel=null;
+}
+
+const admin=isAdminEmail();
+const channel=blockVestSupabase.channel(
+"blockvest-chat-"+currentUser.id+"-"+Date.now()
+);
+
+const config={
+event:"INSERT",
+schema:"public",
+table:"demo_support_messages"
+};
+
+if(!admin){
+config.filter="user_id=eq."+currentUser.id;
+}
+
+chatChannel=channel
+.on("postgres_changes",config,()=>{
+if(isAdminEmail()){
+loadAdminChatThreads();
+if(selectedChatUserId)loadAdminChatMessages();
+}else{
+loadCustomerChat();
+}
+})
+.subscribe((status)=>{
+if(status==="CHANNEL_ERROR"){
+console.error("Chat Realtime subscription error.");
+}
+});
+}
+
+document.getElementById("customerChatForm")
+.addEventListener("submit",sendCustomerChatMessage);
+
+document.getElementById("adminChatForm")
+.addEventListener("submit",sendAdminChatMessage);
+
 /* SIGN OUT */
 
 async function signOut(){
+if(chatChannel){
+await blockVestSupabase.removeChannel(chatChannel);
+chatChannel=null;
+}
+
 const {error}=await blockVestSupabase.auth.signOut();
 
 if(error){
@@ -1496,6 +1872,8 @@ currentUser=null;
 pendingDemoDeposit=null;
 customerInvestmentCache=[];
 customerWithdrawalCache=[];
+selectedChatUserId=null;
+selectedChatName="";
 
 if(projectionTimer){
 clearInterval(projectionTimer);
@@ -1503,6 +1881,7 @@ projectionTimer=null;
 }
 
 document.getElementById("adminArea").classList.add("hidden");
+document.getElementById("customerChatPanel").classList.remove("hidden");
 document.getElementById("accountArea").classList.add("hidden");
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("navAccount").classList.add("hidden");
@@ -1517,6 +1896,8 @@ window.scrollTo(0,0);
 /* INITIALIZE */
 
 async function initializeApp(){
+await loadPlans();
+
 const {data,error}=await blockVestSupabase.auth.getSession();
 
 if(error){
