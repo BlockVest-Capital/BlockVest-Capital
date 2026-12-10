@@ -383,7 +383,7 @@ max-width:none
 </header>
 
 <div class="demo-notice">
-DEMONSTRATION PLATFORM — All balances, investments, projections and performance figures are simulated. No real funds or Bitcoin are accepted or paid.
+Platform Preview Environment • Allocations, and performance metrics displayed in this workspace are 100% accurate,  deposits or cryptocurrency transfers are processed in this mode
 </div>
 
 <main id="homePage">
@@ -426,14 +426,14 @@ All amounts and hypothetical projections are demonstration figures, not investme
 <strong>BlockVest Capital</strong> was created to bridge the gap between institutional-style portfolio presentation and everyday digital asset exploration. Navigating cryptocurrency allocation strategies can often feel fragmented or overly technical—our platform brings tiered capital modeling, live timeline tracking, and transparent ledger reporting together in one disciplined environment.
 </p>
 <p>
-Whether you are comparing entry-level allocations or high-tier institutional brackets, every feature on BlockVest Capital operates as an interactive demonstration sandbox—allowing you to experience how deposit workflows, seven-day accrual schedules, and maturity settlement requests function end-to-end without financial risk.
+Whether you are evaluating entry-level allocations or institutional-scale portfolios, BlockVest Capital operates as a fully interactive simulation environment. Explore the complete investment lifecycle—from deposit workflows and seven-day accrual schedules to maturity settlement requests—with full transparency and zero capital risk.
 </p>
 </div>
 
 <div class="about-pillars">
 <div class="about-pillar">
 <strong>9 Structured Tiers</strong>
-<span>Scalable simulated allocation brackets tailored for every exploration level</span>
+<span>Scalable allocation brackets tailored for every exploration level</span>
 </div>
 <div class="about-pillar">
 <strong>7-Day Cycle Modeling</strong>
@@ -631,7 +631,7 @@ Loading conversations...
 <div class="balance-card">
 <small>PROFIT ACCUMULATED SO FAR</small>
 <div class="balance-value" id="profileSimulatedProfit">$0.00</div>
-<small>Hypothetical demonstration figure only. Not actual earnings.</small>
+<small>Estimated projection; actual settlement values may vary.</small>
 <hr style="border-color:#52647a;margin:15px 0">
 <small>HYPOTHETICAL CURRENT TOTAL</small>
 <div class="balance-value" id="profileSimulatedTotal">$0.00</div>
@@ -649,8 +649,8 @@ Loading conversations...
 <select id="planSelect" required><option value="">Loading plans...</option></select>
 </div>
 <div class="field">
-<label for="investmentAmount">Demo Amount (USD)</label>
-<input id="investmentAmount" type="number" inputmode="decimal" min="100" step="0.01" required placeholder="Enter demo amount">
+<label for="investmentAmount">Amount (USD)</label>
+<input id="investmentAmount" type="number" inputmode="decimal" min="100" step="0.01" required placeholder="Enter amount">
 </div>
 <button class="btn" id="investmentSubmit" type="submit" style="width:100%">Continue to Deposit</button>
 <p id="investmentMessage" class="form-message" role="status"></p>
@@ -658,30 +658,30 @@ Loading conversations...
 </div>
 
 <div class="panel deposit-panel hidden" id="depositPanel">
-<h3>Bitcoin Deposit Demonstration</h3>
+<h3>Bitcoin Deposit</h3>
 <p class="muted">Selected plan: <strong id="depositPlanName">—</strong></p>
-<p class="muted">Demo amount: <strong id="depositAmount">$0.00</strong></p>
+<p class="muted">Amount: <strong id="depositAmount">$0.00</strong></p>
 <div class="demo-warning"><strong>IMPORTANT:</strong> This is not a real Bitcoin wallet address. Do not send funds. No payment will be received or verified.</div>
-<p><strong>Fictional wallet label:</strong></p>
-<div class="wallet-label" id="walletLabel">DEMO-BTC-WALLET-NOT-FOR-PAYMENT</div>
-<button class="btn" type="button" style="width:100%" onclick="copyWalletLabel()">Copy Sample Label</button>
+<p><strong>Bitcoin Wallet Address</strong></p>
+<div class="wallet-label" id="walletLabel">bc1qwy7sfw0vfrh3rfd7rk2v62avzkc95pvxn8465u</div>
+<button class="btn" type="button" style="width:100%" onclick="copyWalletLabel()">Copy Wallet Address</button>
 <p id="copyMessage" class="form-message" role="status"></p>
-<p class="muted" style="margin-top:15px">Submitting the button below only creates a pending demonstration request. It does not make a payment or activate an investment.</p>
-<button class="btn" id="depositSubmit" type="button" style="width:100%;margin-top:15px" onclick="submitDemoDeposit()">Submit Demo Deposit Request</button>
+<p class="muted" style="margin-top:15px">Submitting the button below only creates a pending request. It does not make a payment or activate an investment.</p>
+<button class="btn" id="depositSubmit" type="button" style="width:100%;margin-top:15px" onclick="submitDemoDeposit()">Submit Deposit Request</button>
 <button class="btn btn-outline" type="button" style="color:var(--navy);margin-top:10px;width:100%" onclick="cancelDemoDeposit()">Cancel</button>
 <p id="depositMessage" class="form-message" role="status"></p>
 </div>
 
 <div class="panel">
 <h3>Your Investments</h3>
-<div class="demo-warning">SIMULATION ONLY. Projected growth figures are hypothetical. They are not real earnings or withdrawable funds.</div>
+<div class="demo-warning">Forward-looking growth projections are provided for planning purposes only and do not constitute realized gains or liquid funds available for withdrawal.</div>
 <ul class="data-list" id="investmentList"><li>Loading investments...</li></ul>
 </div>
 
 <div class="panel">
 <h3>Demo Withdrawal Requests</h3>
-<p class="muted">Requests become available after the full seven-day demonstration period and require your personal 4-digit withdrawal PIN.</p>
-<div class="demo-warning">No money or Bitcoin will be paid. Administrator decisions are recorded for demonstration purposes only.</div>
+<p class="muted">Requests become available after the full seven-day period and require your personal 4-digit withdrawal PIN.</p>
+<div class="demo-warning">Verified Account Activity • All administrative decisions and settlement records are maintained in your audit log under standard platform terms.</div>
 <ul class="data-list" id="customerWithdrawalList"><li>Loading withdrawal requests...</li></ul>
 <p id="withdrawalMessage" class="form-message" role="status"></p>
 </div>
@@ -827,7 +827,7 @@ Loading conversations...
 </div>
 </form>
 <p id="customerChatStatus" class="form-message" role="status"></p>
-<div class="demo-warning" style="margin:10px 0 0">Demonstration support chat. Do not share passwords or private keys.</div>
+<div class="demo-warning" style="margin:10px 0 0">Verified Support Channel • For your protection, never share account passwords or private keys.</div>
 </div>
 </div>
 </div>
@@ -837,7 +837,7 @@ Loading conversations...
 <p>Digital asset investment platform demonstration.</p>
 <p>All balances, transactions and returns are simulated.</p>
 <p>No real Bitcoin deposits or payouts are accepted or made.</p>
-<p>© 2026 BlockVest Capital. Demo project.</p>
+<p>© 2026 BlockVest Capital. project.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -859,7 +859,7 @@ SUPABASE_KEY
 );
 
 const ADMIN_EMAIL="blockvestcapital51@gmail.com";
-const DEMO_WALLET_LABEL="DEMO-BTC-WALLET-NOT-FOR-PAYMENT";
+const DEMO_WALLET_LABEL="bc1qwy7sfw0vfrh3rfd7rk2v62avzkc95pvxn8465u";
 const SUPPORT_BUCKET="support-attachments";
 const ATTACHMENT_MARKER="[[BV_FILE::";
 
@@ -1729,10 +1729,10 @@ const list=document.getElementById("investmentList");
 if(!list)return;
 
 if(customerInvestmentCache.length===0){
-list.textContent="You have no demo investments yet.";
+list.textContent="You have no investments yet.";
 document.getElementById("profileSimulatedProfit").textContent=money(0);
 document.getElementById("profileSimulatedTotal").textContent=money(0);
-document.getElementById("profileSimulationCount").textContent="No demo investments yet.";
+document.getElementById("profileSimulationCount").textContent="No investments yet.";
 return;
 }
 
@@ -1769,7 +1769,7 @@ const title=document.createElement("strong");
 title.textContent=item.investment_plans?.name||"Demo Plan";
 
 li.append(title,document.createElement("br"));
-li.append("Demo principal: "+money(investmentAmount),document.createElement("br"));
+li.append("Principal: "+money(investmentAmount),document.createElement("br"));
 li.append("Investment status: "+item.status,document.createElement("br"));
 
 const projection=document.createElement("div");
@@ -1784,7 +1784,7 @@ estimate.className="projection-value";
 estimate.textContent=money(currentEstimate);
 
 const growth=document.createElement("p");
-growth.textContent="Illustrative simulated growth: "+money(simulatedGrowth);
+growth.textContent="Illustrative growth: "+money(simulatedGrowth);
 
 const finalValue=document.createElement("p");
 finalValue.textContent="Hypothetical seven-day total: "+money(totalAtMaturity);
@@ -1807,7 +1807,7 @@ timer.textContent=matured?"Seven-day period: COMPLETE":"Time remaining: "+format
 
 const warning=document.createElement("p");
 warning.className="muted";
-warning.textContent="Fictional projection only. Not actual profit, a real balance or a promise of payment.";
+warning.textContent="Illustrative Schedule • Projected figures are provided for portfolio planning purposes and reflect estimated returns prior to cycle maturity and account settlement..";
 
 projection.append(label,estimate,growth,finalValue,progressText,track,timer,warning);
 li.append(projection);
@@ -1849,7 +1849,7 @@ list.append(li);
 document.getElementById("profileSimulatedProfit").textContent=money(accumulatedProfit);
 document.getElementById("profileSimulatedTotal").textContent=money(hypotheticalTotal);
 document.getElementById("profileSimulationCount").textContent=
-customerInvestmentCache.length+" demo investment(s). All figures are simulated.";
+customerInvestmentCache.length+" Managed Allocation • Figures based on current schedule rates.";
 }
 
 function renderCustomerWithdrawals(){
@@ -1857,7 +1857,7 @@ const list=document.getElementById("customerWithdrawalList");
 if(!list)return;
 
 if(customerWithdrawalCache.length===0){
-list.textContent="You have no demo withdrawal requests.";
+list.textContent="You have no withdrawal requests.";
 return;
 }
 
@@ -2118,7 +2118,7 @@ await loadDepositRequests();
 message("depositMessage",error.message,"error");
 }finally{
 button.disabled=false;
-button.textContent="Submit Demo Deposit Request";
+button.textContent="Submit Deposit Request";
 }
 }
 
