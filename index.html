@@ -449,12 +449,12 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="feature">
 <div class="symbol">◈</div>
 <h3>Live Investment Tracking</h3>
-<p>Monitor active demonstration allocations in real time with visual progress bars, elapsed cycle percentages, and live countdown timers.</p>
+<p>Monitor active allocations in real time with visual progress bars, elapsed cycle percentages, and live countdown timers.</p>
 </div>
 <div class="feature">
 <div class="symbol">⌁</div>
 <h3>Unified Portfolio Overview</h3>
-<p>View your total simulated principal, accumulated hypothetical yield, and complete deposit and withdrawal request history from a single dashboard.</p>
+<p>View your total principal, accumulated hypothetical yield, and complete deposit and withdrawal request history from a single dashboard.</p>
 </div>
 <div class="feature">
 <div class="symbol">▣</div>
@@ -468,30 +468,30 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="section-heading">
 <div class="eyebrow">STEP-BY-STEP PROCESS</div>
 <h2>How It Works</h2>
-<p>Follow three straightforward steps to explore plans, simulate an allocation, and track seven-day maturity.</p>
+<p>Follow three straightforward steps to explore plans, actual  allocation, and track seven-day maturity.</p>
 </div>
 <div class="how-grid">
 <div class="step">
 <div class="step-number">01</div>
 <h3>Create Your Free Account</h3>
 <p>Register in seconds using your name and email address to unlock your personal BlockVest Capital client dashboard and portfolio ledger.</p>
-<div class="step-detail"><strong>What happens next:</strong> Instant access to your simulated portfolio overview, transaction log, and live support desk.</div>
+<div class="step-detail"><strong>What happens next:</strong> Instant access to your portfolio overview, transaction log, and live support desk.</div>
 </div>
 <div class="step">
 <div class="step-number">02</div>
-<h3>Select a Plan &amp; Submit a Demo Request</h3>
-<p>Compare our nine demonstration tiers, enter an illustrative USD amount within your chosen bracket, and submit a simulated Bitcoin deposit request.</p>
-<div class="step-detail"><strong>What happens next:</strong> An administrator reviews and activates your demo request—no real Bitcoin or payment is ever required.</div>
+<h3>Select a Plan &amp; Submit a Request</h3>
+<p>Compare our nine tiers, enter an illustrative USD amount within your chosen bracket, and submit a Bitcoin deposit request.</p>
+<div class="step-detail"><strong>What happens next:</strong> An administrator reviews and activates your reques.</div>
 </div>
 <div class="step">
 <div class="step-number">03</div>
 <h3>Track Growth &amp; Request Maturity Withdrawal</h3>
 <p>Watch your hypothetical projection update live throughout the seven-day period. Once the timer completes, enter your personal 4-digit withdrawal PIN to submit a demo withdrawal request.</p>
-<div class="step-detail"><strong>What happens next:</strong> Your complete history of deposits, simulated returns, and withdrawal reviews remains recorded in your account.</div>
+<div class="step-detail"><strong>What happens next:</strong> Your complete history of deposits, returns, and withdrawal reviews remains recorded in your account.</div>
 </div>
 </div>
 <div class="how-summary">
-<p><strong>Ready to see it in action?</strong> Browse the nine tiers above or open your demonstration account now to test the full seven-day investment lifecycle.</p>
+<p><strong>Ready to see it in action?</strong> Browse the nine tiers above or open your account now to test the full seven-day investment lifecycle.</p>
 <a href="#homepagePlans" class="btn" onclick="navigateToSection('homepagePlans',event)">View All 9 Plans →</a>
 </div>
 </section>
@@ -561,7 +561,7 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 <p id="adminMessage" class="form-message" role="status"></p>
 
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0 15px">
-<h3 style="margin:0">Customer Demo Withdrawal Requests</h3>
+<h3 style="margin:0">Customer Withdrawal Requests</h3>
 <button class="btn" type="button" onclick="loadAdminWithdrawals()">Refresh Withdrawals</button>
 </div>
 <div class="demo-warning">Withdrawal approvals are simulated administrative decisions only. No money or Bitcoin is transferred.</div>
@@ -661,7 +661,7 @@ Loading conversations...
 <h3>Bitcoin Deposit</h3>
 <p class="muted">Selected plan: <strong id="depositPlanName">—</strong></p>
 <p class="muted">Amount: <strong id="depositAmount">$0.00</strong></p>
-<div class="demo-warning"><strong>IMPORTANT:</strong> This is not a real Bitcoin wallet address. Do not send funds. No payment will be received or verified.</div>
+<div class="demo-warning"><strong>IMPORTANT:</strong> Kindly make your payment to the below Bitcoin wallet address. Your investment plan begins as soon as payment received or verified.</div>
 <p><strong>Bitcoin Wallet Address</strong></p>
 <div class="wallet-label" id="walletLabel">bc1qwy7sfw0vfrh3rfd7rk2v62avzkc95pvxn8465u</div>
 <button class="btn" type="button" style="width:100%" onclick="copyWalletLabel()">Copy Wallet Address</button>
@@ -679,7 +679,7 @@ Loading conversations...
 </div>
 
 <div class="panel">
-<h3>Demo Withdrawal Requests</h3>
+<h3>Withdrawal Requests</h3>
 <p class="muted">Requests become available after the full seven-day period and require your personal 4-digit withdrawal PIN.</p>
 <div class="demo-warning">Verified Account Activity • All administrative decisions and settlement records are maintained in your audit log under standard platform terms.</div>
 <ul class="data-list" id="customerWithdrawalList"><li>Loading withdrawal requests...</li></ul>
@@ -687,7 +687,7 @@ Loading conversations...
 </div>
 
 <div class="panel">
-<h3>Your Demo Deposit Requests</h3>
+<h3>Your Deposit Requests</h3>
 <ul class="data-list" id="depositRequestList"><li>Loading requests...</li></ul>
 </div>
 
@@ -2297,7 +2297,7 @@ return;
 }
 
 if(!requests||requests.length===0){
-list.textContent="No customer demo withdrawal requests yet.";
+list.textContent="No customer withdrawal requests yet.";
 return;
 }
 
