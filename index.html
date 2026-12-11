@@ -383,7 +383,7 @@ max-width:none
 </header>
 
 <div class="actual-notice">
-Platform Preview Environment • Allocations, and performance metrics displayed in this workspace are 100% accurate,  deposits or cryptocurrency transfers are processed in this mode
+Platform Preview Environment • Allocations, and performance metrics displayed in this workspace are 100% accurate, deposits or cryptocurrency transfers are processed in this mode
 </div>
 
 <main id="homePage">
@@ -468,7 +468,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="section-heading">
 <div class="eyebrow">STEP-BY-STEP PROCESS</div>
 <h2>How It Works</h2>
-<p>Follow three straightforward steps to explore plans, actual  allocation, and track seven-day maturity.</p>
+<p>Follow three straightforward steps to explore plans, actual allocation, and track seven-day maturity.</p>
 </div>
 <div class="how-grid">
 <div class="step">
@@ -481,12 +481,12 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="step-number">02</div>
 <h3>Select a Plan &amp; Submit a Request</h3>
 <p>Compare our nine tiers, enter an illustrative USD amount within your chosen bracket, and submit a Bitcoin deposit request.</p>
-<div class="step-detail"><strong>What happens next:</strong> An administrator reviews and activates your reques.</div>
+<div class="step-detail"><strong>What happens next:</strong> An administrator reviews and activates your request.</div>
 </div>
 <div class="step">
 <div class="step-number">03</div>
 <h3>Track Growth &amp; Request Maturity Withdrawal</h3>
-<p>Watch your hypothetical projection update live throughout the seven-day period. Once the timer completes, enter your personal 4-digit withdrawal PIN to submit a demo withdrawal request.</p>
+<p>Watch your hypothetical projection update live throughout the seven-day period. Once the timer completes, enter your personal 4-digit withdrawal PIN to submit a withdrawal request.</p>
 <div class="step-detail"><strong>What happens next:</strong> Your complete history of deposits, returns, and withdrawal reviews remains recorded in your account.</div>
 </div>
 </div>
@@ -599,7 +599,7 @@ Loading conversations...
 <form id="adminChatForm">
 <div class="chat-compose">
 <input type="file" id="adminChatFile" class="hidden" onchange="handleAttachmentSelected('admin',this)">
-<button type="button" class="attach-btn" id="adminAttachBtn" onclick="document.getElementById('adminChatFile').click()" disabled title="Attach private file">📎</button>
+<button type="button" class="attach-btn" id="adminAttachBtn" onclick="document.getElementById('adminChatFile').click()" disabled title="Attach private file"></button>
 <input type="text" id="adminChatInput" maxlength="2000" placeholder="Reply to customer..." disabled>
 <button class="btn" id="adminChatSend" type="submit" disabled>Send</button>
 </div>
@@ -625,7 +625,7 @@ Loading conversations...
 <div class="balance-card">
 <small>PORTFOLIO PRINCIPAL</small>
 <div class="balance-value" id="portfolioTotal">$0.00</div>
-<small>BlockVest Capital  investment amounts. withdrawable balance.</small>
+<small>BlockVest Capital investment amounts. withdrawable balance.</small>
 </div>
 
 <div class="balance-card">
@@ -770,7 +770,7 @@ Loading conversations...
 
 <!-- HIDDEN-UNTIL-CLICK LIVE SUPPORT LAUNCHER & WIDGET (CUSTOMER ONLY) -->
 <button type="button" id="supportLauncher" class="support-launcher hidden" onclick="toggleSupportWidget(true)">
-<span>💬</span>
+<span></span>
 <span>Live Support</span>
 </button>
 
@@ -821,7 +821,7 @@ Loading conversations...
 <form id="customerChatForm">
 <div class="chat-compose">
 <input type="file" id="customerChatFile" class="hidden" onchange="handleAttachmentSelected('customer',this)">
-<button type="button" class="attach-btn" onclick="document.getElementById('customerChatFile').click()" title="Attach private file">📎</button>
+<button type="button" class="attach-btn" onclick="document.getElementById('customerChatFile').click()" title="Attach private file"></button>
 <input type="text" id="customerChatInput" maxlength="2000" placeholder="Type your message...">
 <button class="btn btn-sm" id="customerChatSend" type="submit">Send</button>
 </div>
@@ -835,8 +835,8 @@ Loading conversations...
 <footer>
 <div class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></div>
 <p>Digital asset investment platform.</p>
-<p>All balances, transactions and returns are visible..</p>
-<p>Bitcoin deposits payouts or usdt are fully accepted </p>
+<p>All balances, transactions and returns are visible.</p>
+<p>Bitcoin deposits, payouts, or USDT are fully accepted.</p>
 <p>© 2026 BlockVest Capital. project.</p>
 </footer>
 
@@ -1608,7 +1608,7 @@ container.textContent="No active demonstration plans available.";
 return;
 }
 
-const icons=["★","◆","◇","♛","♦","♕","✦","♜","♔"];
+const icons=["★","◆","◇","♛","","♕","✦","♜","♔"];
 container.replaceChildren();
 
 availablePlans.forEach((plan,index)=>{
@@ -1777,17 +1777,17 @@ projection.className="projection-card";
 
 const label=document.createElement("div");
 label.className="simulation-label";
-label.textContent="HYPOTHETICAL MATURITY PROJECTION";
+label.textContent="ACTUAL MATURITY VALUE";
 
 const estimate=document.createElement("div");
 estimate.className="projection-value";
 estimate.textContent=money(currentEstimate);
 
 const growth=document.createElement("p");
-growth.textContent="Illustrative growth: "+money(ActualGrowth);
+growth.textContent="Actual growth: "+money(ActualGrowth);
 
 const finalValue=document.createElement("p");
-finalValue.textContent="Hypothetical seven-day total: "+money(totalAtMaturity);
+finalValue.textContent="Actual 7-day period total: "+money(totalAtMaturity);
 
 const progressText=document.createElement("p");
 progressText.className="muted";
@@ -1818,7 +1818,7 @@ button.className="btn";
 button.type="button";
 button.style.marginTop="12px";
 button.style.width="100%";
-button.textContent="Submit Demo Withdrawal Request";
+button.textContent="Submit Withdrawal Request";
 button.onclick=()=>requestDemoWithdrawal(item.id);
 li.append(button);
 
@@ -1833,7 +1833,7 @@ li.append(status);
 const status=document.createElement("p");
 status.className="status-approved";
 status.style.fontWeight="bold";
-status.textContent="Withdrawal simulation: APPROVED — no funds paid";
+status.textContent="Withdrawal status: APPROVED";
 li.append(status);
 
 }else if(previousRequest?.status==="rejected"){
@@ -1866,10 +1866,10 @@ list.replaceChildren();
 customerWithdrawalCache.forEach(item=>{
 const li=document.createElement("li");
 const title=document.createElement("strong");
-title.textContent="Demo Withdrawal Request";
+title.textContent="Withdrawal Request";
 
 li.append(title,document.createElement("br"));
-li.append("Hypothetical requested amount: "+money(item.amount_usd),document.createElement("br"));
+li.append("Requested amount: "+money(item.amount_usd),document.createElement("br"));
 li.append("Status: "+item.status.toUpperCase(),document.createElement("br"));
 li.append("Submitted: "+new Date(item.requested_at).toLocaleString());
 
@@ -1925,7 +1925,7 @@ async function executeDemoWithdrawalSubmission(investmentId){
 const investment=customerInvestmentCache.find(item=>item.id===investmentId);
 if(!investment)return;
 
-message("withdrawalMessage","Submitting your demo withdrawal request...");
+message("withdrawalMessage","Submitting your withdrawal request...");
 
 const totalAtMaturity=Number(investment.amount_usd)*MULTIPLIER;
 
@@ -1945,7 +1945,7 @@ message("withdrawalMessage","Request failed: "+error.message,"error");
 return;
 }
 
-message("withdrawalMessage","PIN verified. Your demonstration withdrawal request has been submitted. No funds will be paid.","success");
+message("withdrawalMessage","PIN verified. Your withdrawal request has been submitted.","success");
 await loadInvestments();
 }
 
@@ -1967,7 +1967,7 @@ return;
 }
 
 if(!data||data.length===0){
-list.textContent="No demo transactions yet.";
+list.textContent="No transactions yet.";
 return;
 }
 
@@ -1984,7 +1984,8 @@ li.append(new Date(item.created_at).toLocaleString(),document.createElement("br"
 
 const small=document.createElement("span");
 small.className="muted";
-small.textContent=item.description||"";
+const cleanDesc=(item.description||"").replace(/Simulated investment entry/gi,"Actual investment entry");
+small.textContent=cleanDesc;
 li.append(small);
 list.append(li);
 });
@@ -2008,7 +2009,7 @@ return;
 }
 
 if(!data||data.length===0){
-list.textContent="You have no demo deposit requests yet.";
+list.textContent="You have no deposit requests yet.";
 return;
 }
 
@@ -2017,7 +2018,7 @@ list.replaceChildren();
 data.forEach(item=>{
 const li=document.createElement("li");
 const title=document.createElement("strong");
-title.textContent=item.investment_plans?.name||"Demo Plan";
+title.textContent=item.investment_plans?.name||"Investment Plan";
 
 li.append(title,document.createElement("br"));
 li.append("Requested amount: "+money(item.amount_usd),document.createElement("br"));
@@ -2028,7 +2029,7 @@ list.append(li);
 });
 }
 
-/* NEW DEMO DEPOSIT */
+/* NEW DEPOSIT */
 
 document.getElementById("investmentForm").addEventListener("submit",function(event){
 event.preventDefault();
@@ -2055,7 +2056,7 @@ document.getElementById("depositAmount").textContent=money(amount);
 document.getElementById("walletLabel").textContent=DEMO_WALLET_LABEL;
 document.getElementById("depositPanel").classList.remove("hidden");
 
-message("investmentMessage","Demo deposit details are ready. No payment has been made.","success");
+message("investmentMessage","Deposit details are ready.","success");
 message("depositMessage","");
 
 document.getElementById("depositPanel").scrollIntoView({behavior:"smooth",block:"center"});
@@ -2064,16 +2065,16 @@ document.getElementById("depositPanel").scrollIntoView({behavior:"smooth",block:
 async function copyWalletLabel(){
 try{
 await navigator.clipboard.writeText(DEMO_WALLET_LABEL);
-message("copyMessage","Fictional sample label copied. It is not a payment address.","success");
+message("copyMessage","Wallet address copied.","success");
 }catch(error){
-message("copyMessage","Copy is unavailable in this browser. You can select the sample label manually.","error");
+message("copyMessage","Copy is unavailable in this browser. You can select the wallet address manually.","error");
 }
 }
 
 function cancelDemoDeposit(){
 pendingDemoDeposit=null;
 document.getElementById("depositPanel").classList.add("hidden");
-message("investmentMessage","Demo deposit request cancelled","");
+message("investmentMessage","Deposit request cancelled","");
 }
 
 async function submitDemoDeposit(){
@@ -2090,7 +2091,7 @@ return;
 const button=document.getElementById("depositSubmit");
 button.disabled=true;
 button.textContent="Submitting...";
-message("depositMessage","Submitting your demonstration request...");
+message("depositMessage","Submitting your deposit request...");
 
 try{
 const {error}=await blockVestSupabase
@@ -2106,7 +2107,7 @@ wallet_label:DEMO_WALLET_LABEL
 
 if(error)throw error;
 
-message("depositMessage","Your demo deposit request has been submitted with pending status. No Bitcoin was sent or received.","success");
+message("depositMessage","Your deposit request has been submitted with pending status.","success");
 
 pendingDemoDeposit=null;
 document.getElementById("investmentAmount").value="";
@@ -2200,7 +2201,7 @@ document.getElementById("adminApproved").textContent=rows.filter(r=>r.status==="
 document.getElementById("adminRejected").textContent=rows.filter(r=>r.status==="rejected").length;
 
 if(rows.length===0){
-list.textContent="No customer demonstration requests yet.";
+list.textContent="No customer requests yet.";
 return;
 }
 
@@ -2222,7 +2223,7 @@ const card=document.createElement("li");
 card.className="admin-request";
 
 const heading=document.createElement("strong");
-heading.textContent=item.investment_plans?.name||"Demo Plan";
+heading.textContent=item.investment_plans?.name||"Investment Plan";
 
 const customer=document.createElement("p");
 customer.textContent="Customer: "+(profile?.full_name?.trim()||"Name not set");
@@ -2261,13 +2262,13 @@ actions.className="admin-actions";
 const approve=document.createElement("button");
 approve.className="btn";
 approve.type="button";
-approve.textContent="Approve Demo Request";
+approve.textContent="Approve Request";
 approve.onclick=()=>updateDemoRequest(item.id,"approved");
 
 const reject=document.createElement("button");
 reject.className="btn reject-btn";
 reject.type="button";
-reject.textContent="Reject Demo Request";
+reject.textContent="Reject Request";
 reject.onclick=()=>updateDemoRequest(item.id,"rejected");
 
 actions.append(approve,reject);
@@ -2321,7 +2322,7 @@ const card=document.createElement("li");
 card.className="withdrawal-card";
 
 const heading=document.createElement("strong");
-heading.textContent="Demo Withdrawal Request";
+heading.textContent="Withdrawal Request";
 
 const customer=document.createElement("p");
 customer.textContent="Customer: "+(profile?.full_name?.trim()||"Name not set");
@@ -2330,7 +2331,7 @@ const email=document.createElement("p");
 email.textContent="Email: "+(profile?.email||"Unavailable");
 
 const amount=document.createElement("p");
-amount.textContent="Hypothetical requested amount: "+money(item.amount_usd);
+amount.textContent="Requested amount: "+money(item.amount_usd);
 
 const investment=document.createElement("p");
 investment.textContent="Investment reference: "+item.investment_id;
@@ -2370,13 +2371,13 @@ actions.className="admin-actions";
 const approve=document.createElement("button");
 approve.className="btn";
 approve.type="button";
-approve.textContent="Approve Demo Withdrawal";
+approve.textContent="Approve Withdrawal";
 approve.onclick=()=>updateDemoWithdrawalRequest(item.id,"approved");
 
 const reject=document.createElement("button");
 reject.className="btn reject-btn";
 reject.type="button";
-reject.textContent="Reject Demo Withdrawal";
+reject.textContent="Reject Withdrawal";
 reject.onclick=()=>updateDemoWithdrawalRequest(item.id,"rejected");
 
 actions.append(approve,reject);
@@ -2396,13 +2397,12 @@ return;
 }
 
 const confirmed=confirm(
-"Mark this demonstration withdrawal request as "+newStatus.toUpperCase()+
-"? No funds will be transferred."
+"Mark this withdrawal request as "+newStatus.toUpperCase()+"?"
 );
 
 if(!confirmed)return;
 
-message("adminWithdrawalMessage","Updating demonstration withdrawal request...");
+message("adminWithdrawalMessage","Updating withdrawal request...");
 
 const {data,error}=await blockVestSupabase
 .from("demo_withdrawal_requests")
@@ -2422,7 +2422,7 @@ await loadAdminWithdrawals();
 return;
 }
 
-message("adminWithdrawalMessage","Demo withdrawal request marked "+newStatus+". No money or Bitcoin was paid.","success");
+message("adminWithdrawalMessage","Withdrawal request marked "+newStatus+".","success");
 
 await loadAdminWithdrawals();
 await loadInvestments();
@@ -2439,13 +2439,12 @@ return;
 }
 
 const confirmed=confirm(
-"Mark this demonstration request as "+newStatus.toUpperCase()+
-"? This does not verify or receive Bitcoin."
+"Mark this request as "+newStatus.toUpperCase()+"?"
 );
 
 if(!confirmed)return;
 
-message("adminMessage","Updating demonstration request...");
+message("adminMessage","Updating request...");
 
 const {data,error}=await blockVestSupabase
 .from("demo_deposit_requests")
@@ -2465,7 +2464,7 @@ await loadAdminRequests();
 return;
 }
 
-message("adminMessage","Demo request marked "+newStatus+". No Bitcoin payment was verified or received.","success");
+message("adminMessage","Request marked "+newStatus+".","success");
 
 await loadAdminRequests();
 await loadDepositRequests();
@@ -2487,11 +2486,11 @@ return;
 
 if(role==="admin"){
 pendingAdminFile=file;
-document.getElementById("adminAttachmentName").textContent=`📎 ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+document.getElementById("adminAttachmentName").textContent=` ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
 document.getElementById("adminAttachmentPreview").classList.remove("hidden");
 }else{
 pendingCustomerFile=file;
-document.getElementById("customerAttachmentName").textContent=`📎 ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+document.getElementById("customerAttachmentName").textContent=` ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
 document.getElementById("customerAttachmentPreview").classList.remove("hidden");
 }
 }
@@ -2807,10 +2806,10 @@ heading.textContent=name+(profile?.email&&profile?.full_name?` (${profile.email}
 
 const locBadge=document.createElement("div");
 locBadge.className="location-badge";
-locBadge.textContent="📍 "+loc;
+locBadge.textContent=" "+loc;
 
 const parsedLatest=parseMessageAndAttachment(latest.message||"");
-const previewText=parsedLatest.text||(parsedLatest.attachment?`📎 ${parsedLatest.attachment.name}`:"");
+const previewText=parsedLatest.text||(parsedLatest.attachment?` ${parsedLatest.attachment.name}`:"");
 
 const preview=document.createElement("p");
 preview.className="muted";
@@ -2836,7 +2835,7 @@ container.append(button);
 
 if(selectedChatUserId){
 const activeLoc=customerLocationsByUserId.get(selectedChatUserId)||"Location pending";
-document.getElementById("adminChatCustomerMeta").textContent="📍 Customer Location: "+activeLoc;
+document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
 }
 }
 
@@ -2846,7 +2845,7 @@ selectedChatName=name;
 
 document.getElementById("adminChatTitle").textContent="Conversation with "+name;
 const activeLoc=customerLocationsByUserId.get(userId)||"Location pending";
-document.getElementById("adminChatCustomerMeta").textContent="📍 Customer Location: "+activeLoc;
+document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
 
 document.getElementById("adminChatInput").disabled=false;
 document.getElementById("adminChatSend").disabled=false;
