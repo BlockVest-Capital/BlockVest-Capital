@@ -630,11 +630,11 @@ Loading conversations...
 
 <div class="balance-card">
 <small>PROFIT ACCUMULATED SO FAR</small>
-<div class="balance-value" id="profileSimulatedProfit">$0.00</div>
+<div class="balance-value" id="profileActualProfit">$0.00</div>
 <small>Estimated projection; actual settlement values may vary.</small>
 <hr style="border-color:#52647a;margin:15px 0">
 <small>HYPOTHETICAL CURRENT TOTAL</small>
-<div class="balance-value" id="profileSimulatedTotal">$0.00</div>
+<div class="balance-value" id="profileActualTotal">$0.00</div>
 <small id="profileSimulationCount">Based on Your Investments.</small>
 </div>
 
@@ -1730,8 +1730,8 @@ if(!list)return;
 
 if(customerInvestmentCache.length===0){
 list.textContent="You have no investments yet.";
-document.getElementById("profileSimulatedProfit").textContent=money(0);
-document.getElementById("profileSimulatedTotal").textContent=money(0);
+document.getElementById("profileActualProfit").textContent=money(0);
+document.getElementById("profileActualTotal").textContent=money(0);
 document.getElementById("profileSimulationCount").textContent="No investments yet.";
 return;
 }
@@ -1755,9 +1755,9 @@ const progress=duration>0?elapsed/duration:0;
 const totalAtMaturity=investmentAmount*MULTIPLIER;
 const hypotheticalProfit=totalAtMaturity-investmentAmount;
 const currentEstimate=investmentAmount+hypotheticalProfit*progress;
-const simulatedGrowth=currentEstimate-investmentAmount;
+const ActualGrowth=currentEstimate-investmentAmount;
 
-accumulatedProfit+=simulatedGrowth;
+accumulatedProfit+=ActualGrowth;
 hypotheticalTotal+=currentEstimate;
 
 const remaining=validTimes?end-now:duration;
@@ -1784,7 +1784,7 @@ estimate.className="projection-value";
 estimate.textContent=money(currentEstimate);
 
 const growth=document.createElement("p");
-growth.textContent="Illustrative growth: "+money(simulatedGrowth);
+growth.textContent="Illustrative growth: "+money(ActualGrowth);
 
 const finalValue=document.createElement("p");
 finalValue.textContent="Hypothetical seven-day total: "+money(totalAtMaturity);
@@ -1846,8 +1846,8 @@ li.append(status);
 list.append(li);
 });
 
-document.getElementById("profileSimulatedProfit").textContent=money(accumulatedProfit);
-document.getElementById("profileSimulatedTotal").textContent=money(hypotheticalTotal);
+document.getElementById("profileActualProfit").textContent=money(accumulatedProfit);
+document.getElementById("profileActualTotal").textContent=money(hypotheticalTotal);
 document.getElementById("profileSimulationCount").textContent=
 customerInvestmentCache.length+" Managed Allocation • Figures based on current schedule rates.";
 }
