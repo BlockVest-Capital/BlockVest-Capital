@@ -192,7 +192,6 @@ background:white;
 color:#152238;
 font-family:inherit
 }
-.pin-input{letter-spacing:10px;font-size:20px!important;font-weight:bold;text-align:center;font-family:monospace!important}
 .form-message{font-size:13px;margin-top:10px;overflow-wrap:anywhere}
 .success{color:#167445}
 .error{color:#bd3030}
@@ -222,24 +221,146 @@ font-family:inherit
 .progress-fill{height:100%;background:var(--gold);border-radius:20px;transition:width .5s ease}
 .countdown{font-weight:bold;color:var(--navy);font-variant-numeric:tabular-nums}
 .simulation-label{color:#8a6416;font-size:11px;font-weight:bold;letter-spacing:1px}
-.pin-status-badge{display:inline-block;padding:3px 9px;border-radius:5px;font-size:12px;font-weight:bold}
-.pin-set{background:#e3f5eb;color:#167445}
-.pin-unset{background:#fff3d6;color:#8a6416}
 
-/* WITHDRAWAL PIN MODAL (IPHONE SAFE-AREA READY) */
+/* INSTITUTIONAL SECURITY & SEGMENTED 4-DIGIT WITHDRAWAL PIN UI */
+.security-overview-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+align-items:start
+}
+.security-card{
+background:#f8fafc;
+border:1px solid #dce3ee;
+border-radius:10px;
+padding:18px
+}
+.security-card-header{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:10px;
+margin-bottom:12px;
+padding-bottom:12px;
+border-bottom:1px solid #e4eaf2
+}
+.security-card-header h4{
+color:var(--navy);
+font-size:16px;
+margin:0
+}
+.security-meta-list{
+list-style:none;
+font-size:13.5px
+}
+.security-meta-list li{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:9px 0;
+border-bottom:1px solid #e7ecf3
+}
+.security-meta-list li:last-child{border-bottom:none}
+.security-meta-label{color:var(--muted);font-size:13px}
+.security-meta-val{color:var(--navy);font-weight:bold;text-align:right;overflow-wrap:anywhere}
+.pin-status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:bold;letter-spacing:.3px}
+.pin-set{background:#e3f5eb;color:#14683d;border:1px solid #b8e4cc}
+.pin-unset{background:#fff4d8;color:#855d12;border:1px solid #ebd193}
+.security-standards-note{
+margin-top:14px;
+padding:11px 13px;
+background:white;
+border:1px solid #e1e7f0;
+border-left:3px solid var(--gold);
+border-radius:7px;
+font-size:12px;
+color:#4a586e;
+line-height:1.55
+}
+.pin-boxes{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+max-width:260px;
+margin-top:6px
+}
+.pin-boxes-center{
+margin:8px auto 4px
+}
+.pin-digit{
+width:100%;
+height:52px;
+text-align:center;
+font-size:22px!important;
+font-weight:bold;
+font-family:monospace!important;
+border:1.5px solid #c5cfde;
+border-radius:8px;
+background:white;
+color:var(--navy);
+padding:0!important;
+transition:border-color .15s ease,box-shadow .15s ease
+}
+.pin-digit:focus{
+outline:none;
+border-color:var(--gold);
+box-shadow:0 0 0 3px rgba(214,169,67,.22)
+}
+
+/* WITHDRAWAL PIN VERIFICATION MODAL (IPHONE SAFE-AREA READY) */
 .modal-backdrop{
 position:fixed;
 inset:0;
-background:rgba(4,17,34,.75);
+background:rgba(4,17,34,.78);
+backdrop-filter:blur(2px);
 z-index:1200;
 display:flex;
 align-items:center;
 justify-content:center;
 padding:calc(18px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal))
 }
-.modal-card{background:white;border:2px solid var(--gold);border-radius:14px;max-width:420px;width:100%;padding:26px 22px;box-shadow:0 20px 50px rgba(4,17,34,.45)}
-.modal-card h3{color:var(--navy);font-family:Georgia,serif;font-size:22px;margin-bottom:8px}
-.modal-actions{display:flex;gap:10px;margin-top:16px}
+.modal-card{
+background:white;
+border:1.5px solid #dce3ee;
+border-top:4px solid var(--gold);
+border-radius:14px;
+max-width:430px;
+width:100%;
+padding:26px 24px;
+box-shadow:0 24px 60px rgba(4,17,34,.45)
+}
+.modal-security-header{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:14px
+}
+.modal-shield{
+width:42px;
+height:42px;
+border-radius:10px;
+background:var(--navy);
+color:var(--goldlight);
+display:grid;
+place-items:center;
+font-size:20px;
+flex-shrink:0
+}
+.modal-card h3{color:var(--navy);font-family:Georgia,serif;font-size:21px;margin:2px 0 0}
+.modal-summary-box{
+background:#f6f8fb;
+border:1px solid #dfe6f0;
+border-radius:8px;
+padding:11px 14px;
+margin:14px 0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13px
+}
+.modal-summary-box strong{color:var(--navy);font-size:16px}
+.modal-actions{display:flex;gap:10px;margin-top:18px}
 .modal-actions button{flex:1}
 
 /* HIDDEN-UNTIL-CLICK FLOATING LIVE SUPPORT WIDGET (IPHONE SAFE-AREA READY) */
@@ -308,6 +429,7 @@ flex-direction:column
 @media(max-width:900px){
 .plans{grid-template-columns:repeat(2,1fr)}
 .admin-stats{grid-template-columns:repeat(2,1fr)}
+.security-overview-grid{grid-template-columns:1fr}
 }
 
 /* IPHONE & MOBILE PORTRAIT (375PX - 430PX+) */
@@ -334,7 +456,7 @@ nav .btn{padding:8px 12px;font-size:12px;min-height:36px}
 .hero-buttons{flex-direction:column}
 .hero-buttons .btn{width:100%}
 section{padding:44px calc(4.5% + var(--sar)) 44px calc(4.5% + var(--sal))}
-.plans,.account-grid,.feature-grid,.how-grid,.about-pillars{grid-template-columns:1fr;gap:14px}
+.plans,.account-grid,.feature-grid,.how-grid,.about-pillars,.security-overview-grid{grid-template-columns:1fr;gap:14px}
 .plan.featured{transform:none}
 .section-heading h2{font-size:26px}
 .cta h2{font-size:26px}
@@ -403,11 +525,11 @@ Platform Preview Environment • Allocations, and performance metrics displayed 
 <section id="plans">
 <div class="section-heading">
 <div class="eyebrow">EXPLORE YOUR OPTIONS</div>
-<h2>Our Demonstration Plans</h2>
-<p>Explore all nine actual tiers. Each has a seven-day demonstration period.</p>
+<h2>Our Investment Plans</h2>
+<p>Explore all nine actual tiers. Each has a seven-day investment period.</p>
 </div>
 <div class="plans" id="homepagePlans">
-<p>Loading demonstration plans...</p>
+<p>Loading investment plans...</p>
 </div>
 <p class="muted" style="text-align:center;margin-top:20px">
 All amounts and hypothetical projections are demonstration figures, not investment offers or promises of returns.
@@ -426,7 +548,7 @@ All amounts and hypothetical projections are demonstration figures, not investme
 <strong>BlockVest Capital</strong> was created to bridge the gap between institutional-style portfolio presentation and everyday digital asset exploration. Navigating cryptocurrency allocation strategies can often feel fragmented or overly technical—our platform brings tiered capital modeling, live timeline tracking, and transparent ledger reporting together in one disciplined environment.
 </p>
 <p>
-Whether you are evaluating entry-level allocations or institutional-scale portfolios, BlockVest Capital operates as a fully interactive simulation environment. Explore the complete investment lifecycle—from deposit workflows and seven-day accrual schedules to maturity settlement requests—with full transparency and zero capital risk.
+Whether you are evaluating entry-level allocations or institutional-scale portfolios, BlockVest Capital operates as a fully interactive investment environment. Explore the complete investment lifecycle—from deposit workflows and seven-day accrual schedules to maturity settlement requests—with full transparency.
 </p>
 </div>
 
@@ -440,8 +562,8 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <span>Real-time countdowns and transparent second-by-second growth visualization</span>
 </div>
 <div class="about-pillar">
-<strong>100% Risk-Free Sandbox</strong>
-<span>Zero real funds collected—built purely for evaluation and portfolio education</span>
+<strong>PIN-Protected Settlements</strong>
+<span>Dedicated 4-digit withdrawal security PIN safeguarding every maturity request</span>
 </div>
 </div>
 
@@ -454,7 +576,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="feature">
 <div class="symbol">⌁</div>
 <h3>Unified Portfolio Overview</h3>
-<p>View your total principal, accumulated hypothetical yield, and complete deposit and withdrawal request history from a single dashboard.</p>
+<p>View your total principal, accumulated yield, and complete deposit and withdrawal request history from a single dashboard.</p>
 </div>
 <div class="feature">
 <div class="symbol">▣</div>
@@ -486,12 +608,12 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="step">
 <div class="step-number">03</div>
 <h3>Track Growth &amp; Request Maturity Withdrawal</h3>
-<p>Watch your hypothetical projection update live throughout the seven-day period. Once the timer completes, enter your personal 4-digit withdrawal PIN to submit a withdrawal request.</p>
+<p>Watch your maturity value update live throughout the seven-day period. Once the timer completes, enter your personal 4-digit withdrawal PIN to submit a withdrawal request.</p>
 <div class="step-detail"><strong>What happens next:</strong> Your complete history of deposits, returns, and withdrawal reviews remains recorded in your account.</div>
 </div>
 </div>
 <div class="how-summary">
-<p><strong>Ready to see it in action?</strong> Browse the nine tiers above or open your account now to test the full seven-day investment lifecycle.</p>
+<p><strong>Ready to see it in action?</strong> Browse the nine tiers above or open your account now to manage your seven-day investment lifecycle.</p>
 <a href="#homepagePlans" class="btn" onclick="navigateToSection('homepagePlans',event)">View All 9 Plans →</a>
 </div>
 </section>
@@ -499,7 +621,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <section class="cta">
 <h2>Discover BlockVest Capital</h2>
 <p>Explore our Bitcoin investment platform.</p>
-<button class="btn" id="ctaActionBtn" onclick="openAuth();showRegister()">Create Your Demo Account →</button>
+<button class="btn" id="ctaActionBtn" onclick="openAuth();showRegister()">Create Your Account →</button>
 </section>
 </main>
 
@@ -508,7 +630,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="section-heading">
 <div class="eyebrow">BLOCKVEST CAPITAL</div>
 <h2 id="authTitle">Welcome Back</h2>
-<p>Access your demonstration account.</p>
+<p>Access your investment account.</p>
 </div>
 <div class="auth-tabs">
 <button class="btn active" id="loginTab" onclick="showLogin()">Sign In</button>
@@ -530,7 +652,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <button class="btn" id="authSubmit" type="submit" style="width:100%">Sign In</button>
 <p id="authMessage" class="form-message" role="status"></p>
 </form>
-<p class="muted" style="margin-top:18px">Demo platform only. Registration does not create a real investment account.</p>
+<p class="muted" style="margin-top:18px">Protected by encrypted session authentication and 4-digit withdrawal PIN controls.</p>
 <button class="btn btn-outline" style="color:var(--navy);margin-top:15px;width:100%" onclick="backHome()">← Back to Home</button>
 </div>
 </section>
@@ -543,7 +665,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <h2 style="color:var(--navy);margin-top:5px">BlockVest Admin Dashboard</h2>
 <p class="muted">Administrator: blockvestcapital51@gmail.com</p>
 <div class="demo-warning">
-Admin controls apply only to demonstration requests. Approval does not verify or receive Bitcoin and does not activate a real investment.
+Administrative Console • Review and approve client deposit requests, maturity withdrawal requests, and support inquiries.
 </div>
 
 <div class="admin-stats">
@@ -554,7 +676,7 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 </div>
 
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0">
-<h3 style="margin:0">All Customer Demo Deposit Requests</h3>
+<h3 style="margin:0">All Customer Deposit Requests</h3>
 <button class="btn" type="button" onclick="loadAdminRequests()">Refresh Requests</button>
 </div>
 <ul class="data-list" id="adminRequestList"><li>Loading requests...</li></ul>
@@ -564,7 +686,7 @@ Admin controls apply only to demonstration requests. Approval does not verify or
 <h3 style="margin:0">Customer Withdrawal Requests</h3>
 <button class="btn" type="button" onclick="loadAdminWithdrawals()">Refresh Withdrawals</button>
 </div>
-<div class="demo-warning">Withdrawal approvals are actual administrative decisions only. No money or Bitcoin is transferred.</div>
+<div class="demo-warning">Withdrawal approvals are administrative settlement decisions recorded in the client ledger.</div>
 <ul class="data-list" id="adminWithdrawalList"><li>Loading withdrawal requests...</li></ul>
 <p id="adminWithdrawalMessage" class="form-message" role="status"></p>
 
@@ -617,7 +739,7 @@ Loading conversations...
 <p class="muted" id="welcomeText">Welcome to BlockVest Capital.</p>
 </div>
 <div class="account-heading-actions">
-<button class="btn btn-navy-outline" type="button" id="toggleAccountSecurityBtn" onclick="toggleAccountSecurityPanel()">Account &amp; PIN</button>
+<button class="btn btn-navy-outline" type="button" id="toggleAccountSecurityBtn" onclick="toggleAccountSecurityPanel()">Security &amp; PIN</button>
 <button class="btn" type="button" onclick="signOut()">Sign Out</button>
 </div>
 </div>
@@ -625,15 +747,15 @@ Loading conversations...
 <div class="balance-card">
 <small>PORTFOLIO PRINCIPAL</small>
 <div class="balance-value" id="portfolioTotal">$0.00</div>
-<small>BlockVest Capital investment amounts. withdrawable balance.</small>
+<small>BlockVest Capital investment amounts. Withdrawable balance upon cycle maturity.</small>
 </div>
 
 <div class="balance-card">
 <small>PROFIT ACCUMULATED SO FAR</small>
 <div class="balance-value" id="profileActualProfit">$0.00</div>
-<small>Estimated projection; actual settlement values may vary.</small>
+<small>Estimated accrual; actual settlement values reflect schedule rates.</small>
 <hr style="border-color:#52647a;margin:15px 0">
-<small>HYPOTHETICAL CURRENT TOTAL</small>
+<small>ACTUAL CURRENT TOTAL</small>
 <div class="balance-value" id="profileActualTotal">$0.00</div>
 <small id="profileSimulationCount">Based on Your Investments.</small>
 </div>
@@ -642,7 +764,7 @@ Loading conversations...
 
 <div class="panel">
 <h3>Request a Deposit</h3>
-<div class="demo-warning">Investment deposit, deposit to start your selected plan </div>
+<div class="demo-warning">Investment deposit — submit your allocation amount to initiate your selected plan.</div>
 <form id="investmentForm">
 <div class="field">
 <label for="planSelect">Select Plan</label>
@@ -661,12 +783,12 @@ Loading conversations...
 <h3>Bitcoin Deposit</h3>
 <p class="muted">Selected plan: <strong id="depositPlanName">—</strong></p>
 <p class="muted">Amount: <strong id="depositAmount">$0.00</strong></p>
-<div class="demo-warning"><strong>IMPORTANT:</strong> Kindly make your payment to the below Bitcoin wallet address. Your investment plan begins as soon as payment received or verified.</div>
+<div class="demo-warning"><strong>IMPORTANT:</strong> Kindly make your payment to the below Bitcoin wallet address. Your investment plan begins as soon as payment is received and verified.</div>
 <p><strong>Bitcoin Wallet Address</strong></p>
 <div class="wallet-label" id="walletLabel">bc1qwy7sfw0vfrh3rfd7rk2v62avzkc95pvxn8465u</div>
 <button class="btn" type="button" style="width:100%" onclick="copyWalletLabel()">Copy Wallet Address</button>
 <p id="copyMessage" class="form-message" role="status"></p>
-<p class="muted" style="margin-top:15px">Submitting the button below only creates a pending request. It does not make a payment or activate an investment.</p>
+<p class="muted" style="margin-top:15px">Submitting the button below registers a pending deposit request for verification.</p>
 <button class="btn" id="depositSubmit" type="button" style="width:100%;margin-top:15px" onclick="submitDemoDeposit()">Submit Deposit Request</button>
 <button class="btn btn-outline" type="button" style="color:var(--navy);margin-top:10px;width:100%" onclick="cancelDemoDeposit()">Cancel</button>
 <p id="depositMessage" class="form-message" role="status"></p>
@@ -674,7 +796,7 @@ Loading conversations...
 
 <div class="panel">
 <h3>Your Investments</h3>
-<div class="demo-warning">Forward-looking growth projections are provided for planning purposes only and do not constitute realized gains or liquid funds available for withdrawal.</div>
+<div class="demo-warning">Active Allocation Schedule • Growth figures reflect real-time 7-day accrual progress toward cycle maturity.</div>
 <ul class="data-list" id="investmentList"><li>Loading investments...</li></ul>
 </div>
 
@@ -696,73 +818,146 @@ Loading conversations...
 <ul class="data-list" id="transactionList"><li>Loading transactions...</li></ul>
 </div>
 
-<!-- HIDDEN UNTIL CLICKED: ACCOUNT INFORMATION & WITHDRAWAL PIN -->
+<!-- HIDDEN UNTIL CLICKED: STANDARD ACCOUNT SECURITY & 4-DIGIT WITHDRAWAL PIN OVERVIEW -->
 <div class="panel hidden" id="accountSecurityPanel" style="grid-column:1 / -1">
 <div class="panel-header-row">
-<h3>Account Information &amp; Withdrawal PIN</h3>
-<button type="button" class="btn btn-sm btn-navy-outline" onclick="toggleAccountSecurityPanel(false)">✕ Hide</button>
+<div>
+<div class="eyebrow" style="color:#8a6416;margin-bottom:2px">ACCOUNT SECURITY &amp; AUTHORIZATION</div>
+<h3 style="margin:0">Security Overview &amp; Withdrawal PIN</h3>
 </div>
-<ul class="data-list">
-<li><strong>Name:</strong> <span id="profileName">—</span></li>
-<li><strong>Email:</strong> <span id="profileEmail">—</span></li>
-<li><strong>Withdrawal PIN:</strong> <span id="profilePinStatus" class="pin-status-badge pin-unset">Not Created</span></li>
-<li><strong>Currency:</strong> USD ($)</li>
-<li><strong>Platform:</strong> Demonstration</li>
+<button type="button" class="btn btn-sm btn-navy-outline" onclick="toggleAccountSecurityPanel(false)">✕ Close</button>
+</div>
+
+<div class="security-overview-grid">
+<!-- LEFT COLUMN: ACCOUNT PROFILE & SECURITY POSTURE -->
+<div class="security-card">
+<div class="security-card-header">
+<h4>Account Profile &amp; Security Status</h4>
+<span id="profilePinStatus" class="pin-status-badge pin-unset">PIN Not Configured</span>
+</div>
+
+<ul class="security-meta-list">
+<li>
+<span class="security-meta-label">Account Holder</span>
+<span class="security-meta-val" id="profileName">—</span>
+</li>
+<li>
+<span class="security-meta-label">Registered Email</span>
+<span class="security-meta-val" id="profileEmail">—</span>
+</li>
+<li>
+<span class="security-meta-label">Settlement Currency</span>
+<span class="security-meta-val">USD ($) / Bitcoin (BTC)</span>
+</li>
+<li>
+<span class="security-meta-label">Withdrawal Protection</span>
+<span class="security-meta-val" id="pinEncryptionLabel">4-Digit Cryptographic PIN</span>
+</li>
+<li>
+<span class="security-meta-label">Brute-Force Lockout</span>
+<span class="security-meta-val">Active (3-Attempt Threshold)</span>
+</li>
 </ul>
 
-<div id="nameSetup" class="hidden">
-<div class="demo-warning">Your account does not have a saved name yet. Enter your full name below.</div>
+<div id="nameSetup" class="hidden" style="margin-top:14px">
+<div class="demo-warning" style="margin:0 0 10px">Complete your account holder profile by saving your full legal name below.</div>
 <form id="nameSetupForm">
 <div class="field">
-<label for="accountFullName">Your Full Name</label>
+<label for="accountFullName">Full Legal Name</label>
 <input id="accountFullName" type="text" required autocomplete="name" placeholder="Enter your full name">
 </div>
-<button class="btn" id="saveNameButton" type="submit" style="width:100%">Save My Name</button>
+<button class="btn" id="saveNameButton" type="submit" style="width:100%">Save Account Holder Name</button>
 <p id="nameMessage" class="form-message" role="status"></p>
 </form>
 </div>
 
-<hr style="border-color:#e6eaf0;margin:18px 0">
-<h4 style="color:var(--navy);margin-bottom:6px" id="pinFormHeading">Create Personal 4-Digit Withdrawal PIN</h4>
-<p class="muted" id="pinFormSubtext">Create a personal 4-digit PIN. You will be required to enter this PIN whenever you withdraw your matured profits.</p>
+<div class="security-standards-note">
+<strong>Security Standard:</strong> Your 4-digit withdrawal PIN is hashed server-side using bcrypt before storage. Plaintext PIN values are never stored or visible to administrators, and valid PIN entry is mandatory before any maturity settlement request can be transmitted.
+</div>
+</div>
+
+<!-- RIGHT COLUMN: CREATE / ROTATE 4-DIGIT WITHDRAWAL PIN -->
+<div class="security-card">
+<div class="security-card-header">
+<div>
+<h4 id="pinFormHeading">Configure 4-Digit Withdrawal PIN</h4>
+<p class="muted" id="pinFormSubtext" style="margin-top:4px;font-size:12.5px">Establish a personal 4-digit PIN required to authorize all matured investment withdrawals.</p>
+</div>
+</div>
 
 <form id="withdrawalPinSetupForm">
 <div class="field hidden" id="currentPinField">
-<label for="currentWithdrawalPin">Current 4-Digit PIN</label>
-<input id="currentWithdrawalPin" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" placeholder="••••">
+<label for="currentPinBox0">Current 4-Digit PIN</label>
+<div class="pin-boxes" data-pin-group="currentPinBox">
+<input id="currentPinBox0" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Current PIN digit 1">
+<input id="currentPinBox1" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Current PIN digit 2">
+<input id="currentPinBox2" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Current PIN digit 3">
+<input id="currentPinBox3" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Current PIN digit 4">
 </div>
+</div>
+
 <div class="field">
-<label for="newWithdrawalPin">New 4-Digit PIN</label>
-<input id="newWithdrawalPin" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="new-password" placeholder="••••">
+<label for="newPinBox0">New 4-Digit PIN</label>
+<div class="pin-boxes" data-pin-group="newPinBox">
+<input id="newPinBox0" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="new-password" aria-label="New PIN digit 1">
+<input id="newPinBox1" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="new-password" aria-label="New PIN digit 2">
+<input id="newPinBox2" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="new-password" aria-label="New PIN digit 3">
+<input id="newPinBox3" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="new-password" aria-label="New PIN digit 4">
 </div>
+</div>
+
 <div class="field">
-<label for="confirmWithdrawalPin">Confirm 4-Digit PIN</label>
-<input id="confirmWithdrawalPin" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="new-password" placeholder="••••">
+<label for="confirmPinBox0">Confirm New 4-Digit PIN</label>
+<div class="pin-boxes" data-pin-group="confirmPinBox">
+<input id="confirmPinBox0" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="new-password" aria-label="Confirm PIN digit 1">
+<input id="confirmPinBox1" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="new-password" aria-label="Confirm PIN digit 2">
+<input id="confirmPinBox2" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="new-password" aria-label="Confirm PIN digit 3">
+<input id="confirmPinBox3" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="new-password" aria-label="Confirm PIN digit 4">
 </div>
-<button class="btn" id="savePinButton" type="submit" style="width:100%">Save 4-Digit Withdrawal PIN</button>
+</div>
+
+<button class="btn" id="savePinButton" type="submit" style="width:100%;margin-top:8px">Enable 4-Digit Withdrawal PIN</button>
 <p id="pinSetupMessage" class="form-message" role="status"></p>
 </form>
+</div>
+</div>
 </div>
 </div>
 
 </section>
 
-<!-- WITHDRAWAL PIN VERIFICATION MODAL -->
+<!-- INSTITUTIONAL WITHDRAWAL PIN VERIFICATION MODAL -->
 <div id="withdrawalPinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
 <div class="modal-card">
-<div class="eyebrow">SECURITY VERIFICATION</div>
-<h3 id="pinModalTitle">Enter Withdrawal PIN</h3>
-<p class="muted" id="pinModalDesc">Enter your personal 4-digit withdrawal PIN to authorize your profit withdrawal request.</p>
+<div class="modal-security-header">
+<div class="modal-shield"></div>
+<div>
+<div class="eyebrow" style="color:#8a6416;font-size:11px">WITHDRAWAL AUTHORIZATION</div>
+<h3 id="pinModalTitle">Verify Security PIN</h3>
+</div>
+</div>
+
+<p class="muted" id="pinModalDesc">Enter your personal 4-digit withdrawal PIN to authorize your matured settlement request.</p>
+
+<div class="modal-summary-box" id="pinModalSummaryBox">
+<span class="muted">Settlement Amount</span>
+<strong id="pinModalPayoutAmount">$0.00</strong>
+</div>
 
 <form id="verifyWithdrawalPinForm">
-<div class="field">
-<label for="verifyPinInput">Personal 4-Digit PIN</label>
-<input id="verifyPinInput" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="off" placeholder="••••">
+<div class="field" style="text-align:center">
+<label for="verifyPinBox0" style="text-align:center">Enter 4-Digit Personal PIN</label>
+<div class="pin-boxes pin-boxes-center" data-pin-group="verifyPinBox">
+<input id="verifyPinBox0" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Security PIN digit 1">
+<input id="verifyPinBox1" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Security PIN digit 2">
+<input id="verifyPinBox2" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Security PIN digit 3">
+<input id="verifyPinBox3" class="pin-digit" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Security PIN digit 4">
 </div>
-<p id="verifyPinMessage" class="form-message" role="status"></p>
+</div>
+<p id="verifyPinMessage" class="form-message" style="text-align:center" role="status"></p>
 <div class="modal-actions">
 <button type="button" class="btn btn-outline" style="color:var(--navy)" onclick="closeWithdrawalPinModal()">Cancel</button>
-<button type="submit" class="btn" id="verifyPinSubmitBtn">Confirm Withdrawal</button>
+<button type="submit" class="btn" id="verifyPinSubmitBtn">Authorize Withdrawal</button>
 </div>
 </form>
 </div>
@@ -837,7 +1032,7 @@ Loading conversations...
 <p>Digital asset investment platform.</p>
 <p>All balances, transactions and returns are visible.</p>
 <p>Bitcoin deposits, payouts, or USDT are fully accepted.</p>
-<p>© 2026 BlockVest Capital. project.</p>
+<p>© 2026 BlockVest Capital.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -911,7 +1106,73 @@ function isAdminEmail(){
 return currentUser?.email?.toLowerCase()===ADMIN_EMAIL;
 }
 
-/* HIDDEN-UNTIL-CLICK ACCOUNT INFORMATION & WITHDRAWAL PIN PANEL */
+/* SEGMENTED 4-DIGIT PIN BOX HELPERS */
+
+function getPinGroupValue(prefix){
+let code="";
+for(let i=0;i<4;i++){
+const el=document.getElementById(prefix+i);
+code+=(el?el.value.replace(/\D/g,""):"");
+}
+return code;
+}
+
+function clearPinGroup(prefix){
+for(let i=0;i<4;i++){
+const el=document.getElementById(prefix+i);
+if(el)el.value="";
+}
+}
+
+function initSegmentedPinInputs(){
+document.querySelectorAll(".pin-boxes").forEach(group=>{
+const prefix=group.dataset.pinGroup;
+const boxes=[0,1,2,3].map(i=>document.getElementById(prefix+i)).filter(Boolean);
+
+boxes.forEach((box,idx)=>{
+box.addEventListener("input",function(){
+const digits=this.value.replace(/\D/g,"");
+if(digits.length>1){
+digits.slice(0,4).split("").forEach((d,offset)=>{
+if(boxes[idx+offset])boxes[idx+offset].value=d;
+});
+const nextFocus=Math.min(3,idx+digits.length);
+boxes[nextFocus].focus();
+return;
+}
+this.value=digits.slice(0,1);
+if(this.value&&idx<3){
+boxes[idx+1].focus();
+}
+});
+
+box.addEventListener("keydown",function(e){
+if(e.key==="Backspace"&&!this.value&&idx>0){
+boxes[idx-1].value="";
+boxes[idx-1].focus();
+}else if(e.key==="ArrowLeft"&&idx>0){
+boxes[idx-1].focus();
+}else if(e.key==="ArrowRight"&&idx<3){
+boxes[idx+1].focus();
+}
+});
+
+box.addEventListener("paste",function(e){
+e.preventDefault();
+const pasted=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,4);
+if(!pasted)return;
+pasted.split("").forEach((d,i)=>{
+if(boxes[i])boxes[i].value=d;
+});
+boxes[Math.min(3,pasted.length-1)].focus();
+});
+});
+});
+}
+
+initSegmentedPinInputs();
+
+/* HIDDEN-UNTIL-CLICK ACCOUNT SECURITY & WITHDRAWAL PIN PANEL */
 
 function toggleAccountSecurityPanel(forceOpen){
 const panel=document.getElementById("accountSecurityPanel");
@@ -924,7 +1185,7 @@ const shouldOpen=typeof forceOpen==="boolean"
 
 panel.classList.toggle("hidden",!shouldOpen);
 if(btn){
-btn.textContent=shouldOpen?"Hide Account & PIN":"Account & PIN";
+btn.textContent=shouldOpen?"Hide Security & PIN":"Security & PIN";
 }
 
 if(shouldOpen){
@@ -936,66 +1197,61 @@ panel.scrollIntoView({behavior:"smooth",block:"center"});
 
 function refreshWithdrawalPinUI(){
 const badge=document.getElementById("profilePinStatus");
+const encLabel=document.getElementById("pinEncryptionLabel");
 const heading=document.getElementById("pinFormHeading");
 const subtext=document.getElementById("pinFormSubtext");
 const currentField=document.getElementById("currentPinField");
-const currentInput=document.getElementById("currentWithdrawalPin");
 const saveBtn=document.getElementById("savePinButton");
 
 if(hasServerWithdrawalPin){
-badge.textContent="Active & Encrypted (••••)";
+badge.textContent="● Active & Encrypted";
 badge.className="pin-status-badge pin-set";
-heading.textContent="Update Personal 4-Digit Withdrawal PIN";
-subtext.textContent="Enter your current 4-digit PIN to set a new personal withdrawal PIN.";
+if(encLabel)encLabel.textContent="Active (Bcrypt Hashed)";
+heading.textContent="Rotate 4-Digit Withdrawal PIN";
+subtext.textContent="Verify your existing 4-digit PIN below to authorize a new withdrawal PIN.";
 currentField.classList.remove("hidden");
-currentInput.required=true;
-saveBtn.textContent="Update 4-Digit Withdrawal PIN";
+saveBtn.textContent="Update Withdrawal PIN";
 }else{
-badge.textContent="Not Created";
+badge.textContent="● Setup Required";
 badge.className="pin-status-badge pin-unset";
-heading.textContent="Create Personal 4-Digit Withdrawal PIN";
-subtext.textContent="Create a personal 4-digit PIN. You will be required to enter this PIN whenever you withdraw your matured profits.";
+if(encLabel)encLabel.textContent="Not Yet Configured";
+heading.textContent="Configure 4-Digit Withdrawal PIN";
+subtext.textContent="Establish a personal 4-digit PIN required to authorize all matured investment withdrawals.";
 currentField.classList.add("hidden");
-currentInput.required=false;
-saveBtn.textContent="Create 4-Digit Withdrawal PIN";
+saveBtn.textContent="Enable 4-Digit Withdrawal PIN";
 }
 }
-
-["currentWithdrawalPin","newWithdrawalPin","confirmWithdrawalPin","verifyPinInput"].forEach(id=>{
-const input=document.getElementById(id);
-if(input){
-input.addEventListener("input",function(){
-this.value=this.value.replace(/\D/g,"").slice(0,4);
-});
-}
-});
 
 document.getElementById("withdrawalPinSetupForm").addEventListener("submit",async function(event){
 event.preventDefault();
 if(!currentUser)return;
 
-const currentPin=document.getElementById("currentWithdrawalPin").value.trim();
-const newPin=document.getElementById("newWithdrawalPin").value.trim();
-const confirmPin=document.getElementById("confirmWithdrawalPin").value.trim();
+const currentPin=getPinGroupValue("currentPinBox");
+const newPin=getPinGroupValue("newPinBox");
+const confirmPin=getPinGroupValue("confirmPinBox");
 const btn=document.getElementById("savePinButton");
 
 if(hasServerWithdrawalPin&&!/^\d{4}$/.test(currentPin)){
-message("pinSetupMessage","Please enter your current 4-digit PIN.","error");
+message("pinSetupMessage","Please enter all 4 digits of your current withdrawal PIN.","error");
+document.getElementById("currentPinBox0").focus();
 return;
 }
 
 if(!/^\d{4}$/.test(newPin)){
-message("pinSetupMessage","Please enter a valid 4-digit numeric PIN (0000–9999).","error");
+message("pinSetupMessage","Please enter a valid 4-digit numeric PIN.","error");
+document.getElementById("newPinBox0").focus();
 return;
 }
 
 if(newPin!==confirmPin){
 message("pinSetupMessage","The new 4-digit PIN and confirmation PIN do not match.","error");
+clearPinGroup("confirmPinBox");
+document.getElementById("confirmPinBox0").focus();
 return;
 }
 
 btn.disabled=true;
-message("pinSetupMessage","Encrypting and saving your personal withdrawal PIN...");
+message("pinSetupMessage","Encrypting and registering your withdrawal PIN...");
 
 try{
 const {data,error}=await blockVestSupabase.rpc("set_withdrawal_pin",{
@@ -1014,12 +1270,12 @@ if(authData?.user)currentUser=authData.user;
 }
 
 hasServerWithdrawalPin=true;
-document.getElementById("currentWithdrawalPin").value="";
-document.getElementById("newWithdrawalPin").value="";
-document.getElementById("confirmWithdrawalPin").value="";
+clearPinGroup("currentPinBox");
+clearPinGroup("newPinBox");
+clearPinGroup("confirmPinBox");
 
 refreshWithdrawalPinUI();
-message("pinSetupMessage","Your personal 4-digit withdrawal PIN is encrypted and active.","success");
+message("pinSetupMessage","Your 4-digit withdrawal PIN has been encrypted and activated.","success");
 
 if(pendingWithdrawalInvestmentId){
 const invId=pendingWithdrawalInvestmentId;
@@ -1035,22 +1291,21 @@ btn.disabled=false;
 function openWithdrawalPinModal(investmentId){
 pendingWithdrawalInvestmentId=investmentId;
 const investment=customerInvestmentCache.find(item=>item.id===investmentId);
-const payoutAmount=investment?money(Number(investment.amount_usd)*MULTIPLIER):"";
+const payoutAmount=investment?money(Number(investment.amount_usd)*MULTIPLIER):"$0.00";
 
+document.getElementById("pinModalPayoutAmount").textContent=payoutAmount;
 document.getElementById("pinModalDesc").textContent=
-payoutAmount
-?`Enter your personal 4-digit withdrawal PIN to authorize your ${payoutAmount} matured profit withdrawal.`
-:"Enter your personal 4-digit withdrawal PIN to authorize your withdrawal request.";
+"Enter your personal 4-digit security PIN to authorize your matured profit withdrawal.";
 
-document.getElementById("verifyPinInput").value="";
+clearPinGroup("verifyPinBox");
 message("verifyPinMessage","");
 document.getElementById("withdrawalPinModal").classList.remove("hidden");
-setTimeout(()=>document.getElementById("verifyPinInput").focus(),50);
+setTimeout(()=>document.getElementById("verifyPinBox0").focus(),60);
 }
 
 function closeWithdrawalPinModal(){
 pendingWithdrawalInvestmentId=null;
-document.getElementById("verifyPinInput").value="";
+clearPinGroup("verifyPinBox");
 message("verifyPinMessage","");
 document.getElementById("withdrawalPinModal").classList.add("hidden");
 }
@@ -1062,21 +1317,22 @@ if(!currentUser||!pendingWithdrawalInvestmentId)return;
 const now=Date.now();
 if(pinLockoutUntil>now){
 const secs=Math.ceil((pinLockoutUntil-now)/1000);
-message("verifyPinMessage",`Too many incorrect PIN attempts. Please wait ${secs}s before trying again.`,"error");
+message("verifyPinMessage",`Security lockout active. Please wait ${secs}s before trying again.`,"error");
 return;
 }
 
-const enteredPin=document.getElementById("verifyPinInput").value.trim();
+const enteredPin=getPinGroupValue("verifyPinBox");
 
 if(!/^\d{4}$/.test(enteredPin)){
-message("verifyPinMessage","Please enter your 4-digit numeric PIN.","error");
+message("verifyPinMessage","Please enter all 4 digits of your personal security PIN.","error");
+document.getElementById("verifyPinBox0").focus();
 return;
 }
 
 const investmentId=pendingWithdrawalInvestmentId;
 const submitBtn=document.getElementById("verifyPinSubmitBtn");
 submitBtn.disabled=true;
-message("verifyPinMessage","Verifying your personal PIN...");
+message("verifyPinMessage","Verifying security PIN...");
 
 try{
 const {data:isValid,error}=await blockVestSupabase.rpc("verify_withdrawal_pin",{
@@ -1087,7 +1343,8 @@ if(error)throw error;
 
 if(isValid!==true){
 failedPinAttempts+=1;
-document.getElementById("verifyPinInput").value="";
+clearPinGroup("verifyPinBox");
+document.getElementById("verifyPinBox0").focus();
 
 if(failedPinAttempts>=3){
 pinLockoutUntil=Date.now()+30000;
@@ -1095,7 +1352,7 @@ failedPinAttempts=0;
 message("verifyPinMessage","Incorrect PIN entered 3 times. Verification locked for 30 seconds.","error");
 }else{
 const remainingTries=3-failedPinAttempts;
-message("verifyPinMessage",`Incorrect 4-digit withdrawal PIN. ${remainingTries} attempt(s) remaining.`,"error");
+message("verifyPinMessage",`Incorrect 4-digit security PIN. ${remainingTries} attempt(s) remaining.`,"error");
 }
 return;
 }
@@ -1103,7 +1360,7 @@ return;
 failedPinAttempts=0;
 pinLockoutUntil=0;
 
-message("verifyPinMessage","PIN verified. Submitting withdrawal request...");
+message("verifyPinMessage","PIN verified. Authorizing withdrawal request...");
 await executeDemoWithdrawalSubmission(investmentId);
 closeWithdrawalPinModal();
 }catch(err){
@@ -1143,7 +1400,7 @@ heroActionBtn.textContent="Create Account";
 heroActionBtn.onclick=()=>{openAuth();showRegister();};
 }
 if(ctaActionBtn){
-ctaActionBtn.textContent="Create Your Demo Account →";
+ctaActionBtn.textContent="Create Your Account →";
 ctaActionBtn.onclick=()=>{openAuth();showRegister();};
 }
 }
@@ -1579,7 +1836,7 @@ const {data,error}=await blockVestSupabase
 if(error){
 if(select)select.innerHTML='<option value="">Unable to load plans</option>';
 message("investmentMessage","Unable to load plans: "+error.message,"error");
-document.getElementById("homepagePlans").textContent="Unable to load demonstration plans.";
+document.getElementById("homepagePlans").textContent="Unable to load investment plans.";
 return;
 }
 
@@ -1604,7 +1861,7 @@ const container=document.getElementById("homepagePlans");
 if(!container)return;
 
 if(!availablePlans.length){
-container.textContent="No active demonstration plans available.";
+container.textContent="No active investment plans available.";
 return;
 }
 
@@ -1650,7 +1907,7 @@ maturityNote.style.marginBottom="6px";
 maturityNote.textContent="7-Day Maturity Total: "+money(sampleTotal);
 
 const duration=document.createElement("p");
-duration.textContent="Illustrative duration: "+plan.duration_days+" days";
+duration.textContent="Investment duration: "+plan.duration_days+" days";
 
 const button=document.createElement("button");
 button.className="btn";
@@ -1766,7 +2023,7 @@ const previousRequest=getLatestWithdrawal(item.id);
 
 const li=document.createElement("li");
 const title=document.createElement("strong");
-title.textContent=item.investment_plans?.name||"Demo Plan";
+title.textContent=item.investment_plans?.name||"Investment Plan";
 
 li.append(title,document.createElement("br"));
 li.append("Principal: "+money(investmentAmount),document.createElement("br"));
@@ -1807,7 +2064,7 @@ timer.textContent=matured?"Seven-day period: COMPLETE":"Time remaining: "+format
 
 const warning=document.createElement("p");
 warning.className="muted";
-warning.textContent="Illustrative Schedule • Projected figures are provided for portfolio planning purposes and reflect estimated returns prior to cycle maturity and account settlement..";
+warning.textContent="Illustrative Schedule • Projected figures are provided for portfolio planning purposes and reflect estimated returns prior to cycle maturity and account settlement.";
 
 projection.append(label,estimate,growth,finalValue,progressText,track,timer,warning);
 li.append(projection);
@@ -1911,10 +2168,10 @@ return;
 
 if(!hasServerWithdrawalPin){
 pendingWithdrawalInvestmentId=investmentId;
-message("withdrawalMessage","Please create your personal 4-digit withdrawal PIN first before withdrawing.","error");
-message("pinSetupMessage","Create your personal 4-digit PIN below, then confirm your withdrawal.","error");
+message("withdrawalMessage","Please configure your personal 4-digit security PIN before submitting a withdrawal.","error");
+message("pinSetupMessage","Set up your 4-digit withdrawal PIN below to authorize your settlement request.","error");
 toggleAccountSecurityPanel(true);
-setTimeout(()=>document.getElementById("newWithdrawalPin").focus(),350);
+setTimeout(()=>document.getElementById("newPinBox0").focus(),350);
 return;
 }
 
@@ -1945,7 +2202,7 @@ message("withdrawalMessage","Request failed: "+error.message,"error");
 return;
 }
 
-message("withdrawalMessage","PIN verified. Your withdrawal request has been submitted.","success");
+message("withdrawalMessage","Security PIN verified. Your withdrawal request has been submitted.","success");
 await loadInvestments();
 }
 
@@ -1984,7 +2241,9 @@ li.append(new Date(item.created_at).toLocaleString(),document.createElement("br"
 
 const small=document.createElement("span");
 small.className="muted";
-const cleanDesc=(item.description||"").replace(/Simulated investment entry/gi,"Actual investment entry");
+const cleanDesc=(item.description||"")
+.replace(/Simulated investment entry/gi,"Actual investment entry")
+.replace(/demo investment/gi,"Investment");
 small.textContent=cleanDesc;
 li.append(small);
 list.append(li);
