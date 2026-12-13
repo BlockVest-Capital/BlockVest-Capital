@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BlockVest">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#071222">
+<meta name="theme-color" content="#060e1a">
 <meta name="description" content="BlockVest Capital — Private institutional Bitcoin investment and digital asset portfolio platform.">
 <title>BlockVest Capital | Private Digital Asset Desk</title>
 
@@ -17,29 +17,31 @@
 
 <style>
 :root{
---navy:#071222;
---navy2:#0e2038;
---navy3:#152c4a;
---gold:#c8a456;
---goldlight:#e6ca86;
---gold-tint:rgba(200,164,86,0.12);
---gold-border:rgba(200,164,86,0.34);
---white:#ffffff;
---ivory:#f8f6f0;
---bg:#f3f5f8;
---surface:#ffffff;
---ink:#101c2e;
---muted:#5b697e;
---line:#dde3ec;
---success:#146c43;
---success-bg:#e8f6ef;
---danger:#b42b2b;
---danger-bg:#fbeaea;
+--navy:#060e1a;
+--navy2:#0c192c;
+--navy3:#12233c;
+--surface:#0b1524;
+--surface-2:#101e33;
+--gold:#cfa957;
+--goldlight:#e8cb88;
+--gold-tint:rgba(207,169,87,0.11);
+--gold-border:rgba(207,169,87,0.34);
+--white:#f5f3ed;
+--ink:#f2efe9;
+--ink-soft:#b4c1d4;
+--muted:#7d8ca3;
+--line:rgba(255,255,255,0.09);
+--line-strong:rgba(207,169,87,0.24);
+--success:#34b37d;
+--success-bg:rgba(52,179,125,0.14);
+--danger:#e05a5a;
+--danger-bg:rgba(224,90,90,0.14);
+--warning-bg:rgba(207,169,87,0.09);
 --font-serif:'Cormorant Garamond',Georgia,serif;
 --font-sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
---shadow-sm:0 4px 14px rgba(7,18,34,0.04);
---shadow-md:0 12px 32px rgba(7,18,34,0.07);
---shadow-lg:0 24px 56px rgba(4,12,24,0.38);
+--shadow-sm:0 6px 20px rgba(2,7,15,0.32);
+--shadow-md:0 14px 36px rgba(2,7,15,0.48);
+--shadow-lg:0 28px 64px rgba(1,5,12,0.72);
 --sat:env(safe-area-inset-top,0px);
 --sar:env(safe-area-inset-right,0px);
 --sab:env(safe-area-inset-bottom,0px);
@@ -68,9 +70,9 @@ width:100%;
 }
 body{
 font-family:var(--font-sans);
-background:var(--bg);
+background:var(--navy);
 color:var(--ink);
-line-height:1.62;
+line-height:1.6;
 overflow-x:hidden;
 width:100%;
 min-height:100vh;
@@ -80,24 +82,25 @@ min-height:100dvh;
 }
 a{text-decoration:none;color:inherit}
 
-/* TABULAR NUMERALS FOR ALL FINANCIAL FIGURES */
+/* LINING + TABULAR NUMERALS FOR ALL FINANCIAL FIGURES */
 .balance-value,.price,.projection-value,.countdown,input[type="number"]{
-font-variant-numeric:tabular-nums;
-font-feature-settings:"tnum"
+font-family:var(--font-sans);
+font-variant-numeric:tabular-nums lining-nums;
+font-feature-settings:"tnum" 1,"lnum" 1
 }
 
-/* STICKY INSTITUTIONAL HEADER */
+/* COMPACT INSTITUTIONAL HEADER */
 header{
-background:rgba(7,18,34,0.96);
-backdrop-filter:blur(10px);
--webkit-backdrop-filter:blur(10px);
-border-bottom:1px solid rgba(200,164,86,0.22);
+background:rgba(6,14,26,0.92);
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line);
 color:var(--white);
-padding:calc(14px + var(--sat)) calc(6% + var(--sar)) 14px calc(6% + var(--sal));
+padding:calc(12px + var(--sat)) calc(6% + var(--sar)) 12px calc(6% + var(--sal));
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:14px;
+gap:12px;
 position:sticky;
 top:0;
 z-index:100;
@@ -106,443 +109,434 @@ flex-wrap:wrap
 .brand{
 display:flex;
 align-items:center;
-gap:11px;
+gap:10px;
 font-family:var(--font-serif);
-font-size:23px;
+font-size:21px;
 font-weight:700;
-letter-spacing:0.8px;
-line-height:1.05
+letter-spacing:0.6px;
+line-height:1
 }
 .logo{
-width:38px;
-height:38px;
-border-radius:9px;
-background:linear-gradient(145deg,rgba(200,164,86,0.22),rgba(200,164,86,0.06));
+width:34px;
+height:34px;
+border-radius:8px;
+background:var(--gold-tint);
 border:1px solid var(--gold-border);
 color:var(--goldlight);
 display:grid;
 place-items:center;
-font-size:21px;
+font-family:var(--font-sans);
+font-size:17px;
+font-weight:700;
 flex-shrink:0
 }
 .brand small{
 display:block;
 font-family:var(--font-sans);
 color:var(--gold);
-font-size:9.5px;
+font-size:9px;
 font-weight:700;
-letter-spacing:3.8px;
-margin-top:4px
+letter-spacing:3.4px;
+margin-top:3px
 }
-nav{display:flex;align-items:center;gap:22px;font-size:13.5px;font-weight:500;flex-wrap:wrap}
-nav a{color:#d6dfec;transition:color .2s ease}
+nav{display:flex;align-items:center;gap:20px;font-size:13px;font-weight:500;flex-wrap:wrap}
+nav a{color:var(--ink-soft);transition:color .18s ease}
 nav a:hover{color:var(--goldlight)}
 
-/* REFINED BUTTONS */
+/* REFINED INSTITUTIONAL BUTTONS */
 .btn{
 display:inline-flex;
 align-items:center;
 justify-content:center;
 gap:6px;
-background:linear-gradient(180deg,#d8b668 0%,#c39d4c 100%);
-color:#071222;
-border:1px solid #dfb96a;
-padding:12px 22px;
+background:linear-gradient(180deg,#d8b668 0%,#c19b49 100%);
+color:#060e1a;
+border:1px solid #e1be70;
+padding:10px 18px;
 border-radius:8px;
 font-family:var(--font-sans);
-font-size:13.5px;
+font-size:13px;
 font-weight:700;
-letter-spacing:0.2px;
+letter-spacing:0.15px;
 cursor:pointer;
 touch-action:manipulation;
-min-height:44px;
-box-shadow:0 4px 12px rgba(200,164,86,0.22);
-transition:transform .16s ease,filter .16s ease,box-shadow .16s ease
+min-height:40px;
+transition:transform .15s ease,filter .15s ease,border-color .15s ease
 }
-.btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 6px 18px rgba(200,164,86,0.3)}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn-outline{
-background:rgba(255,255,255,0.03);
+background:transparent;
 border:1px solid var(--gold-border);
-color:var(--white);
-box-shadow:none
+color:var(--white)
 }
-.btn-outline:hover{background:rgba(200,164,86,0.12);border-color:var(--goldlight)}
-.btn-sm{padding:7px 13px;font-size:12px;border-radius:6px;min-height:36px}
-button:disabled{opacity:.58;cursor:not-allowed;transform:none!important}
+.btn-outline:hover{background:var(--gold-tint);border-color:var(--goldlight)}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:6px;min-height:34px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 
-/* ENVIRONMENT NOTICE BAR */
+/* SUBTLE SINGLE-LINE ENVIRONMENT NOTICE */
 .actual-notice{
-background:#0b192e;
-border-bottom:1px solid rgba(200,164,86,0.24);
-color:#d9c496;
+background:#091424;
+border-bottom:1px solid var(--line);
+color:var(--muted);
 text-align:center;
-padding:10px 16px;
-font-size:12px;
-letter-spacing:0.3px
+padding:8px 16px;
+font-size:11.5px;
+letter-spacing:0.25px
 }
 
 /* HERO SECTION */
 .hero{
 background:
-radial-gradient(circle at 82% 28%,rgba(200,164,86,0.14),transparent 45%),
-linear-gradient(95deg,rgba(5,14,27,0.97) 0%,rgba(7,18,34,0.88) 55%,rgba(10,25,46,0.74) 100%),
+radial-gradient(circle at 80% 25%,rgba(207,169,87,0.12),transparent 45%),
+linear-gradient(95deg,rgba(4,10,19,0.97) 0%,rgba(6,14,26,0.9) 55%,rgba(10,22,40,0.78) 100%),
 url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1800&q=85");
 background-size:cover;
 background-position:center;
 color:var(--white);
-padding:104px calc(7% + var(--sar)) 104px calc(7% + var(--sal));
-min-height:490px;
+padding:96px calc(7% + var(--sar)) 96px calc(7% + var(--sal));
+min-height:460px;
 display:flex;
 align-items:center;
-border-bottom:1px solid rgba(200,164,86,0.2)
+border-bottom:1px solid var(--line)
 }
-.hero-content{max-width:670px;width:100%}
+.hero-content{max-width:650px;width:100%}
 .eyebrow{
-color:var(--goldlight);
-letter-spacing:3px;
-font-size:11px;
+color:var(--gold);
+letter-spacing:2.8px;
+font-size:10.5px;
 font-weight:700;
 text-transform:uppercase
 }
 .hero h1{
 font-family:var(--font-serif);
-font-size:clamp(36px,6vw,68px);
+font-size:clamp(34px,5.6vw,64px);
 font-weight:700;
 line-height:1.06;
-letter-spacing:-0.4px;
-margin:18px 0 20px
+letter-spacing:-0.3px;
+margin:16px 0 18px
 }
 .hero h1 span{color:var(--goldlight);font-style:italic}
-.hero p{color:#cfd9e8;max-width:540px;margin-bottom:30px;font-size:16.5px;line-height:1.68}
-.hero-buttons{display:flex;flex-wrap:wrap;gap:14px}
+.hero p{color:var(--ink-soft);max-width:520px;margin-bottom:28px;font-size:16px;line-height:1.65}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
 
 /* SECTIONS & HEADINGS */
-section{padding:72px calc(6% + var(--sar)) 72px calc(6% + var(--sal))}
-.section-heading{text-align:center;max-width:660px;margin:0 auto 42px}
-.section-heading .eyebrow{color:#926e24}
+section{padding:68px calc(6% + var(--sar)) 68px calc(6% + var(--sal))}
+.section-heading{text-align:center;max-width:640px;margin:0 auto 38px}
 .section-heading h2{
 font-family:var(--font-serif);
-font-size:clamp(30px,4vw,40px);
+font-size:clamp(28px,3.8vw,38px);
 font-weight:700;
-color:var(--navy);
+color:var(--white);
 line-height:1.15;
 margin-top:6px
 }
-.section-heading p{color:var(--muted);margin-top:10px;font-size:15px}
+.section-heading p{color:var(--muted);margin-top:8px;font-size:14.5px}
 
-/* INVESTMENT PLAN CARDS */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1200px;margin:auto;scroll-margin-top:95px}
+/* DARK INSTITUTIONAL PLAN & PANEL SURFACES */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:auto;scroll-margin-top:95px}
 .plan,.panel,.step{
 background:var(--surface);
 border:1px solid var(--line);
-border-radius:14px;
-padding:28px 22px;
+border-radius:12px;
+padding:24px 20px;
 box-shadow:var(--shadow-sm);
 min-width:0;
-transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease
+transition:border-color .2s ease,box-shadow .2s ease
 }
-.plan:hover{
-border-color:rgba(200,164,86,0.65);
-box-shadow:var(--shadow-md);
-transform:translateY(-3px)
+.plan:hover,.panel:hover,.step:hover{
+border-color:rgba(255,255,255,0.16)
 }
 .plan{text-align:center;position:relative}
 .plan.featured{
-border:2px solid var(--gold);
-background:linear-gradient(180deg,#fffdf8 0%,#ffffff 35%);
-box-shadow:0 16px 36px rgba(138,100,22,0.12);
-transform:translateY(-6px)
+border:1.5px solid var(--gold);
+background:linear-gradient(180deg,rgba(207,169,87,0.08) 0%,var(--surface) 40%);
+box-shadow:var(--shadow-md)
 }
-.plan.featured:hover{transform:translateY(-8px)}
 .plan-icon{
-width:52px;
-height:52px;
-border-radius:12px;
-background:linear-gradient(145deg,#fdf5e2,#f7e6be);
-border:1px solid rgba(200,164,86,0.42);
-color:#8f691b;
+width:46px;
+height:46px;
+border-radius:10px;
+background:var(--gold-tint);
+border:1px solid var(--gold-border);
+color:var(--goldlight);
 display:grid;
 place-items:center;
-font-size:23px;
-margin:0 auto 16px
+font-size:20px;
+margin:0 auto 14px
 }
-.plan h3{font-family:var(--font-serif);color:var(--navy);font-size:24px;font-weight:700}
-.price{font-size:20px;font-weight:700;margin:12px 0;color:var(--ink);overflow-wrap:anywhere}
-.plan p{color:var(--muted);font-size:13.5px}
-.plan button{width:100%;margin-top:20px}
+.plan h3{font-family:var(--font-serif);color:var(--white);font-size:22px;font-weight:700}
+.price{font-size:18px;font-weight:700;margin:10px 0;color:var(--goldlight);overflow-wrap:anywhere}
+.plan p{color:var(--muted);font-size:13px}
+.plan button{width:100%;margin-top:18px}
 .plan-label{
 position:absolute;
 top:0;
 left:0;
 right:0;
-background:linear-gradient(90deg,#c59f4e,#dfc076,#c59f4e);
-color:#071222;
-font-size:10.5px;
-letter-spacing:1.4px;
-padding:5px;
+background:var(--gold);
+color:#060e1a;
+font-size:10px;
+letter-spacing:1.3px;
+padding:4px;
 font-weight:800;
-border-radius:11px 11px 0 0
+border-radius:10px 10px 0 0
 }
-.plan.featured .plan-icon{margin-top:20px}
+.plan.featured .plan-icon{margin-top:18px}
 
 /* ABOUT & HOW IT WORKS */
 .features{
-background:radial-gradient(circle at 50% 0%,#112642 0%,#071222 72%);
+background:var(--navy2);
 color:var(--white);
 scroll-margin-top:80px;
-border-top:1px solid rgba(200,164,86,0.22);
-border-bottom:1px solid rgba(200,164,86,0.22)
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line)
 }
-.features .section-heading .eyebrow{color:var(--goldlight)}
 .about-story{
-max-width:860px;
-margin:0 auto 42px;
-background:rgba(255,255,255,0.035);
-border:1px solid rgba(200,164,86,0.3);
-border-radius:16px;
-padding:32px 28px;
+max-width:840px;
+margin:0 auto 34px;
+background:var(--surface);
+border:1px solid var(--line-strong);
+border-radius:12px;
+padding:26px 24px;
 text-align:center
 }
-.about-story p{color:#dce4f0;font-size:15.5px;line-height:1.8;margin-bottom:14px}
-.about-story p:last-child{margin-bottom:0;color:#b4c2d4;font-size:14px}
-.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:0 auto 34px;text-align:center}
+.about-story p{color:var(--ink-soft);font-size:15px;line-height:1.75;margin-bottom:12px}
+.about-story p:last-child{margin-bottom:0;color:var(--muted);font-size:13.5px}
+.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;margin:0 auto 28px;text-align:center}
 .about-pillar{
-background:rgba(255,255,255,0.03);
-border:1px solid rgba(200,164,86,0.2);
-border-radius:12px;
-padding:22px 16px
-}
-.about-pillar strong{display:block;color:var(--goldlight);font-family:var(--font-serif);font-size:25px;margin-bottom:5px}
-.about-pillar span{color:#cbd5e1;font-size:13px}
-.feature-grid,.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:auto;text-align:center}
-.feature{
-padding:26px 20px;
-background:rgba(255,255,255,0.03);
-border:1px solid rgba(255,255,255,0.09);
-border-radius:14px
-}
-.feature .symbol{color:var(--goldlight);font-size:32px;margin-bottom:12px}
-.feature h3{font-family:var(--font-serif);font-size:22px;margin-bottom:8px}
-.feature p,.step p{color:var(--muted);font-size:14px;line-height:1.68}
-.features .feature p{color:#b9c6d6}
-#how{scroll-margin-top:80px}
-.step{text-align:left;padding:30px 24px;position:relative;border-top:3px solid var(--gold)}
-.step-number{color:#9a7424;font-size:28px;font-weight:700;font-family:var(--font-serif)}
-.step h3{font-family:var(--font-serif);color:var(--navy);margin:10px 0 8px;font-size:23px}
-.step-detail{margin-top:14px;padding-top:12px;border-top:1px solid #edf1f6;font-size:12.5px;color:#4f5f76}
-.how-summary{
-max-width:1100px;
-margin:30px auto 0;
 background:var(--surface);
 border:1px solid var(--line);
-border-left:4px solid var(--gold);
-border-radius:12px;
-padding:22px 26px;
+border-radius:10px;
+padding:20px 16px
+}
+.about-pillar strong{display:block;color:var(--goldlight);font-family:var(--font-serif);font-size:23px;margin-bottom:4px}
+.about-pillar span{color:var(--muted);font-size:12.5px}
+.feature-grid,.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:auto;text-align:center}
+.feature{
+padding:24px 18px;
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:12px
+}
+.feature .symbol{color:var(--goldlight);font-size:28px;margin-bottom:10px}
+.feature h3{font-family:var(--font-serif);font-size:21px;color:var(--white);margin-bottom:8px}
+.feature p,.step p{color:var(--muted);font-size:13.5px;line-height:1.65}
+#how{scroll-margin-top:80px}
+.step{text-align:left;padding:24px 20px;position:relative;border-top:2px solid var(--gold)}
+.step-number{color:var(--gold);font-size:24px;font-weight:700;font-family:var(--font-serif)}
+.step h3{font-family:var(--font-serif);color:var(--white);margin:8px 0 6px;font-size:21px}
+.step-detail{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.how-summary{
+max-width:1100px;
+margin:24px auto 0;
+background:var(--surface);
+border:1px solid var(--line);
+border-left:3px solid var(--gold);
+border-radius:10px;
+padding:20px 22px;
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:16px;
-flex-wrap:wrap;
-box-shadow:var(--shadow-sm)
+flex-wrap:wrap
 }
-.how-summary p{color:#35445b;font-size:14.5px;max-width:740px}
+.how-summary p{color:var(--ink-soft);font-size:14px;max-width:740px}
 
 /* CTA BANNER */
 .cta{
-background:linear-gradient(135deg,#071222 0%,#102542 100%);
+background:linear-gradient(180deg,var(--navy2) 0%,#050b14 100%);
 color:var(--white);
 text-align:center;
-padding:72px 20px;
-border-top:1px solid rgba(200,164,86,0.22)
+padding:64px 20px;
+border-top:1px solid var(--line)
 }
-.cta h2{font-family:var(--font-serif);font-size:clamp(30px,4vw,40px);margin-bottom:12px}
-.cta p{color:#cbd5e1;margin-bottom:26px;font-size:15.5px}
+.cta h2{font-family:var(--font-serif);font-size:clamp(28px,3.8vw,38px);margin-bottom:10px}
+.cta p{color:var(--muted);margin-bottom:24px;font-size:15px}
 
 /* FOOTER */
 footer{
-background:#040c17;
-border-top:1px solid rgba(200,164,86,0.2);
-color:#aebbd0;
-padding:44px calc(6% + var(--sar)) calc(48px + var(--sab)) calc(6% + var(--sal));
+background:#040911;
+border-top:1px solid var(--line);
+color:var(--muted);
+padding:40px calc(6% + var(--sar)) calc(44px + var(--sab)) calc(6% + var(--sal));
 text-align:center;
-font-size:13px
+font-size:12.5px
 }
-footer .brand{justify-content:center;margin-bottom:16px;color:var(--white)}
-footer p{margin:8px 0}
+footer .brand{justify-content:center;margin-bottom:14px;color:var(--white)}
+footer p{margin:6px 0}
 
 /* ACCOUNT & DASHBOARD */
 .hidden{display:none!important}
-#accountArea{padding:48px calc(5% + var(--sar)) calc(90px + var(--sab)) calc(5% + var(--sal));max-width:1140px;margin:auto}
+#accountArea{padding:32px calc(5% + var(--sar)) calc(90px + var(--sab)) calc(5% + var(--sal));max-width:1140px;margin:auto}
 .account-heading{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:15px;
+gap:12px;
 flex-wrap:wrap;
-margin-bottom:26px;
-padding-bottom:18px;
+margin-bottom:20px;
+padding-bottom:14px;
 border-bottom:1px solid var(--line)
 }
-.account-heading .eyebrow{color:#926e24}
-.account-heading h2{color:var(--navy);font-family:var(--font-serif);font-size:34px}
-.account-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.account-heading h2{color:var(--white);font-family:var(--font-serif);font-size:30px;line-height:1.1}
+.account-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .btn-navy-outline{
-background:var(--surface);
-border:1px solid #c6d0df;
-color:var(--navy);
-box-shadow:none
+background:var(--surface-2);
+border:1px solid var(--line);
+color:var(--ink-soft)
 }
-.btn-navy-outline:hover{background:#eef3fa;border-color:var(--navy)}
-.account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.panel h3{font-family:var(--font-serif);font-size:24px;color:var(--navy);margin-bottom:14px}
-.panel-header-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.btn-navy-outline:hover{border-color:var(--gold-border);color:var(--white)}
+.account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.panel h3{font-family:var(--font-serif);font-size:22px;color:var(--white);margin-bottom:12px}
+.panel-header-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .panel-header-row h3{margin-bottom:0}
 
-/* INSTITUTIONAL PORTFOLIO BALANCE CARDS */
+/* REFINED INSTITUTIONAL BALANCE CARDS */
 .balance-card{
-background:linear-gradient(135deg,#071222 0%,#10243f 100%);
-border:1px solid rgba(200,164,86,0.34);
+background:linear-gradient(145deg,var(--surface-2) 0%,var(--surface) 100%);
+border:1px solid var(--line);
 color:var(--white);
-border-radius:14px;
-padding:24px;
-margin-bottom:22px;
-box-shadow:var(--shadow-md)
+border-radius:12px;
+padding:18px 20px;
+margin-bottom:14px;
+box-shadow:var(--shadow-sm)
 }
-.balance-card small{color:#c9d6e8;font-size:11.5px;letter-spacing:0.6px;display:block}
+.balance-card small{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;display:block}
 .balance-value{
-font-family:var(--font-serif);
-font-size:34px;
+font-size:26px;
 font-weight:700;
-margin:6px 0 8px;
+letter-spacing:-0.4px;
+margin:4px 0 6px;
 color:var(--goldlight);
 overflow-wrap:anywhere
 }
 
-/* FORMS & INPUTS */
-.field{margin:14px 0}
-.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+/* FORMS & DARK INPUTS */
+.field{margin:12px 0}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:5px}
 .field input,.field select,.field textarea{
 width:100%;
-padding:12px 14px;
-border:1px solid #c9d3e1;
+padding:11px 13px;
+border:1px solid rgba(255,255,255,0.14);
 border-radius:8px;
 font-size:16px;
-background:var(--white);
-color:var(--ink);
+background:var(--navy);
+color:var(--white);
 font-family:inherit;
-transition:border-color .16s ease,box-shadow .16s ease
+transition:border-color .15s ease
 }
+.field input::placeholder,.field textarea::placeholder{color:var(--muted)}
 .field input:focus,.field select:focus,.field textarea:focus{
 outline:none;
-border-color:var(--gold);
-box-shadow:0 0 0 3px rgba(200,164,86,0.18)
+border-color:var(--gold)
 }
-.form-message{font-size:13px;margin-top:10px;font-weight:500;overflow-wrap:anywhere}
+.form-message{font-size:12.5px;margin-top:8px;font-weight:500;overflow-wrap:anywhere}
 .success{color:var(--success)}
 .error{color:var(--danger)}
 
-.auth-wrap{max-width:500px;margin:28px auto;padding:32px 26px;border-top:4px solid var(--gold)}
-.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
-.auth-tabs button{flex:1;background:#eef2f7;color:var(--navy);border-color:#d5dde8;box-shadow:none}
-.auth-tabs .active{background:var(--navy);color:var(--goldlight);border-color:var(--navy)}
+.auth-wrap{max-width:480px;margin:28px auto;padding:28px 24px;border-top:2px solid var(--gold)}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
+.auth-tabs button{flex:1;background:var(--navy);color:var(--muted);border-color:var(--line)}
+.auth-tabs .active{background:var(--gold-tint);color:var(--goldlight);border-color:var(--gold-border)}
 
 .data-list{list-style:none}
-.data-list li{border-bottom:1px solid #e7ecf3;padding:14px 0;font-size:14px;overflow-wrap:anywhere}
+.data-list li{border-bottom:1px solid var(--line);padding:12px 0;font-size:13.5px;color:var(--ink-soft);overflow-wrap:anywhere}
 .data-list li:last-child{border-bottom:none}
-.muted{color:var(--muted);font-size:13px}
+.muted{color:var(--muted);font-size:12.5px}
 .demo-warning{
-background:#fbf6ea;
-color:#6b5018;
-border:1px solid #e7d19d;
+background:var(--warning-bg);
+color:var(--ink-soft);
+border:1px solid rgba(207,169,87,0.22);
 border-left:3px solid var(--gold);
-padding:12px 14px;
+padding:10px 12px;
 border-radius:8px;
-font-size:12.5px;
-margin:14px 0;
-line-height:1.55
+font-size:12px;
+margin:12px 0;
+line-height:1.5
 }
 .wallet-label{
-background:#f2f5fa;
-border:1px dashed #93a3b8;
-padding:15px;
+background:var(--navy);
+border:1px dashed var(--gold-border);
+padding:13px;
 border-radius:8px;
 font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-font-size:13.5px;
-font-weight:700;
-color:var(--navy);
+font-size:12.5px;
+font-weight:600;
+color:var(--goldlight);
 overflow-wrap:anywhere;
-margin:12px 0
+margin:10px 0
 }
-.deposit-panel{border:2px solid var(--gold)}
-.admin-panel{border:1.5px solid var(--gold);border-top:4px solid var(--gold);margin-bottom:32px}
-.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
-.admin-stats .balance-card{margin:0;padding:18px}
+.deposit-panel{border:1.5px solid var(--gold)}
+.admin-panel{border:1px solid var(--gold-border);border-top:3px solid var(--gold);margin-bottom:24px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.admin-stats .balance-card{margin:0;padding:14px 16px}
+.admin-stats .balance-value{font-size:22px}
 .admin-request,.withdrawal-card{
-background:#fcfdff;
+background:var(--navy);
 border:1px solid var(--line);
-border-radius:10px;
-padding:16px;
-margin:12px 0
+border-radius:9px;
+padding:14px;
+margin:10px 0
 }
-.admin-request p,.withdrawal-card p{margin:4px 0}
-.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.reject-btn{background:var(--danger-bg);color:var(--danger);border-color:#e8bcbc;box-shadow:none}
-.reject-btn:hover{background:#f7dada}
-.status-pending{color:#9a6a00}
+.admin-request p,.withdrawal-card p{margin:3px 0}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.reject-btn{background:var(--danger-bg);color:var(--danger);border-color:rgba(224,90,90,0.35)}
+.reject-btn:hover{background:rgba(224,90,90,0.22)}
+.status-pending{color:var(--goldlight)}
 .status-approved{color:var(--success)}
 .status-rejected{color:var(--danger)}
 
 .projection-card{
-background:#f7f9fc;
-border:1px solid #dce3ee;
-border-radius:10px;
-padding:16px;
-margin-top:12px
+background:var(--navy);
+border:1px solid var(--line);
+border-radius:9px;
+padding:14px;
+margin-top:10px
 }
-.projection-value{color:var(--success);font-family:var(--font-serif);font-size:26px;font-weight:700;margin:6px 0}
-.progress-track{height:8px;background:#e1e7f0;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--goldlight));border-radius:20px;transition:width .5s ease}
-.countdown{font-weight:700;color:var(--navy)}
-.simulation-label{color:#8a6416;font-size:10.5px;font-weight:700;letter-spacing:1.2px}
+.projection-value{color:var(--success);font-size:21px;font-weight:700;margin:4px 0}
+.progress-track{height:7px;background:rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:var(--gold);border-radius:20px;transition:width .5s ease}
+.countdown{font-weight:600;color:var(--white);font-size:13px}
+.simulation-label{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:1.1px}
 
 /* INSTITUTIONAL SECURITY & SEGMENTED 4-DIGIT WITHDRAWAL PIN UI */
-.security-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.security-card{background:#f8fafd;border:1px solid #dce3ee;border-radius:12px;padding:20px}
-.security-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e4eaf2}
-.security-card-header h4{font-family:var(--font-serif);color:var(--navy);font-size:19px;margin:0}
-.security-meta-list{list-style:none;font-size:13.5px}
-.security-meta-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #e7ecf3}
+.security-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.security-card{background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:18px}
+.security-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.security-card-header h4{font-family:var(--font-serif);color:var(--white);font-size:19px;margin:0}
+.security-meta-list{list-style:none;font-size:13px}
+.security-meta-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .security-meta-list li:last-child{border-bottom:none}
-.security-meta-label{color:var(--muted);font-size:13px}
-.security-meta-val{color:var(--navy);font-weight:700;text-align:right;overflow-wrap:anywhere}
-.pin-status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
-.pin-set{background:var(--success-bg);color:var(--success);border:1px solid #b8e4cc}
-.pin-unset{background:#fff4d8;color:#855d12;border:1px solid #ebd193}
-.security-standards-note{margin-top:14px;padding:12px 14px;background:var(--white);border:1px solid #e1e7f0;border-left:3px solid var(--gold);border-radius:8px;font-size:12px;color:#4a586e;line-height:1.58}
-.pin-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:260px;margin-top:6px}
+.security-meta-label{color:var(--muted);font-size:12.5px}
+.security-meta-val{color:var(--white);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.pin-status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.pin-set{background:var(--success-bg);color:var(--success);border:1px solid rgba(52,179,125,0.3)}
+.pin-unset{background:var(--warning-bg);color:var(--goldlight);border:1px solid var(--gold-border)}
+.security-standards-note{margin-top:12px;padding:11px 13px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;font-size:12px;color:var(--muted);line-height:1.55}
+.pin-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:240px;margin-top:6px}
 .pin-boxes-center{margin:8px auto 4px}
 .pin-digit{
 width:100%;
-height:54px;
+height:50px;
 text-align:center;
-font-size:22px!important;
+font-size:20px!important;
 font-weight:700;
 font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;
-border:1.5px solid #c5cfde;
-border-radius:9px;
-background:var(--white);
-color:var(--navy);
+border:1px solid rgba(255,255,255,0.16);
+border-radius:8px;
+background:var(--surface);
+color:var(--white);
 padding:0!important;
-transition:border-color .15s ease,box-shadow .15s ease
+transition:border-color .15s ease
 }
-.pin-digit:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,86,.22)}
+.pin-digit:focus{outline:none;border-color:var(--gold)}
 
 /* WITHDRAWAL PIN VERIFICATION MODAL */
 .modal-backdrop{
 position:fixed;
 inset:0;
-background:rgba(4,12,24,.8);
+background:rgba(2,7,15,0.82);
 backdrop-filter:blur(4px);
 -webkit-backdrop-filter:blur(4px);
 z-index:1200;
@@ -552,84 +546,84 @@ justify-content:center;
 padding:calc(18px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal))
 }
 .modal-card{
-background:var(--white);
-border:1px solid #dce3ee;
-border-top:4px solid var(--gold);
-border-radius:16px;
-max-width:430px;
+background:var(--surface);
+border:1px solid var(--line-strong);
+border-top:3px solid var(--gold);
+border-radius:14px;
+max-width:420px;
 width:100%;
-padding:28px 24px;
+padding:24px 22px;
 box-shadow:var(--shadow-lg)
 }
-.modal-security-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.modal-shield{width:44px;height:44px;border-radius:11px;background:var(--navy);border:1px solid var(--gold-border);color:var(--goldlight);display:grid;place-items:center;font-size:20px;flex-shrink:0}
-.modal-card h3{color:var(--navy);font-family:var(--font-serif);font-size:24px;margin:2px 0 0}
-.modal-summary-box{background:#f6f8fb;border:1px solid #dfe6f0;border-radius:9px;padding:12px 14px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.modal-summary-box strong{color:var(--navy);font-size:17px}
-.modal-actions{display:flex;gap:10px;margin-top:18px}
+.modal-security-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.modal-shield{width:40px;height:40px;border-radius:9px;background:var(--gold-tint);border:1px solid var(--gold-border);color:var(--goldlight);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.modal-card h3{color:var(--white);font-family:var(--font-serif);font-size:22px;margin:2px 0 0}
+.modal-summary-box{background:var(--navy);border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.modal-summary-box strong{color:var(--goldlight);font-size:16px;font-variant-numeric:tabular-nums lining-nums}
+.modal-actions{display:flex;gap:10px;margin-top:16px}
 .modal-actions button{flex:1}
 
 /* FLOATING LIVE SUPPORT WIDGET */
 .support-launcher{
 position:fixed;
-bottom:calc(18px + var(--sab));
-right:calc(18px + var(--sar));
+bottom:calc(16px + var(--sab));
+right:calc(16px + var(--sar));
 z-index:999;
-background:var(--navy);
+background:var(--surface-2);
 color:var(--goldlight);
-border:1.5px solid var(--gold);
+border:1px solid var(--gold-border);
 border-radius:50px;
-padding:12px 20px;
-font-weight:700;
-font-size:13.5px;
+padding:10px 16px;
+font-weight:600;
+font-size:13px;
 cursor:pointer;
-box-shadow:0 10px 28px rgba(4,12,24,.36);
+box-shadow:var(--shadow-md);
 display:flex;
 align-items:center;
-gap:8px;
-transition:transform .2s ease,background .2s ease
+gap:7px;
+transition:transform .18s ease,border-color .18s ease
 }
-.support-launcher:hover{background:var(--navy2);transform:translateY(-2px)}
+.support-launcher:hover{border-color:var(--gold);transform:translateY(-1px)}
 .support-widget{
 position:fixed;
-bottom:calc(78px + var(--sab));
-right:calc(18px + var(--sar));
-width:395px;
+bottom:calc(68px + var(--sab));
+right:calc(16px + var(--sar));
+width:390px;
 max-width:calc(100vw - 24px - var(--sal) - var(--sar));
-max-height:calc(100dvh - 108px - var(--sat) - var(--sab));
-background:var(--white);
-border:1.5px solid var(--gold);
-border-radius:16px;
+max-height:calc(100dvh - 96px - var(--sat) - var(--sab));
+background:var(--surface);
+border:1px solid var(--gold-border);
+border-radius:14px;
 box-shadow:var(--shadow-lg);
 z-index:1000;
 overflow:hidden;
 display:flex;
 flex-direction:column
 }
-.support-widget-header{background:var(--navy);color:var(--white);padding:14px 16px;border-bottom:1px solid rgba(200,164,86,0.28);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
-.support-widget-header strong{color:var(--goldlight);font-family:var(--font-serif);font-size:18px;display:block;line-height:1.1}
-.support-widget-header small{color:#cbd5e1;font-size:11.5px}
-.support-close{background:transparent;border:1px solid rgba(255,255,255,.28);color:var(--white);border-radius:7px;padding:5px 10px;cursor:pointer;font-size:13px}
-.support-widget-body{padding:15px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.support-widget-header{background:var(--navy2);color:var(--white);padding:12px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.support-widget-header strong{color:var(--goldlight);font-family:var(--font-serif);font-size:17px;display:block;line-height:1.1}
+.support-widget-header small{color:var(--muted);font-size:11px}
+.support-close{background:transparent;border:1px solid var(--line);color:var(--ink-soft);border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+.support-widget-body{padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 
 /* LIVE CHAT & ATTACHMENTS */
-.chat-messages{height:260px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f7f9fc;border:1px solid #dce2eb;border-radius:10px;padding:12px;margin:10px 0}
-.chat-message{padding:10px 13px;border-radius:10px;margin:9px 0;max-width:86%;overflow-wrap:anywhere;font-size:14px}
-.chat-message.customer{background:#e7eef9;margin-left:auto}
-.chat-message.admin{background:#fdf2d7;border:1px solid #ecd69f;margin-right:auto}
-.chat-message small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.chat-compose{display:flex;gap:7px;align-items:center}
-.chat-compose input[type="text"]{flex:1;min-width:0;padding:11px;border:1px solid #ccd4df;border-radius:8px;font-size:16px}
-.attach-btn{background:#eef2f7;color:var(--navy);border:1px solid #ccd4df;padding:10px 11px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;white-space:nowrap;min-height:42px}
-.attach-btn:hover{background:#e2e8f0}
-.attachment-preview{background:#f0f4f9;border:1px solid #d0dae6;border-radius:7px;padding:6px 10px;font-size:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.attachment-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(7,18,34,.06);border:1px solid rgba(7,18,34,.18);border-radius:6px;padding:6px 10px;margin-top:7px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer}
-.attachment-pill:hover{background:rgba(7,18,34,.13)}
-.chat-thread{display:block;width:100%;text-align:left;padding:13px;border:1px solid #dce2eb;border-radius:10px;background:var(--white);margin:8px 0;cursor:pointer;color:var(--ink);transition:border-color .15s ease}
-.chat-thread.active{border:2px solid var(--gold);background:#fffdf7}
-.chat-thread p{margin:4px 0}
-.location-badge{display:inline-block;background:#eef3fa;color:#1e3a5f;border:1px solid #cbd7e6;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;margin-top:4px}
-.typing-indicator{font-size:12px;font-style:italic;color:var(--success);font-weight:700;padding:4px 2px;min-height:22px}
+.chat-messages{height:250px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--navy);border:1px solid var(--line);border-radius:9px;padding:11px;margin:10px 0}
+.chat-message{padding:9px 12px;border-radius:9px;margin:8px 0;max-width:86%;overflow-wrap:anywhere;font-size:13.5px}
+.chat-message.customer{background:#152844;color:var(--white);margin-left:auto}
+.chat-message.admin{background:var(--gold-tint);border:1px solid var(--gold-border);color:var(--white);margin-right:auto}
+.chat-message small{display:block;color:var(--muted);font-size:10.5px;margin-top:4px}
+.chat-compose{display:flex;gap:6px;align-items:center}
+.chat-compose input[type="text"]{flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:8px;background:var(--navy);color:var(--white);font-size:16px}
+.attach-btn{background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);padding:9px 11px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap;min-height:40px}
+.attach-btn:hover{border-color:var(--gold-border);color:var(--white)}
+.attachment-preview{background:var(--navy);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12px;color:var(--ink-soft);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.attachment-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:1px solid var(--line);border-radius:6px;padding:5px 9px;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--goldlight);cursor:pointer}
+.attachment-pill:hover{border-color:var(--gold-border)}
+.chat-thread{display:block;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--navy);margin:7px 0;cursor:pointer;color:var(--ink)}
+.chat-thread.active{border:1.5px solid var(--gold);background:var(--surface-2)}
+.chat-thread p{margin:3px 0}
+.location-badge{display:inline-block;background:rgba(255,255,255,0.05);color:var(--ink-soft);border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:10.5px;font-weight:600;margin-top:4px}
+.typing-indicator{font-size:11.5px;font-style:italic;color:var(--success);font-weight:600;padding:3px 2px;min-height:20px}
 
 /* TABLET & SMALL LAPTOP */
 @media(max-width:900px){
@@ -641,55 +635,58 @@ flex-direction:column
 /* IPHONE & MOBILE PORTRAIT */
 @media(max-width:600px){
 header{
-padding:calc(12px + var(--sat)) calc(4.5% + var(--sar)) 12px calc(4.5% + var(--sal));
-gap:10px
+padding:calc(10px + var(--sat)) calc(4.5% + var(--sar)) 10px calc(4.5% + var(--sal));
+gap:8px
 }
-.brand{font-size:19px;gap:9px}
-.logo{width:33px;height:33px;font-size:18px}
-.brand small{font-size:8.5px;letter-spacing:3px}
+.brand{font-size:17px;gap:8px}
+.logo{width:30px;height:30px;font-size:15px}
+.brand small{font-size:8px;letter-spacing:2.8px}
 nav{
 width:100%;
 justify-content:space-between;
-gap:6px;
-font-size:12px;
+gap:4px;
+font-size:11.5px;
 padding-top:6px;
-border-top:1px solid rgba(255,255,255,.08)
+border-top:1px solid var(--line)
 }
-nav .btn{padding:8px 12px;font-size:12px;min-height:36px}
-.hero{padding:64px calc(5% + var(--sar)) 64px calc(5% + var(--sal));min-height:410px}
-.hero h1{font-size:35px;margin:14px 0}
-.hero p{font-size:15px;margin-bottom:24px}
+nav .btn{padding:6px 10px;font-size:11.5px;min-height:32px}
+.actual-notice{font-size:10.5px;padding:7px 12px}
+.hero{padding:56px calc(5% + var(--sar)) 56px calc(5% + var(--sal));min-height:380px}
+.hero h1{font-size:33px;margin:12px 0}
+.hero p{font-size:14.5px;margin-bottom:20px}
 .hero-buttons{flex-direction:column}
 .hero-buttons .btn{width:100%}
-section{padding:48px calc(4.5% + var(--sar)) 48px calc(4.5% + var(--sal))}
-.plans,.account-grid,.feature-grid,.how-grid,.about-pillars,.security-overview-grid{grid-template-columns:1fr;gap:15px}
+section{padding:44px calc(4.5% + var(--sar)) 44px calc(4.5% + var(--sal))}
+.plans,.account-grid,.feature-grid,.how-grid,.about-pillars,.security-overview-grid{grid-template-columns:1fr;gap:14px}
 .plan.featured{transform:none}
-.section-heading h2{font-size:28px}
-.cta h2{font-size:28px}
-#accountArea{padding:32px calc(4.5% + var(--sar)) calc(85px + var(--sab)) calc(4.5% + var(--sal))}
+.section-heading h2{font-size:26px}
+.cta h2{font-size:26px}
+#accountArea{padding:24px calc(4.5% + var(--sar)) calc(80px + var(--sab)) calc(4.5% + var(--sal))}
+.account-heading h2{font-size:26px}
 .account-heading{align-items:stretch}
 .account-heading-actions{width:100%}
-.account-heading-actions .btn{flex:1;padding:10px 12px;font-size:13px}
-.panel{padding:22px 16px}
-.balance-card{padding:20px 16px}
-.balance-value{font-size:28px}
-.admin-stats{grid-template-columns:1fr 1fr;gap:10px}
-.admin-stats .balance-card{padding:14px 12px}
-.admin-stats .balance-value{font-size:23px}
+.account-heading-actions .btn{flex:1;padding:8px 10px;font-size:12px;min-height:36px}
+.panel{padding:18px 14px}
+.balance-card{padding:15px 16px;margin-bottom:12px}
+.balance-value{font-size:23px}
+.admin-stats{grid-template-columns:1fr 1fr;gap:8px}
+.admin-stats .balance-card{padding:12px}
+.admin-stats .balance-value{font-size:20px}
 .admin-actions{flex-direction:column}
 .admin-actions .btn{width:100%}
-.how-summary{padding:18px 16px}
+.how-summary{padding:16px 14px}
 .how-summary .btn{width:100%}
-.modal-card{padding:22px 16px}
+.modal-card{padding:20px 15px}
 .modal-actions{flex-direction:column-reverse}
+.support-launcher{padding:8px 13px;font-size:12px;bottom:calc(14px + var(--sab));right:calc(14px + var(--sar))}
 .support-widget{
-right:calc(12px + var(--sar));
-left:calc(12px + var(--sal));
-bottom:calc(72px + var(--sab));
+right:calc(10px + var(--sar));
+left:calc(10px + var(--sal));
+bottom:calc(62px + var(--sab));
 width:auto;
 max-width:none
 }
-.chat-messages{height:220px}
+.chat-messages{height:210px}
 }
 </style>
 </head>
@@ -737,7 +734,7 @@ Platform Preview Environment • Allocations, and performance metrics displayed 
 <div class="plans" id="homepagePlans">
 <p>Loading investment plans...</p>
 </div>
-<p class="muted" style="text-align:center;margin-top:22px">
+<p class="muted" style="text-align:center;margin-top:20px">
 All amounts and hypothetical projections are demonstration figures, not investment offers or promises of returns.
 </p>
 </section>
@@ -745,8 +742,8 @@ All amounts and hypothetical projections are demonstration figures, not investme
 <section class="features" id="about">
 <div class="section-heading">
 <div class="eyebrow">ABOUT BLOCKVEST CAPITAL</div>
-<h2 style="color:white">Clarity, Structure &amp; Digital Asset Insight</h2>
-<p style="color:#cbd5e1">Designed to make structured Bitcoin portfolio modeling transparent, intuitive, and accessible.</p>
+<h2>Clarity, Structure &amp; Digital Asset Insight</h2>
+<p>Designed to make structured Bitcoin portfolio modeling transparent, intuitive, and accessible.</p>
 </div>
 
 <div class="about-story">
@@ -833,7 +830,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 
 <section id="authArea" class="hidden">
 <div class="auth-wrap panel">
-<div class="section-heading" style="margin-bottom:24px">
+<div class="section-heading" style="margin-bottom:20px">
 <div class="eyebrow">BLOCKVEST CAPITAL</div>
 <h2 id="authTitle">Welcome Back</h2>
 <p>Access your investment account.</p>
@@ -858,8 +855,8 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <button class="btn" id="authSubmit" type="submit" style="width:100%">Sign In</button>
 <p id="authMessage" class="form-message" role="status"></p>
 </form>
-<p class="muted" style="margin-top:18px">Protected by encrypted session authentication and 4-digit withdrawal PIN controls.</p>
-<button class="btn btn-outline" style="color:var(--navy);margin-top:15px;width:100%" onclick="backHome()">← Back to Home</button>
+<p class="muted" style="margin-top:16px">Protected by encrypted session authentication and 4-digit withdrawal PIN controls.</p>
+<button class="btn btn-outline" style="margin-top:14px;width:100%" onclick="backHome()">← Back to Home</button>
 </div>
 </section>
 
@@ -867,8 +864,8 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 
 <div id="adminArea" class="hidden">
 <div class="panel admin-panel">
-<div class="eyebrow" style="color:#926e24">ADMINISTRATION</div>
-<h2 style="font-family:var(--font-serif);font-size:32px;color:var(--navy);margin-top:5px">BlockVest Admin Dashboard</h2>
+<div class="eyebrow">ADMINISTRATION</div>
+<h2 style="font-family:var(--font-serif);font-size:30px;color:var(--white);margin-top:4px">BlockVest Admin Dashboard</h2>
 <p class="muted">Administrator: blockvestcapital51@gmail.com</p>
 <div class="demo-warning">
 Administrative Console • Review and approve client deposit requests, maturity withdrawal requests, and support inquiries.
@@ -881,14 +878,14 @@ Administrative Console • Review and approve client deposit requests, maturity 
 <div class="balance-card"><small>REJECTED</small><div class="balance-value" id="adminRejected">0</div></div>
 </div>
 
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px">
 <h3 style="margin:0">All Customer Deposit Requests</h3>
 <button class="btn" type="button" onclick="loadAdminRequests()">Refresh Requests</button>
 </div>
 <ul class="data-list" id="adminRequestList"><li>Loading requests...</li></ul>
 <p id="adminMessage" class="form-message" role="status"></p>
 
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0 15px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px">
 <h3 style="margin:0">Customer Withdrawal Requests</h3>
 <button class="btn" type="button" onclick="loadAdminWithdrawals()">Refresh Withdrawals</button>
 </div>
@@ -897,16 +894,16 @@ Administrative Console • Review and approve client deposit requests, maturity 
 <p id="adminWithdrawalMessage" class="form-message" role="status"></p>
 
 <!-- ADMIN SUPPORT INBOX -->
-<div style="margin-top:30px">
+<div style="margin-top:26px">
 <h3>Customer Live Chat Inbox</h3>
 <p class="muted">View customer locations, live typing status, private attachments, and reply to conversations.</p>
-<button class="btn" type="button" onclick="loadAdminChatThreads()">Refresh Conversations</button>
+<button class="btn" type="button" style="margin-top:10px" onclick="loadAdminChatThreads()">Refresh Conversations</button>
 
-<div id="adminChatThreads" style="margin-top:15px">
+<div id="adminChatThreads" style="margin-top:12px">
 Loading conversations...
 </div>
 
-<div class="panel" style="margin-top:15px">
+<div class="panel" style="margin-top:14px">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
 <div>
 <h3 id="adminChatTitle" style="margin-bottom:4px">Select a customer conversation</h3>
@@ -927,7 +924,7 @@ Loading conversations...
 <form id="adminChatForm">
 <div class="chat-compose">
 <input type="file" id="adminChatFile" class="hidden" onchange="handleAttachmentSelected('admin',this)">
-<button type="button" class="attach-btn" id="adminAttachBtn" onclick="document.getElementById('adminChatFile').click()" disabled title="Attach private file">📎</button>
+<button type="button" class="attach-btn" id="adminAttachBtn" onclick="document.getElementById('adminChatFile').click()" disabled title="Attach private file"></button>
 <input type="text" id="adminChatInput" maxlength="2000" placeholder="Reply to customer..." disabled>
 <button class="btn" id="adminChatSend" type="submit" disabled>Send</button>
 </div>
@@ -958,9 +955,9 @@ Loading conversations...
 
 <div class="balance-card">
 <small>PROFIT ACCUMULATED SO FAR</small>
-<div class="balance-value" id="profileActualProfit">$0.00</div>
+<div class="balance-value" id="profileActualProfit" style="color:var(--success)">$0.00</div>
 <small>Estimated accrual; actual settlement values reflect schedule rates.</small>
-<hr style="border:0;border-top:1px solid rgba(200,164,86,0.28);margin:16px 0">
+<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
 <small>ACTUAL CURRENT TOTAL</small>
 <div class="balance-value" id="profileActualTotal">$0.00</div>
 <small id="profileSimulationCount">Based on Your Investments.</small>
@@ -987,16 +984,16 @@ Loading conversations...
 
 <div class="panel deposit-panel hidden" id="depositPanel">
 <h3>Bitcoin Deposit</h3>
-<p class="muted">Selected plan: <strong id="depositPlanName">—</strong></p>
-<p class="muted">Amount: <strong id="depositAmount">$0.00</strong></p>
+<p class="muted">Selected plan: <strong id="depositPlanName" style="color:var(--white)">—</strong></p>
+<p class="muted">Amount: <strong id="depositAmount" style="color:var(--goldlight)">$0.00</strong></p>
 <div class="demo-warning"><strong>IMPORTANT:</strong> Kindly make your payment to the below Bitcoin wallet address. Your investment plan begins as soon as payment is received and verified.</div>
-<p><strong>Bitcoin Wallet Address</strong></p>
+<p style="font-size:13px;font-weight:600">Bitcoin Wallet Address</p>
 <div class="wallet-label" id="walletLabel">bc1qwy7sfw0vfrh3rfd7rk2v62avzkc95pvxn8465u</div>
 <button class="btn" type="button" style="width:100%" onclick="copyWalletLabel()">Copy Wallet Address</button>
 <p id="copyMessage" class="form-message" role="status"></p>
-<p class="muted" style="margin-top:15px">Submitting the button below registers a pending deposit request for verification.</p>
-<button class="btn" id="depositSubmit" type="button" style="width:100%;margin-top:15px" onclick="submitDemoDeposit()">Submit Deposit Request</button>
-<button class="btn btn-outline" type="button" style="color:var(--navy);margin-top:10px;width:100%" onclick="cancelDemoDeposit()">Cancel</button>
+<p class="muted" style="margin-top:12px">Submitting the button below registers a pending deposit request for verification.</p>
+<button class="btn" id="depositSubmit" type="button" style="width:100%;margin-top:12px" onclick="submitDemoDeposit()">Submit Deposit Request</button>
+<button class="btn btn-outline" type="button" style="margin-top:8px;width:100%" onclick="cancelDemoDeposit()">Cancel</button>
 <p id="depositMessage" class="form-message" role="status"></p>
 </div>
 
@@ -1028,7 +1025,7 @@ Loading conversations...
 <div class="panel hidden" id="accountSecurityPanel" style="grid-column:1 / -1">
 <div class="panel-header-row">
 <div>
-<div class="eyebrow" style="color:#8a6416;margin-bottom:2px">ACCOUNT SECURITY &amp; AUTHORIZATION</div>
+<div class="eyebrow" style="margin-bottom:2px">ACCOUNT SECURITY &amp; AUTHORIZATION</div>
 <h3 style="margin:0">Security Overview &amp; Withdrawal PIN</h3>
 </div>
 <button type="button" class="btn btn-sm btn-navy-outline" onclick="toggleAccountSecurityPanel(false)">✕ Close</button>
@@ -1065,7 +1062,7 @@ Loading conversations...
 </li>
 </ul>
 
-<div id="nameSetup" class="hidden" style="margin-top:14px">
+<div id="nameSetup" class="hidden" style="margin-top:12px">
 <div class="demo-warning" style="margin:0 0 10px">Complete your account holder profile by saving your full legal name below.</div>
 <form id="nameSetupForm">
 <div class="field">
@@ -1087,7 +1084,7 @@ Loading conversations...
 <div class="security-card-header">
 <div>
 <h4 id="pinFormHeading">Configure 4-Digit Withdrawal PIN</h4>
-<p class="muted" id="pinFormSubtext" style="margin-top:4px;font-size:12.5px">Establish a personal 4-digit PIN required to authorize all matured investment withdrawals.</p>
+<p class="muted" id="pinFormSubtext" style="margin-top:4px;font-size:12px">Establish a personal 4-digit PIN required to authorize all matured investment withdrawals.</p>
 </div>
 </div>
 
@@ -1136,9 +1133,9 @@ Loading conversations...
 <div id="withdrawalPinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
 <div class="modal-card">
 <div class="modal-security-header">
-<div class="modal-shield">🔐</div>
+<div class="modal-shield"></div>
 <div>
-<div class="eyebrow" style="color:#8a6416;font-size:11px">WITHDRAWAL AUTHORIZATION</div>
+<div class="eyebrow" style="font-size:10px">WITHDRAWAL AUTHORIZATION</div>
 <h3 id="pinModalTitle">Verify Security PIN</h3>
 </div>
 </div>
@@ -1162,7 +1159,7 @@ Loading conversations...
 </div>
 <p id="verifyPinMessage" class="form-message" style="text-align:center" role="status"></p>
 <div class="modal-actions">
-<button type="button" class="btn btn-outline" style="color:var(--navy)" onclick="closeWithdrawalPinModal()">Cancel</button>
+<button type="button" class="btn btn-outline" onclick="closeWithdrawalPinModal()">Cancel</button>
 <button type="submit" class="btn" id="verifyPinSubmitBtn">Authorize Withdrawal</button>
 </div>
 </form>
@@ -1171,7 +1168,7 @@ Loading conversations...
 
 <!-- HIDDEN-UNTIL-CLICK LIVE SUPPORT LAUNCHER & WIDGET (CUSTOMER ONLY) -->
 <button type="button" id="supportLauncher" class="support-launcher hidden" onclick="toggleSupportWidget(true)">
-<span>💬</span>
+<span></span>
 <span>Live Support</span>
 </button>
 
@@ -1222,7 +1219,7 @@ Loading conversations...
 <form id="customerChatForm">
 <div class="chat-compose">
 <input type="file" id="customerChatFile" class="hidden" onchange="handleAttachmentSelected('customer',this)">
-<button type="button" class="attach-btn" onclick="document.getElementById('customerChatFile').click()" title="Attach private file">📎</button>
+<button type="button" class="attach-btn" onclick="document.getElementById('customerChatFile').click()" title="Attach private file"></button>
 <input type="text" id="customerChatInput" maxlength="2000" placeholder="Type your message...">
 <button class="btn btn-sm" id="customerChatSend" type="submit">Send</button>
 </div>
@@ -2071,7 +2068,7 @@ container.textContent="No active investment plans available.";
 return;
 }
 
-const icons=["★","◆","◇","♛","♦","♕","✦","♜","♔"];
+const icons=["★","◆","◇","♛","","♕","✦","♜","♔"];
 container.replaceChildren();
 
 availablePlans.forEach((plan,index)=>{
@@ -2102,8 +2099,8 @@ price.textContent=money(minAmt)+" – "+
 (plan.maximum_amount===null?"Unlimited":money(plan.maximum_amount));
 
 const profitHighlight=document.createElement("p");
-profitHighlight.style.color="#146c43";
-profitHighlight.style.fontWeight="bold";
+profitHighlight.style.color="var(--success)";
+profitHighlight.style.fontWeight="600";
 profitHighlight.style.margin="6px 0";
 profitHighlight.textContent="Hypothetical Profit (at "+money(minAmt)+"): +"+money(sampleProfit);
 
@@ -2229,6 +2226,7 @@ const previousRequest=getLatestWithdrawal(item.id);
 
 const li=document.createElement("li");
 const title=document.createElement("strong");
+title.style.color="var(--white)";
 title.textContent=item.investment_plans?.name||"Investment Plan";
 
 li.append(title,document.createElement("br"));
@@ -2329,6 +2327,7 @@ list.replaceChildren();
 customerWithdrawalCache.forEach(item=>{
 const li=document.createElement("li");
 const title=document.createElement("strong");
+title.style.color="var(--white)";
 title.textContent="Withdrawal Request";
 
 li.append(title,document.createElement("br"));
@@ -2439,6 +2438,7 @@ list.replaceChildren();
 data.forEach(item=>{
 const li=document.createElement("li");
 const strong=document.createElement("strong");
+strong.style.color="var(--white)";
 const cleanType=(item.transaction_type||"Investment")
 .replaceAll("_"," ")
 .replace(/demo investment/gi,"Investment");
@@ -2486,6 +2486,7 @@ list.replaceChildren();
 data.forEach(item=>{
 const li=document.createElement("li");
 const title=document.createElement("strong");
+title.style.color="var(--white)";
 title.textContent=item.investment_plans?.name||"Investment Plan";
 
 li.append(title,document.createElement("br"));
@@ -2691,6 +2692,7 @@ const card=document.createElement("li");
 card.className="admin-request";
 
 const heading=document.createElement("strong");
+heading.style.color="var(--white)";
 heading.textContent=item.investment_plans?.name||"Investment Plan";
 
 const customer=document.createElement("p");
@@ -2790,6 +2792,7 @@ const card=document.createElement("li");
 card.className="withdrawal-card";
 
 const heading=document.createElement("strong");
+heading.style.color="var(--white)";
 heading.textContent="Withdrawal Request";
 
 const customer=document.createElement("p");
@@ -2954,11 +2957,11 @@ return;
 
 if(role==="admin"){
 pendingAdminFile=file;
-document.getElementById("adminAttachmentName").textContent=`📎 ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+document.getElementById("adminAttachmentName").textContent=` ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
 document.getElementById("adminAttachmentPreview").classList.remove("hidden");
 }else{
 pendingCustomerFile=file;
-document.getElementById("customerAttachmentName").textContent=`📎 ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+document.getElementById("customerAttachmentName").textContent=` ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
 document.getElementById("customerAttachmentPreview").classList.remove("hidden");
 }
 }
@@ -3274,10 +3277,10 @@ heading.textContent=name+(profile?.email&&profile?.full_name?` (${profile.email}
 
 const locBadge=document.createElement("div");
 locBadge.className="location-badge";
-locBadge.textContent="📍 "+loc;
+locBadge.textContent=" "+loc;
 
 const parsedLatest=parseMessageAndAttachment(latest.message||"");
-const previewText=parsedLatest.text||(parsedLatest.attachment?`📎 ${parsedLatest.attachment.name}`:"");
+const previewText=parsedLatest.text||(parsedLatest.attachment?` ${parsedLatest.attachment.name}`:"");
 
 const preview=document.createElement("p");
 preview.className="muted";
@@ -3303,7 +3306,7 @@ container.append(button);
 
 if(selectedChatUserId){
 const activeLoc=customerLocationsByUserId.get(selectedChatUserId)||"Location pending";
-document.getElementById("adminChatCustomerMeta").textContent="📍 Customer Location: "+activeLoc;
+document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
 }
 }
 
@@ -3313,7 +3316,7 @@ selectedChatName=name;
 
 document.getElementById("adminChatTitle").textContent="Conversation with "+name;
 const activeLoc=customerLocationsByUserId.get(userId)||"Location pending";
-document.getElementById("adminChatCustomerMeta").textContent="📍 Customer Location: "+activeLoc;
+document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
 
 document.getElementById("adminChatInput").disabled=false;
 document.getElementById("adminChatSend").disabled=false;
