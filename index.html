@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="BlockVest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#060e1a">
-<meta name="description" content="BlockVest Capital — Private institutional Bitcoin investment and digital asset portfolio platform.">
+<meta name="description" content="BlockVest Capital — Private digital asset allocation, 7-day cycle tracking, and PIN-protected maturity settlement platform.">
 <title>BlockVest Capital | Private Digital Asset Desk</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +222,7 @@ margin:16px 0 18px
 
 /* SECTIONS & HEADINGS */
 section{padding:68px calc(6% + var(--sar)) 68px calc(6% + var(--sal))}
+#plans{scroll-margin-top:80px}
 .section-heading{text-align:center;max-width:640px;margin:0 auto 38px}
 .section-heading h2{
 font-family:var(--font-serif);
@@ -283,6 +284,32 @@ font-weight:800;
 border-radius:10px 10px 0 0
 }
 .plan.featured .plan-icon{margin-top:18px}
+
+/* TRANSPARENT CYCLE MATH & SETTLEMENT NOTE */
+.cycle-math-box{
+max-width:1200px;
+margin:24px auto 0;
+background:var(--surface);
+border:1px solid var(--line);
+border-left:3px solid var(--gold);
+border-radius:10px;
+padding:18px 20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px
+}
+.cycle-math-item strong{
+display:block;
+color:var(--white);
+font-size:13px;
+margin-bottom:4px
+}
+.cycle-math-item span{
+color:var(--muted);
+font-size:12.5px;
+line-height:1.55;
+display:block
+}
 
 /* ABOUT & HOW IT WORKS */
 .features{
@@ -391,6 +418,36 @@ color:var(--ink-soft)
 .panel h3{font-family:var(--font-serif);font-size:22px;color:var(--white);margin-bottom:12px}
 .panel-header-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .panel-header-row h3{margin-bottom:0}
+
+/* DASHBOARD VIEW TABS (OVERVIEW / LEDGER & HISTORY) */
+.dashboard-tabs{
+display:inline-flex;
+gap:6px;
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:10px;
+padding:4px;
+margin-bottom:18px
+}
+.dashboard-tab-btn{
+background:transparent;
+border:1px solid transparent;
+color:var(--muted);
+padding:8px 14px;
+border-radius:7px;
+font-family:var(--font-sans);
+font-size:12.5px;
+font-weight:600;
+cursor:pointer;
+min-height:36px;
+transition:all .15s ease
+}
+.dashboard-tab-btn:hover{color:var(--white)}
+.dashboard-tab-btn.active{
+background:var(--gold-tint);
+border-color:var(--gold-border);
+color:var(--goldlight)
+}
 
 /* REFINED INSTITUTIONAL BALANCE CARDS */
 .balance-card{
@@ -532,7 +589,7 @@ transition:border-color .15s ease
 }
 .pin-digit:focus{outline:none;border-color:var(--gold)}
 
-/* WITHDRAWAL PIN VERIFICATION MODAL */
+/* MODALS (WITHDRAWAL PIN & NATIVE POPUP REPLACEMENTS) */
 .modal-backdrop{
 position:fixed;
 inset:0;
@@ -545,6 +602,7 @@ align-items:center;
 justify-content:center;
 padding:calc(18px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal))
 }
+#uiDialogModal{z-index:1300}
 .modal-card{
 background:var(--surface);
 border:1px solid var(--line-strong);
@@ -629,7 +687,7 @@ flex-direction:column
 @media(max-width:900px){
 .plans{grid-template-columns:repeat(2,1fr)}
 .admin-stats{grid-template-columns:repeat(2,1fr)}
-.security-overview-grid{grid-template-columns:1fr}
+.security-overview-grid,.cycle-math-box{grid-template-columns:1fr}
 }
 
 /* IPHONE & MOBILE PORTRAIT */
@@ -657,7 +715,7 @@ nav .btn{padding:6px 10px;font-size:11.5px;min-height:32px}
 .hero-buttons{flex-direction:column}
 .hero-buttons .btn{width:100%}
 section{padding:44px calc(4.5% + var(--sar)) 44px calc(4.5% + var(--sal))}
-.plans,.account-grid,.feature-grid,.how-grid,.about-pillars,.security-overview-grid{grid-template-columns:1fr;gap:14px}
+.plans,.account-grid,.feature-grid,.how-grid,.about-pillars,.security-overview-grid,.cycle-math-box{grid-template-columns:1fr;gap:14px}
 .plan.featured{transform:none}
 .section-heading h2{font-size:26px}
 .cta h2{font-size:26px}
@@ -666,6 +724,7 @@ section{padding:44px calc(4.5% + var(--sar)) 44px calc(4.5% + var(--sal))}
 .account-heading{align-items:stretch}
 .account-heading-actions{width:100%}
 .account-heading-actions .btn{flex:1;padding:8px 10px;font-size:12px;min-height:36px}
+.dashboard-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
 .panel{padding:18px 14px}
 .balance-card{padding:15px 16px;margin-bottom:12px}
 .balance-value{font-size:23px}
@@ -700,7 +759,7 @@ max-width:none
 </a>
 <nav>
 <a href="#homePage" onclick="navigateToSection('homePage',event)">Home</a>
-<a href="#homepagePlans" onclick="navigateToSection('homepagePlans',event)">Plans</a>
+<a href="#plans" onclick="navigateToSection('plans',event)">Plans</a>
 <a href="#how" onclick="navigateToSection('how',event)">How It Works</a>
 <a href="#about" onclick="navigateToSection('about',event)">About</a>
 <button class="btn" id="navAuth" onclick="openAuth()">Sign In / Register</button>
@@ -708,7 +767,7 @@ max-width:none
 </header>
 
 <div class="actual-notice">
-Platform Preview Environment • Allocations, and performance metrics displayed in this workspace are 100% accurate, deposits or cryptocurrency transfers are processed in this mode
+Platform Preview Environment • Allocations, balances, and performance metrics are tracked in real time; transfers and settlements follow preview desk workflows.
 </div>
 
 <main id="homePage">
@@ -717,9 +776,9 @@ Platform Preview Environment • Allocations, and performance metrics displayed 
 <div class="hero-content">
 <div class="eyebrow">DIGITAL ASSET INVESTMENT EXPERIENCE</div>
 <h1>A clearer way to explore <span>Bitcoin investing.</span></h1>
-<p>Explore digital asset investment plans and track your actual portfolio in one convenient place.</p>
+<p>Explore structured digital asset plans, monitor seven-day accrual schedules, and manage your portfolio from one workspace.</p>
 <div class="hero-buttons">
-<a href="#homepagePlans" class="btn" onclick="navigateToSection('homepagePlans',event)">Explore Plans →</a>
+<a href="#plans" class="btn" onclick="navigateToSection('plans',event)">Explore Plans →</a>
 <button class="btn btn-outline" id="heroActionBtn" onclick="openAuth();showRegister()">Create Account</button>
 </div>
 </div>
@@ -729,13 +788,27 @@ Platform Preview Environment • Allocations, and performance metrics displayed 
 <div class="section-heading">
 <div class="eyebrow">EXPLORE YOUR OPTIONS</div>
 <h2>Our Investment Plans</h2>
-<p>Explore all nine actual tiers. Each has a seven-day investment period.</p>
+<p>Compare all nine structured tiers. Each allocation follows a standard seven-day cycle.</p>
 </div>
 <div class="plans" id="homepagePlans">
 <p>Loading investment plans...</p>
 </div>
-<p class="muted" style="text-align:center;margin-top:20px">
-All amounts and hypothetical projections are demonstration figures, not investment offers or promises of returns.
+<div class="cycle-math-box">
+<div class="cycle-math-item">
+<strong>7-Day Schedule Calculation</strong>
+<span>Each active allocation tracks linear accrual across a 7-day window toward a 2.4995× maturity schedule multiplier (149.95% schedule return at completion).</span>
+</div>
+<div class="cycle-math-item">
+<strong>Platform &amp; Network Terms</strong>
+<span>BlockVest Capital does not charge hidden performance fees inside the schedule model; standard Bitcoin/USDT network transfer fees apply on external wallet transfers.</span>
+</div>
+<div class="cycle-math-item">
+<strong>Maturity &amp; Rejection Handling</strong>
+<span>Withdrawal requests unlock once the 7-day timer finishes and pass your 4-digit PIN. Rejected deposit or withdrawal requests leave principal intact and log an administrator note.</span>
+</div>
+</div>
+<p class="muted" style="text-align:center;margin-top:18px">
+All amounts and return projections are illustrative schedule figures for platform modeling and do not constitute guaranteed returns or financial advice.
 </p>
 </section>
 
@@ -751,7 +824,7 @@ All amounts and hypothetical projections are demonstration figures, not investme
 <strong>BlockVest Capital</strong> was created to bridge the gap between institutional-style portfolio presentation and everyday digital asset exploration. Navigating cryptocurrency allocation strategies can often feel fragmented or overly technical—our platform brings tiered capital modeling, live timeline tracking, and transparent ledger reporting together in one disciplined environment.
 </p>
 <p>
-Whether you are evaluating entry-level allocations or institutional-scale portfolios, BlockVest Capital operates as a fully interactive investment environment. Explore the complete investment lifecycle—from deposit workflows and seven-day accrual schedules to maturity settlement requests—with full transparency.
+Whether you are evaluating entry-level allocations or larger portfolio tiers, BlockVest Capital brings deposit workflows, seven-day accrual schedules, and maturity settlement requests together with clear status visibility.
 </p>
 </div>
 
@@ -793,7 +866,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="section-heading">
 <div class="eyebrow">STEP-BY-STEP PROCESS</div>
 <h2>How It Works</h2>
-<p>Follow three straightforward steps to explore plans, actual allocation, and track seven-day maturity.</p>
+<p>Follow three straightforward steps to choose a tier, submit a deposit request, and track seven-day maturity.</p>
 </div>
 <div class="how-grid">
 <div class="step">
@@ -805,7 +878,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 <div class="step">
 <div class="step-number">02</div>
 <h3>Select a Plan &amp; Submit a Request</h3>
-<p>Compare our nine tiers, enter an illustrative USD amount within your chosen bracket, and submit a Bitcoin deposit request.</p>
+<p>Compare our nine tiers, enter a USD amount within your chosen bracket, and submit a Bitcoin deposit request.</p>
 <div class="step-detail"><strong>What happens next:</strong> An administrator reviews and activates your request.</div>
 </div>
 <div class="step">
@@ -817,7 +890,7 @@ Whether you are evaluating entry-level allocations or institutional-scale portfo
 </div>
 <div class="how-summary">
 <p><strong>Ready to see it in action?</strong> Browse the nine tiers above or open your account now to manage your seven-day investment lifecycle.</p>
-<a href="#homepagePlans" class="btn" onclick="navigateToSection('homepagePlans',event)">View All 9 Plans →</a>
+<a href="#plans" class="btn" onclick="navigateToSection('plans',event)">View All 9 Plans →</a>
 </div>
 </section>
 
@@ -960,14 +1033,19 @@ Loading conversations...
 <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
 <small>ACTUAL CURRENT TOTAL</small>
 <div class="balance-value" id="profileActualTotal">$0.00</div>
-<small id="profileSimulationCount">Based on Your Investments.</small>
+<small id="profileSimulationCount">Based on your investments.</small>
 </div>
 
-<div class="account-grid">
+<div class="dashboard-tabs" role="tablist" aria-label="Account sections">
+<button type="button" class="dashboard-tab-btn active" id="tabOverviewBtn" onclick="switchDashboardTab('overview')">Allocations &amp; Deposit</button>
+<button type="button" class="dashboard-tab-btn" id="tabLedgerBtn" onclick="switchDashboardTab('ledger')">Requests &amp; Ledger</button>
+</div>
+
+<div id="dashboardOverviewTab" class="account-grid">
 
 <div class="panel">
 <h3>Request a Deposit</h3>
-<div class="demo-warning">Investment deposit — submit your allocation amount to initiate your selected plan.</div>
+<div class="demo-warning">Allocation request — choose a tier and enter a USD amount within its range to generate deposit instructions.</div>
 <form id="investmentForm">
 <div class="field">
 <label for="planSelect">Select Plan</label>
@@ -986,8 +1064,8 @@ Loading conversations...
 <h3>Bitcoin Deposit</h3>
 <p class="muted">Selected plan: <strong id="depositPlanName" style="color:var(--white)">—</strong></p>
 <p class="muted">Amount: <strong id="depositAmount" style="color:var(--goldlight)">$0.00</strong></p>
-<div class="demo-warning"><strong>IMPORTANT:</strong> Kindly make your payment to the below Bitcoin wallet address. Your investment plan begins as soon as payment is received and verified.</div>
-<p style="font-size:13px;font-weight:600">Bitcoin Wallet Address</p>
+<div class="demo-warning"><strong>IMPORTANT:</strong> Send only on the Bitcoin (BTC) network to the address below and verify every character before transferring. Your seven-day investment schedule begins once payment is confirmed and approved.</div>
+<p style="font-size:13px;font-weight:600">Bitcoin Wallet Address (BTC Mainnet)</p>
 <div class="wallet-label" id="walletLabel">bc1qwy7sfw0vfrh3rfd7rk2v62avzkc95pvxn8465u</div>
 <button class="btn" type="button" style="width:100%" onclick="copyWalletLabel()">Copy Wallet Address</button>
 <p id="copyMessage" class="form-message" role="status"></p>
@@ -1003,6 +1081,10 @@ Loading conversations...
 <ul class="data-list" id="investmentList"><li>Loading investments...</li></ul>
 </div>
 
+</div>
+
+<div id="dashboardLedgerTab" class="account-grid hidden">
+
 <div class="panel">
 <h3>Withdrawal Requests</h3>
 <p class="muted">Requests become available after the full seven-day period and require your personal 4-digit withdrawal PIN.</p>
@@ -1016,13 +1098,15 @@ Loading conversations...
 <ul class="data-list" id="depositRequestList"><li>Loading requests...</li></ul>
 </div>
 
-<div class="panel">
+<div class="panel" style="grid-column:1 / -1">
 <h3>Transaction History</h3>
 <ul class="data-list" id="transactionList"><li>Loading transactions...</li></ul>
 </div>
 
+</div>
+
 <!-- HIDDEN UNTIL CLICKED: STANDARD ACCOUNT SECURITY & 4-DIGIT WITHDRAWAL PIN OVERVIEW -->
-<div class="panel hidden" id="accountSecurityPanel" style="grid-column:1 / -1">
+<div class="panel hidden" id="accountSecurityPanel" style="margin-top:18px">
 <div class="panel-header-row">
 <div>
 <div class="eyebrow" style="margin-bottom:2px">ACCOUNT SECURITY &amp; AUTHORIZATION</div>
@@ -1125,7 +1209,6 @@ Loading conversations...
 </div>
 </div>
 </div>
-</div>
 
 </section>
 
@@ -1166,6 +1249,24 @@ Loading conversations...
 </div>
 </div>
 
+<!-- CUSTOM MODAL FOR CONFIRMATIONS & NOTICES (REPLACES NATIVE CONFIRM/ALERT) -->
+<div id="uiDialogModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="uiDialogTitle">
+<div class="modal-card">
+<div class="modal-security-header">
+<div class="modal-shield" id="uiDialogIcon"></div>
+<div>
+<div class="eyebrow" id="uiDialogEyebrow" style="font-size:10px">PLATFORM NOTICE</div>
+<h3 id="uiDialogTitle">Confirm Action</h3>
+</div>
+</div>
+<p class="muted" id="uiDialogBody" style="line-height:1.6"></p>
+<div class="modal-actions" id="uiDialogActions">
+<button type="button" class="btn btn-outline" id="uiDialogCancelBtn">Cancel</button>
+<button type="button" class="btn" id="uiDialogConfirmBtn">Confirm</button>
+</div>
+</div>
+</div>
+
 <!-- HIDDEN-UNTIL-CLICK LIVE SUPPORT LAUNCHER & WIDGET (CUSTOMER ONLY) -->
 <button type="button" id="supportLauncher" class="support-launcher hidden" onclick="toggleSupportWidget(true)">
 <span></span>
@@ -1202,6 +1303,12 @@ Loading conversations...
 <label for="supportContactSubject">How can we assist you?</label>
 <textarea id="supportContactSubject" rows="3" required placeholder="Describe your question or request..."></textarea>
 </div>
+<div class="field" style="margin:10px 0 12px">
+<label style="display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:12px;color:var(--muted);cursor:pointer">
+<input type="checkbox" id="supportShareLocationOptIn" style="width:auto;margin-top:2px">
+<span>Share approximate region/timezone with support desk to help route my request faster.</span>
+</label>
+</div>
 <button class="btn" id="supportContactSubmit" type="submit" style="width:100%">Start Live Chat</button>
 <p id="supportContactStatus" class="form-message" role="status"></p>
 </form>
@@ -1232,10 +1339,10 @@ Loading conversations...
 
 <footer>
 <div class="brand"><span class="logo">₿</span><span>BLOCKVEST<small>CAPITAL</small></span></div>
-<p>Digital asset investment platform.</p>
-<p>All balances, transactions and returns are visible.</p>
-<p>Bitcoin deposits, payouts, or USDT are fully accepted.</p>
-<p>© 2026 BlockVest Capital.</p>
+<p>BlockVest Capital — Structured digital asset allocation and portfolio tracking workspace.</p>
+<p>Balances, allocation schedules, deposit requests, and withdrawal records are displayed transparently in your account ledger.</p>
+<p>Supported settlement methods include Bitcoin (BTC) transfers and USDT where enabled for your account tier.</p>
+<p>© 2026 BlockVest Capital. All rights reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1247,7 +1354,13 @@ const SUPABASE_URL="https://gjwqohbtahnbqtugmxem.supabase.co";
 const SUPABASE_KEY="sb_publishable_N5AAoLo5NXN6SJ7pb1MbbA_MB6Ahxg1";
 
 if(!window.supabase){
-alert("Supabase library could not be loaded. Please refresh the page.");
+document.addEventListener("DOMContentLoaded",()=>{
+const el=document.getElementById("authMessage")||document.getElementById("investmentMessage");
+if(el){
+el.textContent="Unable to load connection service. Please refresh the page.";
+el.className="form-message error";
+}
+});
 throw new Error("Supabase library unavailable.");
 }
 
@@ -1285,7 +1398,7 @@ let selectedChatUserId=null;
 let selectedChatName="";
 let chatSending=false;
 let supportContactCompleted=false;
-let customerLocationLabel="Location unavailable";
+let customerLocationLabel="Region sharing not enabled";
 let customerLocationsByUserId=new Map();
 let typingBroadcastTimeout=null;
 let adminTypingClearTimers=new Map();
@@ -1307,6 +1420,82 @@ el.className="form-message "+(type||"");
 
 function isAdminEmail(){
 return currentUser?.email?.toLowerCase()===ADMIN_EMAIL;
+}
+
+/* CUSTOM MODAL DIALOGS (NO NATIVE ALERT / CONFIRM) */
+
+function showNoticeModal(title,bodyText,eyebrow="PLATFORM NOTICE",icon=""){
+return new Promise(resolve=>{
+const modal=document.getElementById("uiDialogModal");
+const cancelBtn=document.getElementById("uiDialogCancelBtn");
+const confirmBtn=document.getElementById("uiDialogConfirmBtn");
+
+document.getElementById("uiDialogEyebrow").textContent=eyebrow;
+document.getElementById("uiDialogTitle").textContent=title;
+document.getElementById("uiDialogBody").textContent=bodyText;
+document.getElementById("uiDialogIcon").textContent=icon;
+
+cancelBtn.classList.add("hidden");
+confirmBtn.textContent="OK";
+
+const cleanup=()=>{
+modal.classList.add("hidden");
+confirmBtn.removeEventListener("click",onOk);
+resolve(true);
+};
+
+const onOk=()=>cleanup();
+confirmBtn.addEventListener("click",onOk);
+modal.classList.remove("hidden");
+confirmBtn.focus();
+});
+}
+
+function showConfirmModal(title,bodyText,confirmLabel="Confirm",eyebrow="CONFIRMATION REQUIRED",icon=""){
+return new Promise(resolve=>{
+const modal=document.getElementById("uiDialogModal");
+const cancelBtn=document.getElementById("uiDialogCancelBtn");
+const confirmBtn=document.getElementById("uiDialogConfirmBtn");
+
+document.getElementById("uiDialogEyebrow").textContent=eyebrow;
+document.getElementById("uiDialogTitle").textContent=title;
+document.getElementById("uiDialogBody").textContent=bodyText;
+document.getElementById("uiDialogIcon").textContent=icon;
+
+cancelBtn.classList.remove("hidden");
+cancelBtn.textContent="Cancel";
+confirmBtn.textContent=confirmLabel;
+
+const cleanup=(result)=>{
+modal.classList.add("hidden");
+cancelBtn.removeEventListener("click",onCancel);
+confirmBtn.removeEventListener("click",onConfirm);
+resolve(result);
+};
+
+const onCancel=()=>cleanup(false);
+const onConfirm=()=>cleanup(true);
+
+cancelBtn.addEventListener("click",onCancel);
+confirmBtn.addEventListener("click",onConfirm);
+modal.classList.remove("hidden");
+confirmBtn.focus();
+});
+}
+
+/* DASHBOARD SECTION TABS */
+
+function switchDashboardTab(tabName){
+const overviewTab=document.getElementById("dashboardOverviewTab");
+const ledgerTab=document.getElementById("dashboardLedgerTab");
+const overviewBtn=document.getElementById("tabOverviewBtn");
+const ledgerBtn=document.getElementById("tabLedgerBtn");
+
+const showLedger=tabName==="ledger";
+if(overviewTab)overviewTab.classList.toggle("hidden",showLedger);
+if(ledgerTab)ledgerTab.classList.toggle("hidden",!showLedger);
+if(overviewBtn)overviewBtn.classList.toggle("active",!showLedger);
+if(ledgerBtn)ledgerBtn.classList.toggle("active",showLedger);
 }
 
 /* SEGMENTED 4-DIGIT PIN BOX HELPERS */
@@ -1498,7 +1687,7 @@ const payoutAmount=investment?money(Number(investment.amount_usd)*MULTIPLIER):"$
 
 document.getElementById("pinModalPayoutAmount").textContent=payoutAmount;
 document.getElementById("pinModalDesc").textContent=
-"Enter your personal 4-digit security PIN to authorize your matured profit withdrawal.";
+"Enter your personal 4-digit security PIN to authorize your matured settlement request.";
 
 clearPinGroup("verifyPinBox");
 message("verifyPinMessage","");
@@ -1630,13 +1819,21 @@ target.scrollIntoView({behavior:"smooth",block:"start"});
 }
 }
 
-/* CUSTOMER LOCATION RESOLUTION */
+/* OPT-IN CUSTOMER REGION / TIMEZONE RESOLUTION */
 
-async function detectAndPersistCustomerLocation(){
+async function shareCustomerRegionIfOptedIn(explicitOptIn=false){
 if(!currentUser)return;
 
+const checkbox=document.getElementById("supportShareLocationOptIn");
+const optedIn=explicitOptIn||(checkbox&&checkbox.checked)||(currentUser.user_metadata?.share_region===true);
+
+if(!optedIn){
+customerLocationLabel="Region sharing not enabled";
+return;
+}
+
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
-let resolved=tz?`Timezone: ${tz}`:"Location detected";
+let resolved=tz?`Timezone: ${tz}`:"Region shared";
 
 try{
 const controller=new AbortController();
@@ -1652,7 +1849,7 @@ resolved=parts.join(", ")+(geo.timezone?` (${geo.timezone})`:"");
 }
 }
 }catch(_err){
-// Fallback silently to timezone if third-party IP lookup is blocked
+// Fallback cleanly to timezone if external lookup is unavailable
 }
 
 customerLocationLabel=resolved;
@@ -1660,6 +1857,7 @@ customerLocationLabel=resolved;
 try{
 await blockVestSupabase.auth.updateUser({
 data:{
+share_region:true,
 last_known_location:resolved,
 location_updated_at:new Date().toISOString()
 }
@@ -1691,6 +1889,10 @@ document.getElementById("supportChatStep").classList.add("hidden");
 document.getElementById("supportContactStep").classList.remove("hidden");
 const nameInput=document.getElementById("supportContactName");
 const emailInput=document.getElementById("supportContactEmail");
+const optBox=document.getElementById("supportShareLocationOptIn");
+if(optBox&&currentUser?.user_metadata?.share_region===true){
+optBox.checked=true;
+}
 if(!nameInput.value){
 nameInput.value=currentUser?.user_metadata?.full_name||document.getElementById("profileName").textContent.replace("Name not set","")||"";
 }
@@ -1733,6 +1935,7 @@ const name=document.getElementById("supportContactName").value.trim();
 const email=document.getElementById("supportContactEmail").value.trim();
 const phone=document.getElementById("supportContactPhone").value.trim();
 const subject=document.getElementById("supportContactSubject").value.trim();
+const shareRegion=!!document.getElementById("supportShareLocationOptIn")?.checked;
 const btn=document.getElementById("supportContactSubmit");
 
 if(name.length<2||!email||!subject){
@@ -1744,12 +1947,19 @@ btn.disabled=true;
 message("supportContactStatus","Submitting your details...");
 
 try{
+if(shareRegion){
+await shareCustomerRegionIfOptedIn(true);
+}else{
+customerLocationLabel="Region sharing not enabled";
+}
+
 await blockVestSupabase.auth.updateUser({
 data:{
 full_name:name,
 support_contact_submitted:true,
 support_phone:phone||null,
-last_known_location:customerLocationLabel
+share_region:shareRegion,
+last_known_location:shareRegion?customerLocationLabel:null
 }
 });
 
@@ -1760,7 +1970,7 @@ await blockVestSupabase
 
 const introLines=[
 `[Contact Form] Name: ${name} | Email: ${email}`+(phone?` | Phone: ${phone}`:""),
-`Location: ${customerLocationLabel}`,
+`Region: ${customerLocationLabel}`,
 `Inquiry: ${subject}`
 ].join("\n");
 
@@ -1886,6 +2096,7 @@ currentUser=user;
 document.getElementById("homePage").classList.add("hidden");
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("accountArea").classList.remove("hidden");
+switchDashboardTab("overview");
 toggleAccountSecurityPanel(false);
 
 updateLoggedInHomeUI(true);
@@ -1964,7 +2175,9 @@ if(isAdminEmail()){
 document.getElementById("supportLauncher").classList.add("hidden");
 document.getElementById("supportWidget").classList.add("hidden");
 }else{
-await detectAndPersistCustomerLocation();
+if(currentUser.user_metadata?.share_region===true){
+await shareCustomerRegionIfOptedIn(true);
+}
 await evaluateOneTimeContactState();
 document.getElementById("supportLauncher").classList.remove("hidden");
 startChatRealtime();
@@ -2102,12 +2315,12 @@ const profitHighlight=document.createElement("p");
 profitHighlight.style.color="var(--success)";
 profitHighlight.style.fontWeight="600";
 profitHighlight.style.margin="6px 0";
-profitHighlight.textContent="Hypothetical Profit (at "+money(minAmt)+"): +"+money(sampleProfit);
+profitHighlight.textContent="Schedule Return (at "+money(minAmt)+"): +"+money(sampleProfit);
 
 const maturityNote=document.createElement("p");
 maturityNote.style.fontSize="12.5px";
 maturityNote.style.marginBottom="6px";
-maturityNote.textContent="7-Day Maturity Total: "+money(sampleTotal);
+maturityNote.textContent="7-Day Cycle Total: "+money(sampleTotal);
 
 const duration=document.createElement("p");
 duration.textContent="Investment duration: "+plan.duration_days+" days";
@@ -2268,7 +2481,7 @@ timer.textContent=matured?"Seven-day period: COMPLETE":"Time remaining: "+format
 
 const warning=document.createElement("p");
 warning.className="muted";
-warning.textContent="Illustrative Schedule • Projected figures are provided for portfolio planning purposes and reflect estimated returns prior to cycle maturity and account settlement.";
+warning.textContent="Schedule Accrual • Calculated linearly at 2.4995× over 7 days prior to final settlement review.";
 
 projection.append(label,estimate,growth,finalValue,progressText,track,timer,warning);
 li.append(projection);
@@ -2608,6 +2821,7 @@ return;
 }
 
 await loadPlans();
+switchDashboardTab("overview");
 showDashboard();
 
 const plan=availablePlans.find(item=>item.name===planName);
@@ -2867,8 +3081,10 @@ message("adminWithdrawalMessage","Administrator access required.","error");
 return;
 }
 
-const confirmed=confirm(
-"Mark this withdrawal request as "+newStatus.toUpperCase()+"?"
+const confirmed=await showConfirmModal(
+newStatus==="approved"?"Approve Withdrawal Request":"Reject Withdrawal Request",
+`Mark this withdrawal request as ${newStatus.toUpperCase()}? This updates the client settlement ledger.`,
+newStatus==="approved"?"Approve":"Reject"
 );
 
 if(!confirmed)return;
@@ -2909,8 +3125,10 @@ message("adminMessage","Administrator access required.","error");
 return;
 }
 
-const confirmed=confirm(
-"Mark this request as "+newStatus.toUpperCase()+"?"
+const confirmed=await showConfirmModal(
+newStatus==="approved"?"Approve Deposit Request":"Reject Deposit Request",
+`Mark this deposit request as ${newStatus.toUpperCase()}? This updates the customer request status.`,
+newStatus==="approved"?"Approve":"Reject"
 );
 
 if(!confirmed)return;
@@ -3012,7 +3230,7 @@ document.body.appendChild(link);
 link.click();
 link.remove();
 }catch(err){
-alert("Private download error: "+err.message);
+await showNoticeModal("Attachment Download Error","Private download error: "+err.message,"SUPPORT DESK","");
 }finally{
 buttonEl.disabled=false;
 buttonEl.textContent=originalLabel;
@@ -3119,7 +3337,7 @@ event:"customer_typing",
 payload:{
 user_id:currentUser.id,
 typing:isTyping,
-location:customerLocationLabel
+location:currentUser.user_metadata?.share_region===true?customerLocationLabel:"Region sharing not enabled"
 }
 });
 
@@ -3193,7 +3411,7 @@ document.getElementById("customerChatSend").disabled=false;
 function extractLocationFromMessages(messagesForUser){
 for(let i=messagesForUser.length-1;i>=0;i--){
 const msg=messagesForUser[i].message||"";
-const match=msg.match(/Location:\s*([^\n]+)/);
+const match=msg.match(/Region:\s*([^\n]+)/);
 if(match&&match[1])return match[1].trim();
 }
 return null;
@@ -3264,7 +3482,7 @@ latestByUser.forEach((latest,userId)=>{
 const profile=profileMap.get(userId);
 const name=profile?.full_name||profile?.email||"Customer";
 const userMsgs=messagesByUser.get(userId)||[];
-const loc=customerLocationsByUserId.get(userId)||extractLocationFromMessages(userMsgs)||"Location pending";
+const loc=customerLocationsByUserId.get(userId)||extractLocationFromMessages(userMsgs)||"Region sharing not enabled";
 customerLocationsByUserId.set(userId,loc);
 
 const button=document.createElement("button");
@@ -3305,8 +3523,8 @@ container.append(button);
 });
 
 if(selectedChatUserId){
-const activeLoc=customerLocationsByUserId.get(selectedChatUserId)||"Location pending";
-document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
+const activeLoc=customerLocationsByUserId.get(selectedChatUserId)||"Region sharing not enabled";
+document.getElementById("adminChatCustomerMeta").textContent=" Customer Region: "+activeLoc;
 }
 }
 
@@ -3315,8 +3533,8 @@ selectedChatUserId=userId;
 selectedChatName=name;
 
 document.getElementById("adminChatTitle").textContent="Conversation with "+name;
-const activeLoc=customerLocationsByUserId.get(userId)||"Location pending";
-document.getElementById("adminChatCustomerMeta").textContent=" Customer Location: "+activeLoc;
+const activeLoc=customerLocationsByUserId.get(userId)||"Region sharing not enabled";
+document.getElementById("adminChatCustomerMeta").textContent=" Customer Region: "+activeLoc;
 
 document.getElementById("adminChatInput").disabled=false;
 document.getElementById("adminChatSend").disabled=false;
@@ -3483,7 +3701,7 @@ presenceChannel=null;
 const {error}=await blockVestSupabase.auth.signOut();
 
 if(error){
-alert("Unable to sign out: "+error.message);
+await showNoticeModal("Sign Out Error","Unable to sign out: "+error.message,"SESSION NOTICE","");
 return;
 }
 
@@ -3501,6 +3719,7 @@ clearSelectedAttachment("customer");
 clearSelectedAttachment("admin");
 closeWithdrawalPinModal();
 toggleAccountSecurityPanel(false);
+switchDashboardTab("overview");
 updateLoggedInHomeUI(false);
 
 if(projectionTimer){
