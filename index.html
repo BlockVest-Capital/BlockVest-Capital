@@ -543,6 +543,15 @@ margin:10px 0
 .status-pending{color:var(--goldlight)}
 .status-approved{color:var(--success)}
 .status-rejected{color:var(--danger)}
+.withdrawal-approved-meta{margin-top:4px}
+.withdrawal-approved-date{
+display:block;
+color:var(--ink-soft);
+font-size:12px;
+font-weight:500;
+margin-top:2px;
+font-variant-numeric:tabular-nums lining-nums
+}
 
 .projection-card{
 background:var(--navy);
@@ -1410,6 +1419,20 @@ const money=amount=>"$"+Number(amount).toLocaleString(
 "en-US",
 {minimumFractionDigits:2,maximumFractionDigits:2}
 );
+
+function formatWithdrawalApprovalDateTime(isoString){
+if(!isoString)return null;
+const parsed=new Date(isoString);
+if(Number.isNaN(parsed.getTime()))return null;
+return parsed.toLocaleString(undefined,{
+year:"numeric",
+month:"short",
+day:"numeric",
+hour:"2-digit",
+minute:"2-digit",
+second:"2-digit"
+});
+}
 
 function message(elementId,text,type){
 const el=document.getElementById(elementId);
@@ -2504,11 +2527,26 @@ status.textContent="Withdrawal request: PENDING ADMIN REVIEW";
 li.append(status);
 
 }else if(previousRequest?.status==="approved"){
-const status=document.createElement("p");
+const approvedWrap=document.createElement("div");
+approvedWrap.className="withdrawal-approved-meta";
+
+const status=document.createElement("span");
 status.className="status-approved";
 status.style.fontWeight="bold";
 status.textContent="Withdrawal status: APPROVED";
-li.append(status);
+approvedWrap.append(status);
+
+const formattedApproval=formatWithdrawalApprovalDateTime(
+previousRequest.decision_at||previousRequest.requested_at
+);
+if(formattedApproval){
+const dateLine=document.createElement("span");
+dateLine.className="withdrawal-approved-date";
+dateLine.textContent="Approved on: "+formattedApproval;
+approvedWrap.append(dateLine);
+}
+
+li.append(approvedWrap);
 
 }else if(previousRequest?.status==="rejected"){
 const status=document.createElement("p");
@@ -2550,7 +2588,10 @@ li.append("Submitted: "+new Date(item.requested_at).toLocaleString());
 
 if(item.decision_at){
 li.append(document.createElement("br"));
-li.append("Decision date: "+new Date(item.decision_at).toLocaleString());
+li.append(
+(item.status==="approved"?"Approved on: ":"Decision date: ")+
+new Date(item.decision_at).toLocaleString()
+);
 }
 
 if(item.admin_note){
@@ -3039,7 +3080,7 @@ card.append(heading,customer,email,amount,investment,pinBadge,status,submitted);
 if(item.decision_at){
 const reviewed=document.createElement("p");
 reviewed.className="muted";
-reviewed.textContent="Decision date: "+new Date(item.decision_at).toLocaleString();
+reviewed.textContent=(item.status==="approved"?"Approved on: ":"Decision date: ")+new Date(item.decision_at).toLocaleString();
 card.append(reviewed);
 }
 
@@ -3091,12 +3132,17 @@ if(!confirmed)return;
 
 message("adminWithdrawalMessage","Updating withdrawal request...");
 
+const updatePayload={status:newStatus};
+if(newStatus==="approved"){
+updatePayload.decision_at=new Date().toISOString();
+}
+
 const {data,error}=await blockVestSupabase
 .from("demo_withdrawal_requests")
-.update({status:newStatus})
+.update(updatePayload)
 .eq("id",requestId)
 .eq("status","pending")
-.select("id,status");
+.select("id,status,decision_at");
 
 if(error){
 message("adminWithdrawalMessage","Update failed: "+error.message,"error");
