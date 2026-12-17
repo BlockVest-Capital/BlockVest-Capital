@@ -975,6 +975,19 @@ Administrative Console • Review and approve client deposit requests, maturity 
 <ul class="data-list" id="adminWithdrawalList"><li>Loading withdrawal requests...</li></ul>
 <p id="adminWithdrawalMessage" class="form-message" role="status"></p>
 
+<!-- ADMIN CUSTOMER MANAGEMENT -->
+<div style="margin-top:26px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+<div>
+<h3 style="margin:0">Customer Profile Management</h3>
+<p class="muted" style="margin-top:2px">Edit details, suspend/reactivate, or delete customer profiles.</p>
+</div>
+<button class="btn" type="button" onclick="loadAdminCustomers()">Refresh Customers</button>
+</div>
+<ul class="data-list" id="adminCustomerList"><li>Loading customers...</li></ul>
+<p id="adminCustomerMessage" class="form-message" role="status"></p>
+</div>
+
 <!-- ADMIN SUPPORT INBOX -->
 <div style="margin-top:26px">
 <h3>Customer Live Chat Inbox</h3>
@@ -1273,6 +1286,34 @@ Loading conversations...
 <button type="button" class="btn btn-outline" id="uiDialogCancelBtn">Cancel</button>
 <button type="button" class="btn" id="uiDialogConfirmBtn">Confirm</button>
 </div>
+</div>
+</div>
+
+<!-- ADMIN EDIT CUSTOMER PROFILE MODAL -->
+<div id="adminEditProfileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminEditTitle">
+<div class="modal-card">
+<div class="modal-security-header">
+<div>
+<div class="eyebrow" style="font-size:10px">ADMINISTRATION</div>
+<h3 id="adminEditTitle">Edit Customer Profile</h3>
+</div>
+</div>
+<form id="adminEditProfileForm">
+<input type="hidden" id="adminEditUserId">
+<div class="field">
+<label for="adminEditFullName">Full Name</label>
+<input id="adminEditFullName" type="text" required placeholder="Customer full name">
+</div>
+<div class="field">
+<label for="adminEditEmail">Email Address</label>
+<input id="adminEditEmail" type="email" required placeholder="Customer email">
+</div>
+<p id="adminEditMessage" class="form-message" role="status"></p>
+<div class="modal-actions">
+<button type="button" class="btn btn-outline" onclick="closeAdminEditModal()">Cancel</button>
+<button type="submit" class="btn" id="adminEditSaveBtn">Save Changes</button>
+</div>
+</form>
 </div>
 </div>
 
@@ -2146,11 +2187,21 @@ dashboardLoading=true;
 try{
 const {data:profile,error:profileError}=await blockVestSupabase
 .from("profiles")
-.select("full_name,email,withdrawal_pin_hash")
+.select("full_name,email,withdrawal_pin_hash,is_suspended")
 .eq("id",currentUser.id)
 .maybeSingle();
 
 if(profileError)console.error("Profile lookup failed:",profileError.message);
+
+if(!isAdminEmail()&&profile?.is_suspended){
+await showNoticeModal(
+"Account Suspended",
+"Your account has been suspended by an administrator. Please contact BlockVest support for assistance.",
+"ACCESS RESTRICTED"
+);
+await signOut();
+return;
+}
 
 let savedName=
 profile?.full_name?.trim()||
@@ -2895,6 +2946,7 @@ return;
 adminArea.classList.remove("hidden");
 await loadAdminRequests();
 await loadAdminWithdrawals();
+await loadAdminCustomers();
 await loadAdminChatThreads();
 startChatRealtime();
 }
@@ -3204,6 +3256,194 @@ message("adminMessage","Request marked "+newStatus+".","success");
 await loadAdminRequests();
 await loadDepositRequests();
 await loadInvestments();
+}
+
+/* ADMIN CUSTOMER PROFILE MANAGEMENT (EDIT / SUSPEND / DELETE) */
+
+async function loadAdminCustomers(){
+if(!currentUser||!isAdminEmail())return;
+
+const list=document.getElementById("adminCustomerList");
+if(!list)return;
+list.textContent="Loading customer profiles...";
+
+const {data:profiles,error}=await blockVestSupabase
+.from("profiles")
+.select("id,full_name,email,is_suspended,suspended_at")
+.order("full_name",{ascending:true});
+
+if(error){
+list.textContent="Unable to load customers: "+error.message;
+return;
+}
+
+const rows=(profiles||[]).filter(p=>p.email?.toLowerCase()!==ADMIN_EMAIL);
+
+if(rows.length===0){
+list.textContent="No customer profiles found.";
+return;
+}
+
+list.replaceChildren();
+
+rows.forEach(profile=>{
+const card=document.createElement("li");
+card.className="admin-request";
+
+const heading=document.createElement("strong");
+heading.style.color="var(--white)";
+heading.textContent=profile.full_name?.trim()||"Name not set";
+
+const email=document.createElement("p");
+email.textContent="Email: "+(profile.email||"Unavailable");
+
+const status=document.createElement("p");
+status.className=profile.is_suspended?"status-rejected":"status-approved";
+status.style.fontWeight="bold";
+status.textContent="Status: "+(profile.is_suspended?"SUSPENDED":"ACTIVE");
+
+card.append(heading,email,status);
+
+if(profile.is_suspended&&profile.suspended_at){
+const suspendedDate=document.createElement("p");
+suspendedDate.className="muted";
+suspendedDate.textContent="Suspended on: "+new Date(profile.suspended_at).toLocaleString();
+card.append(suspendedDate);
+}
+
+const actions=document.createElement("div");
+actions.className="admin-actions";
+
+const editBtn=document.createElement("button");
+editBtn.className="btn btn-sm btn-navy-outline";
+editBtn.type="button";
+editBtn.textContent="Edit Profile";
+editBtn.onclick=()=>openAdminEditModal(profile);
+
+const suspendBtn=document.createElement("button");
+suspendBtn.className="btn btn-sm "+(profile.is_suspended?"":"reject-btn");
+suspendBtn.type="button";
+suspendBtn.textContent=profile.is_suspended?"Reactivate":"Suspend";
+suspendBtn.onclick=()=>toggleSuspendCustomer(profile.id,profile.full_name||profile.email,!profile.is_suspended);
+
+const deleteBtn=document.createElement("button");
+deleteBtn.className="btn btn-sm reject-btn";
+deleteBtn.type="button";
+deleteBtn.textContent="Delete";
+deleteBtn.onclick=()=>deleteCustomerProfile(profile.id,profile.full_name||profile.email);
+
+actions.append(editBtn,suspendBtn,deleteBtn);
+card.append(actions);
+list.append(card);
+});
+}
+
+function openAdminEditModal(profile){
+document.getElementById("adminEditUserId").value=profile.id;
+document.getElementById("adminEditFullName").value=profile.full_name||"";
+document.getElementById("adminEditEmail").value=profile.email||"";
+message("adminEditMessage","");
+document.getElementById("adminEditProfileModal").classList.remove("hidden");
+}
+
+function closeAdminEditModal(){
+document.getElementById("adminEditProfileModal").classList.add("hidden");
+message("adminEditMessage","");
+}
+
+document.getElementById("adminEditProfileForm").addEventListener("submit",async function(event){
+event.preventDefault();
+if(!currentUser||!isAdminEmail())return;
+
+const userId=document.getElementById("adminEditUserId").value;
+const fullName=document.getElementById("adminEditFullName").value.trim();
+const email=document.getElementById("adminEditEmail").value.trim();
+const saveBtn=document.getElementById("adminEditSaveBtn");
+
+if(fullName.length<2||!email){
+message("adminEditMessage","Please enter a valid name and email.","error");
+return;
+}
+
+saveBtn.disabled=true;
+message("adminEditMessage","Saving changes...");
+
+const {error}=await blockVestSupabase
+.from("profiles")
+.update({full_name:fullName,email:email})
+.eq("id",userId);
+
+saveBtn.disabled=false;
+
+if(error){
+message("adminEditMessage","Update failed: "+error.message,"error");
+return;
+}
+
+closeAdminEditModal();
+message("adminCustomerMessage","Customer profile updated.","success");
+await loadAdminCustomers();
+});
+
+async function toggleSuspendCustomer(userId,displayName,shouldSuspend){
+if(!currentUser||!isAdminEmail())return;
+
+const confirmed=await showConfirmModal(
+shouldSuspend?"Suspend Customer":"Reactivate Customer",
+shouldSuspend
+?`Suspend ${displayName}? They will be signed out and blocked from accessing their dashboard.`
+:`Reactivate ${displayName}? They will regain access to their dashboard.`,
+shouldSuspend?"Suspend":"Reactivate"
+);
+if(!confirmed)return;
+
+message("adminCustomerMessage","Updating account status...");
+
+const {error}=await blockVestSupabase
+.from("profiles")
+.update({
+is_suspended:shouldSuspend,
+suspended_at:shouldSuspend?new Date().toISOString():null
+})
+.eq("id",userId);
+
+if(error){
+message("adminCustomerMessage","Status update failed: "+error.message,"error");
+return;
+}
+
+message(
+"adminCustomerMessage",
+`${displayName} has been ${shouldSuspend?"suspended":"reactivated"}.`,
+"success"
+);
+await loadAdminCustomers();
+}
+
+async function deleteCustomerProfile(userId,displayName){
+if(!currentUser||!isAdminEmail())return;
+
+const confirmed=await showConfirmModal(
+"Delete Customer Profile",
+`Permanently delete the profile for ${displayName}? This cannot be undone.`,
+"Delete Profile"
+);
+if(!confirmed)return;
+
+message("adminCustomerMessage","Deleting profile...");
+
+const {error}=await blockVestSupabase
+.from("profiles")
+.delete()
+.eq("id",userId);
+
+if(error){
+message("adminCustomerMessage","Delete failed: "+error.message,"error");
+return;
+}
+
+message("adminCustomerMessage",`Profile for ${displayName} deleted.`,"success");
+await loadAdminCustomers();
 }
 
 /* PRIVATE FILE ATTACHMENTS & SIGNED DOWNLOAD LINKS */
